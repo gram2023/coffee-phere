@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu } from "lucide-react";
+import { LogOut, Menu, UserRound } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -15,12 +15,19 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { isActivePath, loginLink, mainNav } from "@/lib/site-nav";
+import { signOut } from "@/lib/auth/actions";
+import { backOfficeLink, ROLE_LABELS, type NavUser } from "@/lib/auth/roles";
+import { isActivePath, loginLink, mainNav, type NavItem } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 
 type NavProps = {
   /** null = ยังไม่รู้ว่าอยู่หน้าไหน (ใช้ตอน prerender) จะแสดงลิงก์แบบไม่ไฮไลต์ */
   pathname: string | null;
+};
+
+type MobileNavProps = NavProps & {
+  /** null = ยังไม่ล็อกอิน */
+  user: NavUser | null;
 };
 
 /** เมนูแนวนอนสำหรับจอตั้งแต่แท็บเล็ตขึ้นไป */
@@ -53,7 +60,10 @@ export function DesktopNav({ pathname }: NavProps) {
 }
 
 /** ปุ่มเมนูพับ (แฮมเบอร์เกอร์) สำหรับมือถือ เปิดแผงเมนูจากด้านขวา */
-export function MobileNav({ pathname }: NavProps) {
+export function MobileNav({ pathname, user }: MobileNavProps) {
+  const extraLink = user ? backOfficeLink(user.role) : null;
+  const links: NavItem[] = extraLink ? [...mainNav, extraLink] : mainNav;
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -75,7 +85,7 @@ export function MobileNav({ pathname }: NavProps) {
         </SheetHeader>
         <nav aria-label="เมนูหลัก" className="px-2">
           <ul className="flex flex-col gap-1">
-            {mainNav.map((item) => {
+            {links.map((item) => {
               const active = isActivePath(item.href, pathname);
               return (
                 <li key={item.href}>
@@ -99,11 +109,36 @@ export function MobileNav({ pathname }: NavProps) {
           </ul>
         </nav>
         <SheetFooter className="border-t">
-          <SheetClose asChild>
-            <Button asChild className="h-11 w-full text-base">
-              <Link href={loginLink.href}>{loginLink.label}</Link>
-            </Button>
-          </SheetClose>
+          {user ? (
+            <>
+              <p className="flex items-center gap-2 text-sm">
+                <UserRound className="size-4 shrink-0 text-olive" aria-hidden="true" />
+                <span className="min-w-0 truncate font-medium">{user.name}</span>
+                <span className="shrink-0 text-muted-foreground">
+                  ({ROLE_LABELS[user.role]})
+                </span>
+              </p>
+              <form action={signOut}>
+                <Button type="submit" variant="outline" className="h-11 w-full gap-2 text-base">
+                  <LogOut aria-hidden="true" />
+                  ออกจากระบบ
+                </Button>
+              </form>
+            </>
+          ) : (
+            <>
+              <SheetClose asChild>
+                <Button asChild className="h-11 w-full text-base">
+                  <Link href={loginLink.href}>{loginLink.label}</Link>
+                </Button>
+              </SheetClose>
+              <SheetClose asChild>
+                <Button asChild variant="outline" className="h-11 w-full text-base">
+                  <Link href="/register">สมัครสมาชิก</Link>
+                </Button>
+              </SheetClose>
+            </>
+          )}
         </SheetFooter>
       </SheetContent>
     </Sheet>
@@ -116,7 +151,7 @@ export function ActiveDesktopNav() {
   return <DesktopNav pathname={pathname} />;
 }
 
-export function ActiveMobileNav() {
+export function ActiveMobileNav({ user }: { user: NavUser | null }) {
   const pathname = usePathname();
-  return <MobileNav pathname={pathname} />;
+  return <MobileNav pathname={pathname} user={user} />;
 }

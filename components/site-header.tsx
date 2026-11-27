@@ -3,14 +3,10 @@ import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
-import {
-  ActiveDesktopNav,
-  ActiveMobileNav,
-  DesktopNav,
-  MobileNav,
-} from "@/components/site-nav";
+import { HeaderAccount, HeaderAccountFallback } from "@/components/header-account";
+import { ActiveDesktopNav, DesktopNav } from "@/components/site-nav";
 import { Button } from "@/components/ui/button";
-import { cartLink, loginLink } from "@/lib/site-nav";
+import { cartLink } from "@/lib/site-nav";
 
 export function SiteHeader() {
   return (
@@ -33,11 +29,9 @@ export function SiteHeader() {
               <span className="sr-only lg:not-sr-only">{cartLink.label}</span>
             </Link>
           </Button>
-          <Button asChild className="hidden h-10 px-4 text-sm md:inline-flex">
-            <Link href={loginLink.href}>{loginLink.label}</Link>
-          </Button>
-          <Suspense fallback={<MobileNav pathname={null} />}>
-            <ActiveMobileNav />
+          {/* สถานะล็อกอินอ่านจาก cookie ตอนเปิดหน้า จึงแยกโหลดใน Suspense */}
+          <Suspense fallback={<HeaderAccountFallback />}>
+            <HeaderAccount />
           </Suspense>
         </div>
       </div>

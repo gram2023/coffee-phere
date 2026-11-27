@@ -75,7 +75,8 @@
   --muted-foreground: oklch(0.47 0.03 55);
   --accent: oklch(0.915 0.035 115);
   --accent-foreground: oklch(0.3 0.05 120);
-  --destructive: oklch(0.577 0.245 27.325);
+  /* แดงเข้มกว่าค่าเริ่มต้นของ shadcn ให้ข้อความ error อ่านชัดบนพื้นครีม (5.6:1) */
+  --destructive: oklch(0.52 0.2 27);
   --border: oklch(0.875 0.025 75);
   --input: oklch(0.875 0.025 75);
   --ring: oklch(0.55 0.08 55);
