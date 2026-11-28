@@ -3,7 +3,7 @@ import { Anuphan, Pridi } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { shopInfo, shopTagline } from "@/lib/shop-data";
+import { getShopInfo } from "@/lib/data/shop";
 import "./globals.css";
 
 // ฟอนต์เนื้อหา: Anuphan (variable font ไฟล์เดียวครบทุกน้ำหนัก)
@@ -19,14 +19,18 @@ const pridi = Pridi({
   weight: ["500", "600"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: `${shopInfo.name} | ${shopTagline}`,
-    template: `%s | ${shopInfo.name}`,
-  },
-  description:
-    "ร้านกาแฟคั่วเอง ชงสดทุกแก้ว ดูบรรยากาศร้าน รีวิว เวลาเปิดปิด และสั่งเมนูกาแฟหรือเมล็ดกาแฟออนไลน์",
-};
+// ชื่อร้านและสโลแกนมาจากฐานข้อมูล (ผ่านฟังก์ชันที่เก็บผลไว้ใช้ซ้ำ หน้าจึงยังสร้างล่วงหน้าได้)
+export async function generateMetadata(): Promise<Metadata> {
+  const shop = await getShopInfo();
+  return {
+    title: {
+      default: `${shop.name} | ${shop.tagline}`,
+      template: `%s | ${shop.name}`,
+    },
+    description:
+      "ร้านกาแฟคั่วเอง ชงสดทุกแก้ว ดูบรรยากาศร้าน รีวิว เวลาเปิดปิด และสั่งเมนูกาแฟหรือเมล็ดกาแฟออนไลน์",
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#faf6f2",

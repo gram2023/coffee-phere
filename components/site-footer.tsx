@@ -2,66 +2,73 @@ import Link from "next/link";
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
-import { phoneHref, shopInfo, shopTagline } from "@/lib/shop-data";
+import { getShopInfo } from "@/lib/data/shop";
+import { phoneHref } from "@/lib/shop-data";
 import { mainNav } from "@/lib/site-nav";
 
-export function SiteFooter() {
+export async function SiteFooter() {
+  const shop = await getShopInfo();
+
   return (
     <footer className="bg-teak text-teak-foreground">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
         <div>
-          <BrandLogo tone="inverse" />
+          <BrandLogo name={shop.name} tone="inverse" />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-teak-foreground/80">
-            {shopTagline} ชงสดทุกแก้วจากเมล็ดที่คั่วในร้าน
+            {shop.tagline} ชงสดทุกแก้วจากเมล็ดที่คั่วในร้าน
           </p>
         </div>
 
         <div>
-          <h2 className="font-heading text-base font-semibold text-rose">
-            ติดต่อเรา
-          </h2>
+          <h2 className="font-heading text-base font-semibold text-rose">ติดต่อเรา</h2>
           <ul className="mt-4 space-y-3 text-sm">
-            <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-              <span className="leading-relaxed">{shopInfo.address}</span>
-            </li>
-            <li className="flex gap-3">
-              <Phone className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-              <a
-                href={phoneHref(shopInfo.phone)}
-                className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
-              >
-                {shopInfo.phone}
-              </a>
-            </li>
-            <li className="flex gap-3">
-              <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-              <span>LINE: {shopInfo.lineId}</span>
-            </li>
+            {shop.address ? (
+              <li className="flex gap-3">
+                <MapPin className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                <span className="leading-relaxed">{shop.address}</span>
+              </li>
+            ) : null}
+            {shop.phone ? (
+              <li className="flex gap-3">
+                <Phone className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                <a
+                  href={phoneHref(shop.phone)}
+                  className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
+                >
+                  {shop.phone}
+                </a>
+              </li>
+            ) : null}
+            {shop.lineId ? (
+              <li className="flex gap-3">
+                <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                <span>LINE: {shop.lineId}</span>
+              </li>
+            ) : null}
           </ul>
         </div>
 
-        <div>
-          <h2 className="font-heading text-base font-semibold text-rose">
-            เวลาเปิดร้าน
-          </h2>
-          <dl className="mt-4 space-y-3 text-sm">
-            {shopInfo.openHours.map((row) => (
-              <div key={row.days} className="flex gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-                <div>
-                  <dt className="text-teak-foreground/80">{row.days}</dt>
-                  <dd className="font-medium">{row.time}</dd>
+        {shop.openHours.length > 0 ? (
+          <div>
+            <h2 className="font-heading text-base font-semibold text-rose">เวลาเปิดร้าน</h2>
+            <dl className="mt-4 space-y-3 text-sm">
+              {shop.openHours.map((row) => (
+                <div key={row.days} className="flex gap-3">
+                  <Clock className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <div>
+                    <dt className="text-teak-foreground/80">{row.days}</dt>
+                    <dd className="font-medium">{row.time}</dd>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </dl>
-        </div>
+              ))}
+            </dl>
+          </div>
+        ) : null}
       </div>
 
       <div className="border-t border-teak-foreground/15">
         <div className="page-shell flex flex-col gap-3 py-5 text-sm text-teak-foreground/80 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {shopInfo.name} สงวนลิขสิทธิ์</p>
+          <p>© {shop.name} สงวนลิขสิทธิ์</p>
           <nav aria-label="ลิงก์ท้ายเว็บ">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
               {mainNav.map((item) => (

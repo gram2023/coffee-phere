@@ -1,16 +1,17 @@
 import Link from "next/link";
 import { Coffee } from "lucide-react";
 
-import { shopInfo } from "@/lib/shop-data";
 import { cn } from "@/lib/utils";
 
 type BrandLogoProps = {
+  /** ชื่อร้านจากฐานข้อมูล (shop_info.name) */
+  name: string;
   className?: string;
   /** "inverse" ใช้บนพื้นสีเข้ม เช่น footer */
   tone?: "default" | "inverse";
 };
 
-export function BrandLogo({ className, tone = "default" }: BrandLogoProps) {
+export function BrandLogo({ name, className, tone = "default" }: BrandLogoProps) {
   return (
     <Link
       href="/"
@@ -28,9 +29,7 @@ export function BrandLogo({ className, tone = "default" }: BrandLogoProps) {
       >
         <Coffee className="size-5" />
       </span>
-      <span className="font-heading text-base font-semibold leading-none sm:text-lg">
-        {shopInfo.name}
-      </span>
+      <span className="font-heading text-base font-semibold leading-none sm:text-lg">{name}</span>
     </Link>
   );
 }

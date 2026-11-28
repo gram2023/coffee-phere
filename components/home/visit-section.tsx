@@ -11,7 +11,7 @@ import {
 import { SectionHeading } from "@/components/home/section-heading";
 import { MapSketch } from "@/components/illustrations/map-sketch";
 import { Button } from "@/components/ui/button";
-import { phoneHref, shopInfo } from "@/lib/shop-data";
+import { phoneHref, type ShopInfo } from "@/lib/shop-data";
 
 function InfoRow({
   icon: Icon,
@@ -38,7 +38,7 @@ function InfoRow({
   );
 }
 
-export function VisitSection() {
+export function VisitSection({ shop }: { shop: ShopInfo }) {
   return (
     <section aria-labelledby="visit-title" className="bg-secondary/60 py-16 md:py-24">
       <div className="page-shell grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
@@ -49,45 +49,57 @@ export function VisitSection() {
           />
 
           <dl className="mt-8 space-y-5">
-            <InfoRow icon={MapPin} label="ที่อยู่">
-              {shopInfo.address}
-            </InfoRow>
-            <InfoRow icon={Clock} label="เวลาเปิดร้าน">
-              <ul>
-                {shopInfo.openHours.map((row) => (
-                  <li key={row.days}>
-                    {row.days} <span className="font-medium">{row.time}</span>
-                  </li>
-                ))}
-              </ul>
-            </InfoRow>
-            <InfoRow icon={Phone} label="โทรศัพท์">
-              {shopInfo.phone}
-            </InfoRow>
-            <InfoRow icon={MessageCircle} label="LINE">
-              {shopInfo.lineId}
-            </InfoRow>
+            {shop.address ? (
+              <InfoRow icon={MapPin} label="ที่อยู่">
+                {shop.address}
+              </InfoRow>
+            ) : null}
+            {shop.openHours.length > 0 ? (
+              <InfoRow icon={Clock} label="เวลาเปิดร้าน">
+                <ul>
+                  {shop.openHours.map((row) => (
+                    <li key={row.days}>
+                      {row.days} <span className="font-medium">{row.time}</span>
+                    </li>
+                  ))}
+                </ul>
+              </InfoRow>
+            ) : null}
+            {shop.phone ? (
+              <InfoRow icon={Phone} label="โทรศัพท์">
+                {shop.phone}
+              </InfoRow>
+            ) : null}
+            {shop.lineId ? (
+              <InfoRow icon={MessageCircle} label="LINE">
+                {shop.lineId}
+              </InfoRow>
+            ) : null}
           </dl>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="h-12 px-6 text-base">
-              <a href={shopInfo.mapUrl} target="_blank" rel="noopener noreferrer">
-                เปิดใน Google Maps
-                <ExternalLink data-icon="inline-end" aria-hidden="true" />
-                <span className="sr-only">(เปิดในแท็บใหม่)</span>
-              </a>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-12 px-6 text-base"
-            >
-              <a href={phoneHref(shopInfo.phone)}>
-                <Phone data-icon="inline-start" aria-hidden="true" />
-                โทรหาร้าน
-              </a>
-            </Button>
+            {shop.mapUrl ? (
+              <Button asChild size="lg" className="h-12 px-6 text-base">
+                <a href={shop.mapUrl} target="_blank" rel="noopener noreferrer">
+                  เปิดใน Google Maps
+                  <ExternalLink data-icon="inline-end" aria-hidden="true" />
+                  <span className="sr-only">(เปิดในแท็บใหม่)</span>
+                </a>
+              </Button>
+            ) : null}
+            {shop.phone ? (
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="h-12 px-6 text-base"
+              >
+                <a href={phoneHref(shop.phone)}>
+                  <Phone data-icon="inline-start" aria-hidden="true" />
+                  โทรหาร้าน
+                </a>
+              </Button>
+            ) : null}
           </div>
         </div>
 

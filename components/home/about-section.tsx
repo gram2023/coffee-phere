@@ -1,7 +1,7 @@
 import { Flame, Mountain, Wifi, type LucideIcon } from "lucide-react";
 
 import { SectionHeading } from "@/components/home/section-heading";
-import { shopInfo, type HighlightIcon } from "@/lib/shop-data";
+import type { HighlightIcon, ShopInfo } from "@/lib/shop-data";
 
 const HIGHLIGHT_ICONS: Record<HighlightIcon, LucideIcon> = {
   flame: Flame,
@@ -9,7 +9,9 @@ const HIGHLIGHT_ICONS: Record<HighlightIcon, LucideIcon> = {
   wifi: Wifi,
 };
 
-export function AboutSection() {
+export function AboutSection({ shop }: { shop: ShopInfo }) {
+  if (shop.intro.length === 0 && shop.highlights.length === 0) return null;
+
   return (
     <section
       aria-labelledby="about-title"
@@ -19,14 +21,14 @@ export function AboutSection() {
         <div>
           <SectionHeading id="about-title" title="คั่วเอง ชงเอง ใส่ใจทุกแก้ว" />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-            {shopInfo.intro.map((paragraph) => (
+            {shop.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
         </div>
 
         <ul className="grid gap-7">
-          {shopInfo.highlights.map((item) => {
+          {shop.highlights.map((item) => {
             const Icon = HIGHLIGHT_ICONS[item.icon];
             return (
               <li key={item.title} className="flex gap-4">

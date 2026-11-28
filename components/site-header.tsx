@@ -6,13 +6,16 @@ import { BrandLogo } from "@/components/brand-logo";
 import { HeaderAccount, HeaderAccountFallback } from "@/components/header-account";
 import { ActiveDesktopNav, DesktopNav } from "@/components/site-nav";
 import { Button } from "@/components/ui/button";
+import { getShopInfo } from "@/lib/data/shop";
 import { cartLink } from "@/lib/site-nav";
 
-export function SiteHeader() {
+export async function SiteHeader() {
+  const shop = await getShopInfo();
+
   return (
     <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md">
       <div className="page-shell flex h-16 items-center gap-2">
-        <BrandLogo />
+        <BrandLogo name={shop.name} />
 
         {/*
           usePathname ต้องอยู่ใน Suspense เพราะเปิด cacheComponents ไว้
