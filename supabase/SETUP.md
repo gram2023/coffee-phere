@@ -52,6 +52,10 @@
 **Authentication → URL Configuration**
 - **Site URL**: `http://localhost:3000`
 - **Redirect URLs** → Add URL: `http://localhost:3000/auth/callback`
+- **ทดสอบบนมือถือผ่าน IP ของคอม (เช่น `http://192.168.1.103:3000`):** ดูหน้าเว็บและล็อกอินด้วยอีเมล/รหัสผ่านได้
+  แต่**ล็อกอินด้วย Google ไม่ได้** เพราะ Supabase ไม่ยอมรับ Redirect URL ที่เป็น IP (ทดสอบแล้ว แม้ใส่ `http://192.168.1.103:3000/**`)
+  จึงพากลับไป Site URL (`localhost`) ซึ่งมือถือเปิดไม่ได้ ให้ทดสอบ Google บนคอม ปัญหานี้หายเองเมื่อ deploy ขึ้น Vercel
+  (ถ้าจำเป็นต้องทดสอบ Google บนมือถือจริง ๆ ให้เปลี่ยน Site URL เป็น IP ของคอม แล้วเปิดเว็บที่ IP นั้นทั้งบนคอมและมือถือ)
 - ตอน deploy ขึ้น Vercel (Phase 7) ให้เพิ่ม `https://ชื่อเว็บ.vercel.app/auth/callback` และเปลี่ยน Site URL เป็นลิงก์ Vercel
   ไม่งั้นล็อกอินบนเว็บจริงจะเด้งกลับไป localhost
 

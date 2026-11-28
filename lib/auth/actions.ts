@@ -21,13 +21,19 @@ const NOT_CONFIGURED_STATE: AuthFormState = {
   message: "ระบบสมาชิกยังไม่พร้อมใช้งาน (ยังไม่ได้เชื่อม Supabase)",
 };
 
-/** URL หลักของเว็บ ใช้สร้างลิงก์ในอีเมลและลิงก์กลับจาก Google */
+/**
+ * URL ของเว็บที่ผู้ใช้เปิดอยู่จริง ใช้สร้างลิงก์ในอีเมลและลิงก์กลับจาก Google
+ * ใช้ Origin ของคำขอก่อน เพื่อให้เปิดจากมือถือผ่าน IP ของคอม (เช่น 192.168.1.103:3000)
+ * แล้วกลับมาที่เดิมได้ ถ้าใช้ localhost มือถือจะหาไม่เจอ
+ * ปลอดภัยเพราะ Supabase พากลับได้เฉพาะ URL ที่อยู่ใน Redirect URLs เท่านั้น
+ * (ถ้าไม่อยู่ในรายการ Supabase จะใช้ Site URL แทน) และ Next.js ตรวจว่า Origin ตรงกับ Host
+ */
 async function siteOrigin(): Promise<string> {
-  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
   const h = await headers();
   const origin = h.get("origin");
-  if (origin) return origin;
+  if (origin && origin !== "null") return origin;
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_URL;
+  if (fromEnv) return fromEnv.replace(/\/+$/, "");
   const host = h.get("x-forwarded-host") ?? h.get("host") ?? "localhost:3000";
   const proto = h.get("x-forwarded-proto") ?? "http";
   return `${proto}://${host}`;
