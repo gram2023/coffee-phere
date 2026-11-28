@@ -6,6 +6,7 @@ import type {
   GalleryImageRow,
   MenuItemRow,
   ShopInfoRow,
+  ShopSettingsRow,
   ShopReviewRow,
 } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
@@ -96,5 +97,13 @@ export async function getAdminReview(id: string): Promise<ShopReviewRow | null> 
   const supabase = await createClient();
   const { data, error } = await supabase.from("shop_reviews").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(`โหลดรีวิวไม่สำเร็จ: ${error.message}`);
+  return data;
+}
+
+/** การตั้งค่าชำระเงินและจัดส่ง (null = ยังไม่ได้รัน migration 0003) */
+export async function getAdminShopSettings(): Promise<ShopSettingsRow | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("shop_settings").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error(`โหลดการตั้งค่าชำระเงินไม่สำเร็จ: ${error.message}`);
   return data;
 }

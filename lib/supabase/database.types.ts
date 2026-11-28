@@ -15,6 +15,17 @@ export type Json =
 export type AppRole = "customer" | "staff" | "admin";
 export type BeanType = "arabica" | "robusta" | "blend";
 export type RoastLevel = "light" | "medium" | "dark";
+export type OrderStatus =
+  | "pending_payment"
+  | "paid"
+  | "accepted"
+  | "preparing"
+  | "ready"
+  | "delivering"
+  | "completed"
+  | "rejected"
+  | "cancelled";
+export type FulfillmentType = "pickup" | "delivery";
 
 /** Insert: ต้องใส่เฉพาะช่องใน Required ที่เหลือมีค่าเริ่มต้นในฐานข้อมูล / Update: ใส่เฉพาะช่องที่แก้ */
 type TableDef<Row, Required extends keyof Row> = {
@@ -112,9 +123,61 @@ export type ShopReviewRow = {
   created_at: string;
 };
 
+export type ShopSettingsRow = {
+  id: number;
+  /** ตัวเลขล้วน: เบอร์มือถือ 10 หลัก / เลขบัตร 13 หลัก / e-Wallet 15 หลัก */
+  promptpay_id: string | null;
+  delivery_enabled: boolean;
+  delivery_fee: number;
+  updated_at: string;
+};
+
+export type OrderRow = {
+  id: string;
+  /** เช่น CF-0001 */
+  order_no: string;
+  user_id: string | null;
+  fulfillment: FulfillmentType;
+  customer_name: string;
+  phone: string | null;
+  address: string | null;
+  note: string | null;
+  subtotal: number;
+  delivery_fee: number;
+  total: number;
+  status: OrderStatus;
+  /** path ใน bucket "slips" (ส่วนตัว) */
+  slip_path: string | null;
+  paid_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+export type OrderItemRow = {
+  id: string;
+  order_id: string;
+  item_type: "menu" | "bean";
+  item_id: string | null;
+  name_snapshot: string;
+  temperature: "hot" | "iced" | "frappe" | null;
+  sweetness: number | null;
+  unit_price: number;
+  quantity: number;
+  line_total: number;
+};
+
 export type Database = {
   public: {
     Tables: {
+      shop_settings: TableDef<ShopSettingsRow, never>;
+      orders: TableDef<
+        OrderRow,
+        "fulfillment" | "customer_name" | "subtotal" | "total"
+      >;
+      order_items: TableDef<
+        OrderItemRow,
+        "order_id" | "item_type" | "name_snapshot" | "unit_price" | "quantity" | "line_total"
+      >;
       profiles: TableDef<ProfileRow, "id" | "email">;
       menu_items: TableDef<MenuItemRow, "name">;
       coffee_beans: TableDef<
@@ -131,9 +194,31 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: AppRole;
       };
+      /** คืน id ของออร์เดอร์ใหม่ (ดู supabase/migrations/0003) */
+      create_order: {
+        Args: {
+          p_items: Json;
+          p_fulfillment: FulfillmentType;
+          p_customer_name: string;
+          p_phone: string;
+          p_address: string;
+          p_note: string;
+        };
+        Returns: string;
+      };
+      submit_payment_slip: {
+        Args: { p_order_id: string; p_slip_path: string };
+        Returns: undefined;
+      };
+      cancel_my_order: {
+        Args: { p_order_id: string };
+        Returns: undefined;
+      };
     };
     Enums: {
       app_role: AppRole;
+      order_status: OrderStatus;
+      fulfillment_type: FulfillmentType;
     };
     CompositeTypes: { [_ in never]: never };
   };

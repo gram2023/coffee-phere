@@ -6,6 +6,7 @@ const TABS = [
   { href: "/admin/home", label: "ข้อมูลร้าน" },
   { href: "/admin/home/gallery", label: "รูปบรรยากาศ" },
   { href: "/admin/home/reviews", label: "รีวิว" },
+  { href: "/admin/home/payment", label: "ชำระเงินและจัดส่ง" },
 ] as const;
 
 export type AdminHomeTab = (typeof TABS)[number]["href"];

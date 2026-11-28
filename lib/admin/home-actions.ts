@@ -14,6 +14,7 @@ import {
   type AdminFormState,
 } from "@/lib/admin/form";
 import { HIGHLIGHT_ICON_OPTIONS, HIGHLIGHT_ROWS, OPEN_HOURS_ROWS } from "@/lib/admin/home-limits";
+import { isValidPromptPayId, normalizePromptPayId } from "@/lib/promptpay";
 import {
   adminClientOrNull,
   dbErrorState,
@@ -364,4 +365,49 @@ export async function setReviewVisibility(
   updateTag(SHOP_CACHE_TAGS.shopReviews);
   refresh();
   return { status: "success" };
+}
+
+// =====================================================================
+// การชำระเงินและจัดส่ง
+// =====================================================================
+
+export async function saveShopSettings(
+  _prev: AdminFormState,
+  formData: FormData,
+): Promise<AdminFormState> {
+  const errors: Record<string, string> = {};
+
+  const rawPromptPay = readText(formData, "promptpay_id");
+  const promptpayId = normalizePromptPayId(rawPromptPay);
+  if (rawPromptPay && !isValidPromptPayId(rawPromptPay)) {
+    errors.promptpay_id =
+      "ใส่เบอร์มือถือ 10 หลัก (ขึ้นต้นด้วย 0) เลขบัตร 13 หลัก หรือ e-Wallet ID 15 หลัก";
+  }
+
+  const deliveryFee = readInteger(formData, "delivery_fee", 0, 1000);
+  if (deliveryFee === "invalid") errors.delivery_fee = integerError("ค่าส่ง", 0, 1000);
+
+  if (hasFieldErrors(errors)) return { status: "error", message: FIX_FIELDS_MESSAGE, fieldErrors: errors };
+
+  const supabase = await adminClientOrNull();
+  if (!supabase) return NOT_ADMIN_STATE;
+
+  const { error } = await supabase.from("shop_settings").upsert(
+    {
+      id: 1,
+      promptpay_id: promptpayId || null,
+      delivery_enabled: readCheckbox(formData, "delivery_enabled"),
+      delivery_fee: deliveryFee === "invalid" || deliveryFee === null ? 0 : deliveryFee,
+    },
+    { onConflict: "id" },
+  );
+  if (error) return dbErrorState("settings-save", error);
+
+  refresh();
+  return {
+    status: "success",
+    message: promptpayId
+      ? "บันทึกแล้ว ลูกค้าสั่งซื้อและสแกน QR จ่ายเงินได้แล้ว"
+      : "บันทึกแล้ว แต่ยังไม่มีเบอร์พร้อมเพย์ ลูกค้าจะยังสั่งซื้อไม่ได้",
+  };
 }
