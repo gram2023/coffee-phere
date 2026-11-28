@@ -8,45 +8,36 @@ export function ReviewsSection() {
   return (
     <section aria-labelledby="reviews-title" className="py-16 md:py-24">
       <div className="page-shell">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <SectionHeading
-            id="reviews-title"
-            eyebrow="รีวิวจากลูกค้า"
-            title="เสียงจากคนที่แวะมา"
-          />
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <SectionHeading id="reviews-title" title="เสียงจากคนที่แวะมา" />
           {shopReviews.length > 0 ? (
-            <div className="flex items-center gap-4 self-start rounded-xl border bg-card px-5 py-4 md:self-auto">
-              <p className="font-heading text-4xl font-semibold leading-none">
-                {average.toFixed(1)}
-              </p>
-              <div>
-                <StarRating value={average} />
-                <p className="mt-1 text-sm text-muted-foreground">
-                  คะแนนเฉลี่ยจาก {shopReviews.length} รีวิว
-                </p>
-              </div>
-            </div>
+            <p className="flex items-center gap-3 text-muted-foreground">
+              <StarRating value={average} />
+              <span>
+                เฉลี่ย <span className="font-semibold text-foreground">{average.toFixed(1)}</span>{" "}
+                จาก {shopReviews.length} รีวิว
+              </span>
+            </p>
           ) : null}
         </div>
 
         {shopReviews.length === 0 ? (
-          <p className="mt-10 rounded-xl border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
-            ยังไม่มีรีวิว แวะมาลองชิมแล้วเล่าให้เราฟังนะ
+          <p className="mt-10 border-t py-8 text-muted-foreground">
+            ยังไม่มีรีวิว แวะมาลองชิมแล้วเล่าให้เราฟังได้เลย
           </p>
         ) : (
-          <ul className="mt-10 grid gap-4 md:grid-cols-2">
+          // รายการรีวิวคั่นด้วยเส้น ไม่ใช้การ์ดซ้ำ ๆ
+          <ul className="mt-10 grid md:grid-cols-2 md:gap-x-12">
             {shopReviews.map((review) => (
-              <li key={review.id}>
-                <figure className="flex h-full flex-col rounded-xl border bg-card p-5 md:p-6">
+              <li key={review.id} className="border-t border-border py-6">
+                <figure>
                   <StarRating value={review.stars} />
-                  <blockquote className="mt-3 flex-1 text-base leading-relaxed">
-                    <p>“{review.content}”</p>
+                  <blockquote className="mt-3 text-base leading-relaxed">
+                    <p>{review.content}</p>
                   </blockquote>
-                  <figcaption className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <figcaption className="mt-3 flex flex-wrap gap-x-3 text-sm">
                     <span className="font-semibold">{review.reviewerName}</span>
-                    <span className="text-muted-foreground">
-                      มาเมื่อ {review.visitedOn}
-                    </span>
+                    <span className="text-muted-foreground">มาเมื่อ {review.visitedOn}</span>
                   </figcaption>
                 </figure>
               </li>

@@ -1,22 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Sans_Thai, Noto_Serif_Thai } from "next/font/google";
+import { Anuphan, Pridi } from "next/font/google";
 
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { shopInfo, shopTagline } from "@/lib/shop-data";
 import "./globals.css";
 
-// ฟอนต์เนื้อหา: IBM Plex Sans Thai (ไม่ใช่ variable font จึงต้องระบุน้ำหนัก)
-const plexSansThai = IBM_Plex_Sans_Thai({
-  variable: "--font-plex-thai",
+// ฟอนต์เนื้อหา: Anuphan (variable font ไฟล์เดียวครบทุกน้ำหนัก)
+const anuphan = Anuphan({
+  variable: "--font-anuphan",
   subsets: ["thai", "latin"],
-  weight: ["400", "500", "600"],
 });
 
-// ฟอนต์หัวข้อ: Noto Serif Thai แบบมีเชิง (variable font)
-const notoSerifThai = Noto_Serif_Thai({
-  variable: "--font-serif-thai",
+// ฟอนต์หัวข้อ: Pridi ตัวมีเชิงแบบงานพิมพ์ไทยเก่า (ไม่ใช่ variable font จึงต้องระบุน้ำหนัก)
+const pridi = Pridi({
+  variable: "--font-pridi",
   subsets: ["thai", "latin"],
+  weight: ["500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -29,14 +29,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf5eb",
+  themeColor: "#faf6f2",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${plexSansThai.variable} ${notoSerifThai.variable} h-full antialiased`}
+      className={`${anuphan.variable} ${pridi.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a

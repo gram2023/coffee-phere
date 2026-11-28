@@ -18,18 +18,18 @@ type ComingSoonProps = {
 export function ComingSoon({ title, phase, description, audience, user }: ComingSoonProps) {
   return (
     <section className="page-shell py-16 md:py-24">
-      <div className="mx-auto max-w-xl rounded-2xl border border-dashed bg-card p-8 text-center">
+      <div className="mx-auto max-w-xl rounded-xl border border-dashed bg-card p-8 text-center">
         <span
           aria-hidden="true"
-          className="mx-auto grid size-12 place-items-center rounded-full bg-accent text-olive"
+          className="mx-auto grid size-12 place-items-center rounded-full bg-secondary text-shutter"
         >
           <Hammer className="size-6" />
         </span>
-        <p className="mt-4 text-sm font-medium text-olive">กำลังสร้างใน {phase}</p>
+        <p className="mt-4 text-sm font-medium text-shutter">กำลังสร้างใน {phase}</p>
         <h1 className="mt-1 font-heading text-3xl font-semibold leading-snug">{title}</h1>
         <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
 
-        <dl className="mt-6 grid gap-2 rounded-xl bg-secondary/60 p-4 text-left text-sm sm:grid-cols-[auto_1fr] sm:gap-x-4">
+        <dl className="mt-6 grid gap-2 rounded-lg bg-secondary/60 p-4 text-left text-sm sm:grid-cols-[auto_1fr] sm:gap-x-4">
           <dt className="text-muted-foreground">ใครเข้าได้</dt>
           <dd className="font-medium">{audience}</dd>
           <dt className="text-muted-foreground">คุณคือ</dt>

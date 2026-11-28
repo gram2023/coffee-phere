@@ -48,7 +48,7 @@ function DesktopAccount({ user }: { user: NavUser }) {
         className="flex items-center gap-2 px-2 text-sm"
         title={`${user.name} (${ROLE_LABELS[user.role]})`}
       >
-        <UserRound className="size-5 shrink-0 text-olive" aria-hidden="true" />
+        <UserRound className="size-5 shrink-0 text-shutter" aria-hidden="true" />
         <span className="hidden max-w-32 truncate font-medium lg:inline">{user.name}</span>
         <span className="sr-only lg:hidden">{user.name}</span>
       </p>

@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "ไม่มีสิทธิ์เ
 export default function NoAccessPage() {
   return (
     <section className="page-shell py-16 md:py-24">
-      <div className="mx-auto max-w-md rounded-2xl border bg-card p-8 text-center">
+      <div className="mx-auto max-w-md rounded-xl border bg-card p-8 text-center">
         <span
           aria-hidden="true"
           className="mx-auto grid size-12 place-items-center rounded-full bg-secondary text-primary"

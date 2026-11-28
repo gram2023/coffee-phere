@@ -7,50 +7,50 @@ import { mainNav } from "@/lib/site-nav";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-espresso text-espresso-foreground">
+    <footer className="bg-teak text-teak-foreground">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
         <div>
           <BrandLogo tone="inverse" />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-espresso-foreground/80">
-            {shopTagline} คั่วเมล็ดเองในร้าน ชงสดทุกแก้ว
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-teak-foreground/80">
+            {shopTagline} ชงสดทุกแก้วจากเมล็ดที่คั่วในร้าน
           </p>
         </div>
 
         <div>
-          <h2 className="font-heading text-base font-semibold text-crema">
+          <h2 className="font-heading text-base font-semibold text-rose">
             ติดต่อเรา
           </h2>
           <ul className="mt-4 space-y-3 text-sm">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-crema" aria-hidden="true" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
               <span className="leading-relaxed">{shopInfo.address}</span>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 size-4 shrink-0 text-crema" aria-hidden="true" />
+              <Phone className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
               <a
                 href={phoneHref(shopInfo.phone)}
-                className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-crema/50"
+                className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
               >
                 {shopInfo.phone}
               </a>
             </li>
             <li className="flex gap-3">
-              <MessageCircle className="mt-0.5 size-4 shrink-0 text-crema" aria-hidden="true" />
+              <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
               <span>LINE: {shopInfo.lineId}</span>
             </li>
           </ul>
         </div>
 
         <div>
-          <h2 className="font-heading text-base font-semibold text-crema">
+          <h2 className="font-heading text-base font-semibold text-rose">
             เวลาเปิดร้าน
           </h2>
           <dl className="mt-4 space-y-3 text-sm">
             {shopInfo.openHours.map((row) => (
               <div key={row.days} className="flex gap-3">
-                <Clock className="mt-0.5 size-4 shrink-0 text-crema" aria-hidden="true" />
+                <Clock className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
                 <div>
-                  <dt className="text-espresso-foreground/80">{row.days}</dt>
+                  <dt className="text-teak-foreground/80">{row.days}</dt>
                   <dd className="font-medium">{row.time}</dd>
                 </div>
               </div>
@@ -59,8 +59,8 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="border-t border-espresso-foreground/15">
-        <div className="page-shell flex flex-col gap-3 py-5 text-sm text-espresso-foreground/80 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-teak-foreground/15">
+        <div className="page-shell flex flex-col gap-3 py-5 text-sm text-teak-foreground/80 sm:flex-row sm:items-center sm:justify-between">
           <p>© {shopInfo.name} สงวนลิขสิทธิ์</p>
           <nav aria-label="ลิงก์ท้ายเว็บ">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -68,7 +68,7 @@ export function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-sm underline-offset-4 outline-none hover:text-espresso-foreground hover:underline focus-visible:ring-3 focus-visible:ring-crema/50"
+                    className="rounded-sm underline-offset-4 outline-none hover:text-teak-foreground hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
                   >
                     {item.label}
                   </Link>

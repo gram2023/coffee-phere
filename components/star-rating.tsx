@@ -23,7 +23,7 @@ export function StarRating({ value, className }: StarRatingProps) {
       // (ไม่งั้นแถบดาวสีส้มที่กว้างเป็น % จะคิดจากความกว้างการ์ด แล้วดาวเต็มทุกดวง)
       className={cn("relative inline-flex w-fit shrink-0", className)}
     >
-      <span className="flex gap-0.5 text-border" aria-hidden="true">
+      <span className="flex gap-0.5 text-input" aria-hidden="true">
         {STARS.map((i) => (
           <Star key={i} className="size-4 fill-current" />
         ))}

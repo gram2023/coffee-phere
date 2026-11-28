@@ -10,7 +10,7 @@ import { cartLink } from "@/lib/site-nav";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md">
       <div className="page-shell flex h-16 items-center gap-2">
         <BrandLogo />
 
@@ -35,6 +35,8 @@ export function SiteHeader() {
           </Suspense>
         </div>
       </div>
+      {/* ลายไม้ฉลุใต้ชายคาแบบบ้านวงศ์บุรี ลายประจำร้าน */}
+      <div aria-hidden="true" className="fretwork" />
     </header>
   );
 }

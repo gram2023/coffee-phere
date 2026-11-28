@@ -9,7 +9,6 @@ export function GallerySection() {
       <div className="page-shell">
         <SectionHeading
           id="gallery-title"
-          eyebrow="บรรยากาศในร้าน"
           title={["มุมโปรดที่ลูกค้า", "ชอบมานั่ง"]}
           description="มีทั้งโต๊ะริมหน้าต่าง ที่นั่งหน้าบาร์ และสวนเล็ก ๆ หลังร้าน เลือกมุมที่ชอบได้เลย"
         />
@@ -31,7 +30,7 @@ export function GallerySection() {
                 index === 0 && "md:col-span-2 md:row-span-2",
               )}
             >
-              <figure className="relative h-full overflow-hidden rounded-xl bg-muted">
+              <figure className="relative h-full overflow-hidden rounded-lg bg-muted">
                 <GalleryScene
                   scene={image.scene}
                   className={cn(
@@ -39,7 +38,7 @@ export function GallerySection() {
                     index === 0 && "md:aspect-auto md:h-full",
                   )}
                 />
-                <figcaption className="absolute inset-x-3 bottom-3 rounded-lg bg-background/90 px-3 py-2 text-sm font-medium text-foreground backdrop-blur-sm">
+                <figcaption className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-3 py-2 text-sm font-medium text-foreground backdrop-blur-sm">
                   {image.caption}
                 </figcaption>
               </figure>

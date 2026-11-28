@@ -7,8 +7,8 @@ type Tone = "error" | "success" | "info";
 
 const TONE_STYLES: Record<Tone, string> = {
   error: "border-destructive/30 bg-destructive/5 text-destructive",
-  success: "border-olive/30 bg-accent/60 text-accent-foreground",
-  info: "border-crema bg-crema/20 text-foreground",
+  success: "border-shutter/30 bg-shutter/10 text-shutter",
+  info: "border-teak-gold/40 bg-rose/30 text-foreground",
 };
 
 const TONE_ICONS = { error: CircleAlert, success: CircleCheck, info: Info } as const;

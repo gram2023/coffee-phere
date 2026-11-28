@@ -23,9 +23,7 @@ export function BrandLogo({ className, tone = "default" }: BrandLogoProps) {
         aria-hidden="true"
         className={cn(
           "grid size-9 place-items-center rounded-full",
-          tone === "inverse"
-            ? "bg-crema text-espresso"
-            : "bg-primary text-primary-foreground",
+          tone === "inverse" ? "bg-rose text-teak" : "bg-teak text-teak-foreground",
         )}
       >
         <Coffee className="size-5" />

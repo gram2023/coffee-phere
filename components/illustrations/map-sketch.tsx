@@ -26,11 +26,11 @@ export function MapSketch({ className }: { className?: string }) {
       {/* สวนสาธารณะและลำน้ำ */}
       <path
         d="M24 40c40-20 100-12 118 18s-6 64-48 70-82-6-88-40 0-38 18-48z"
-        className="fill-olive/30"
+        className="fill-shutter/30"
       />
       <path
         d="M-10 262c80-30 140 10 210-14s120-60 210-44"
-        className="fill-none stroke-olive/20"
+        className="fill-none stroke-shutter/20"
         strokeWidth="22"
       />
       {/* ถนน */}
@@ -48,12 +48,12 @@ export function MapSketch({ className }: { className?: string }) {
         />
       ))}
       {/* หมุดตำแหน่งร้าน */}
-      <ellipse cx="250" cy="176" rx="16" ry="5" className="fill-espresso/25" />
+      <ellipse cx="250" cy="176" rx="16" ry="5" className="fill-teak/25" />
       <path
         d="M250 174c-18-22-28-36-28-50a28 28 0 0 1 56 0c0 14-10 28-28 50z"
         className="fill-primary"
       />
-      <circle cx="250" cy="124" r="10" className="fill-crema" />
+      <circle cx="250" cy="124" r="10" className="fill-card" />
     </svg>
   );
 }

@@ -17,11 +17,7 @@ export function AboutSection() {
     >
       <div className="page-shell grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
         <div>
-          <SectionHeading
-            id="about-title"
-            eyebrow="แนะนำร้าน"
-            title="คั่วเอง ชงเอง ใส่ใจทุกแก้ว"
-          />
+          <SectionHeading id="about-title" title="คั่วเอง ชงเอง ใส่ใจทุกแก้ว" />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
             {shopInfo.intro.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
@@ -29,22 +25,17 @@ export function AboutSection() {
           </div>
         </div>
 
-        <ul className="divide-y divide-border rounded-xl border bg-background">
+        <ul className="grid gap-7">
           {shopInfo.highlights.map((item) => {
             const Icon = HIGHLIGHT_ICONS[item.icon];
             return (
-              <li key={item.title} className="flex gap-4 p-5">
-                <span
-                  aria-hidden="true"
-                  className="grid size-11 shrink-0 place-items-center rounded-full bg-accent text-olive"
-                >
-                  <Icon className="size-5" />
-                </span>
+              <li key={item.title} className="flex gap-4">
+                <Icon className="mt-1 size-6 shrink-0 text-teak-gold" aria-hidden="true" />
                 <div>
-                  <h3 className="font-heading text-lg font-semibold leading-snug">
+                  <h3 className="font-heading text-xl font-semibold leading-snug">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-1 leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 </div>

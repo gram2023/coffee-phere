@@ -112,7 +112,7 @@ export function MobileNav({ pathname, user }: MobileNavProps) {
           {user ? (
             <>
               <p className="flex items-center gap-2 text-sm">
-                <UserRound className="size-4 shrink-0 text-olive" aria-hidden="true" />
+                <UserRound className="size-4 shrink-0 text-shutter" aria-hidden="true" />
                 <span className="min-w-0 truncate font-medium">{user.name}</span>
                 <span className="shrink-0 text-muted-foreground">
                   ({ROLE_LABELS[user.role]})
