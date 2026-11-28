@@ -95,6 +95,8 @@
   --shutter: #2f5d50;
   --shutter-foreground: #faf6f2;
   --star: #b0743a;
+  /* ความสูงแถบเมนูบน (h-16 = 64px) + ลายไม้ฉลุ (10px) ใช้ให้แถบอื่นติดอยู่ใต้พอดี */
+  --header-height: 74px;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
