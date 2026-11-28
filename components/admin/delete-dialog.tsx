@@ -21,10 +21,15 @@ type DeleteDialogProps = {
   /** ชื่อรายการ แสดงในคำถามยืนยัน */
   name: string;
   action: (prev: AdminFormState, formData: FormData) => Promise<AdminFormState>;
+  /** คำอธิบายในกล่องยืนยัน */
+  description?: string;
 };
 
+const DEFAULT_DESCRIPTION =
+  "ลบแล้วกู้คืนไม่ได้ และรูปของรายการนี้จะถูกลบด้วย ถ้าแค่ของหมดชั่วคราว ให้กด “ปิดขาย” แทน";
+
 /** ปุ่ม "ลบ" ที่ต้องยืนยันก่อน ลบแล้วกู้คืนไม่ได้ */
-export function DeleteDialog({ id, name, action }: DeleteDialogProps) {
+export function DeleteDialog({ id, name, action, description = DEFAULT_DESCRIPTION }: DeleteDialogProps) {
   const [open, setOpen] = useState(false);
   const [state, formAction, pending] = useActionState(
     async (prev: AdminFormState, formData: FormData) => {
@@ -45,9 +50,7 @@ export function DeleteDialog({ id, name, action }: DeleteDialogProps) {
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>ลบ “{name}” ไหม?</AlertDialogTitle>
-          <AlertDialogDescription>
-            ลบแล้วกู้คืนไม่ได้ และรูปของรายการนี้จะถูกลบด้วย ถ้าแค่ของหมดชั่วคราว ให้กด “ปิดขาย” แทน
-          </AlertDialogDescription>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
         </AlertDialogHeader>
         {state.status === "error" && state.message ? (
           <FormMessage tone="error">{state.message}</FormMessage>

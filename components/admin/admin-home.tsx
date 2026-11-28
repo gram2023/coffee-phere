@@ -38,7 +38,7 @@ const SECTIONS: AdminSection[] = [
     title: "หน้าแรกของร้าน",
     description: "ข้อมูลร้าน รูปบรรยากาศ และรีวิว",
     icon: House,
-    status: "กำลังทำในขั้นถัดไป",
+    href: "/admin/home",
   },
   {
     title: "จอออร์เดอร์",

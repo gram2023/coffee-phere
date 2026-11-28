@@ -1,7 +1,13 @@
 import "server-only";
 
 import { UUID_PATTERN } from "@/lib/admin/form";
-import type { CoffeeBeanRow, MenuItemRow } from "@/lib/supabase/database.types";
+import type {
+  CoffeeBeanRow,
+  GalleryImageRow,
+  MenuItemRow,
+  ShopInfoRow,
+  ShopReviewRow,
+} from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 
 /*
@@ -51,5 +57,44 @@ export async function getAdminBean(id: string): Promise<CoffeeBeanRow | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("coffee_beans").select("*").eq("id", id).maybeSingle();
   if (error) throw new Error(`โหลดเมล็ดกาแฟไม่สำเร็จ: ${error.message}`);
+  return data;
+}
+
+/** ข้อมูลร้านแถวเดียว (null = ยังไม่มีในฐานข้อมูล) */
+export async function getAdminShopInfo(): Promise<ShopInfoRow | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("shop_info").select("*").eq("id", 1).maybeSingle();
+  if (error) throw new Error(`โหลดข้อมูลร้านไม่สำเร็จ: ${error.message}`);
+  return data;
+}
+
+export async function getAdminGallery(): Promise<GalleryImageRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("gallery_images")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: true });
+  if (error) throw new Error(`โหลดรูปบรรยากาศไม่สำเร็จ: ${error.message}`);
+  return data;
+}
+
+/** รีวิวทั้งหมด รวมที่ซ่อนอยู่ (RLS ให้แอดมินเห็นทั้งหมด) */
+export async function getAdminReviews(): Promise<ShopReviewRow[]> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("shop_reviews")
+    .select("*")
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+  if (error) throw new Error(`โหลดรีวิวไม่สำเร็จ: ${error.message}`);
+  return data;
+}
+
+export async function getAdminReview(id: string): Promise<ShopReviewRow | null> {
+  if (!UUID_PATTERN.test(id)) return null;
+  const supabase = await createClient();
+  const { data, error } = await supabase.from("shop_reviews").select("*").eq("id", id).maybeSingle();
+  if (error) throw new Error(`โหลดรีวิวไม่สำเร็จ: ${error.message}`);
   return data;
 }
