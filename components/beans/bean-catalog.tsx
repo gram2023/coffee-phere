@@ -53,10 +53,11 @@ export async function BeanCatalog() {
 
 function BeanRow({ bean }: { bean: CoffeeBeanRow }) {
   const status = beanStockStatus(bean);
+  const imageUrl = publicImageUrl("beans", bean.image_path);
 
   return (
     <li className="flex gap-4 border-t border-border py-5">
-      <ProductThumb src={publicImageUrl("beans", bean.image_path)} kind="bean" />
+      <ProductThumb src={imageUrl} kind="bean" />
       <div className="min-w-0 flex-1">
         <PriceLine name={bean.name} price={formatBaht(bean.price)} />
         <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
@@ -84,10 +85,12 @@ function BeanRow({ bean }: { bean: CoffeeBeanRow }) {
           ) : (
             <BeanOrderSheet
               bean={{
+                id: bean.id,
                 name: bean.name,
                 price: bean.price,
                 stock: bean.stock,
                 packSizeG: bean.pack_size_g,
+                imageUrl,
               }}
             />
           )}

@@ -1,13 +1,10 @@
 import { Suspense } from "react";
-import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
 
 import { BrandLogo } from "@/components/brand-logo";
+import { CartNavLink } from "@/components/cart/cart-nav-link";
 import { HeaderAccount, HeaderAccountFallback } from "@/components/header-account";
 import { ActiveDesktopNav, DesktopNav } from "@/components/site-nav";
-import { Button } from "@/components/ui/button";
 import { getShopInfo } from "@/lib/data/shop";
-import { cartLink } from "@/lib/site-nav";
 
 export async function SiteHeader() {
   const shop = await getShopInfo();
@@ -26,12 +23,7 @@ export async function SiteHeader() {
         </Suspense>
 
         <div className="ml-auto flex items-center gap-1 md:gap-2">
-          <Button asChild variant="ghost" className="h-11 gap-2 px-3 text-sm">
-            <Link href={cartLink.href}>
-              <ShoppingBag className="size-5" aria-hidden="true" />
-              <span className="sr-only lg:not-sr-only">{cartLink.label}</span>
-            </Link>
-          </Button>
+          <CartNavLink />
           {/* สถานะล็อกอินอ่านจาก cookie ตอนเปิดหน้า จึงแยกโหลดใน Suspense */}
           <Suspense fallback={<HeaderAccountFallback />}>
             <HeaderAccount />

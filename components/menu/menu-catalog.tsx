@@ -74,10 +74,11 @@ export async function MenuCatalog() {
 function MenuRow({ item }: { item: MenuItemRow }) {
   const options = menuPriceOptions(item);
   const soldOut = !item.is_available;
+  const imageUrl = publicImageUrl("menu", item.image_path);
 
   return (
     <li className="flex gap-4 border-t border-border py-5">
-      <ProductThumb src={publicImageUrl("menu", item.image_path)} kind="drink" />
+      <ProductThumb src={imageUrl} kind="drink" />
       <div className="min-w-0 flex-1">
         <PriceLine name={item.name} price={priceRangeLabel(options)} />
         {item.description ? (
@@ -102,10 +103,12 @@ function MenuRow({ item }: { item: MenuItemRow }) {
           ) : (
             <MenuOrderSheet
               item={{
+                id: item.id,
                 name: item.name,
                 description: item.description,
                 sweetnessEnabled: item.sweetness_enabled,
                 options,
+                imageUrl,
               }}
             />
           )}

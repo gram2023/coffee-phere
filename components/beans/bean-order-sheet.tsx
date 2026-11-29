@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ShoppingBag } from "lucide-react";
 
+import { FormMessage } from "@/components/auth/form-message";
+import { useCart } from "@/components/cart/use-cart";
 import { QuantityStepper } from "@/components/catalog/quantity-stepper";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -17,19 +21,47 @@ import {
 import { formatBaht, MAX_QUANTITY } from "@/lib/catalog";
 
 export type BeanOrderItem = {
+  id: string;
   name: string;
   price: number;
   stock: number;
   packSizeG: number;
+  imageUrl: string | null;
 };
 
-/** ปุ่ม "สั่ง" + แผงเลือกจำนวนถุง (ไม่เกินของที่เหลือ) การใส่ตะกร้าจะเปิดใช้ใน Phase 4 */
+/** ปุ่ม "สั่ง" + แผงเลือกจำนวนถุง (ไม่เกินของที่เหลือ) แล้วใส่ตะกร้า */
 export function BeanOrderSheet({ bean }: { bean: BeanOrderItem }) {
+  const { add } = useCart();
+  const [open, setOpen] = useState(false);
   const [quantity, setQuantity] = useState(1);
+  const [added, setAdded] = useState<{ quantity: number; capped: boolean } | null>(null);
   const max = Math.max(1, Math.min(bean.stock, MAX_QUANTITY));
 
+  function handleOpenChange(next: boolean) {
+    setOpen(next);
+    if (!next) {
+      setAdded(null);
+      setQuantity(1);
+    }
+  }
+
+  function addToCart() {
+    const capped = add({
+      type: "bean",
+      id: bean.id,
+      name: bean.name,
+      unitPrice: bean.price,
+      quantity,
+      temperature: null,
+      sweetness: null,
+      imageUrl: bean.imageUrl,
+      maxQuantity: max,
+    });
+    setAdded({ quantity, capped });
+  }
+
   return (
-    <Sheet>
+    <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger asChild>
         <Button className="h-10 px-5 text-sm">สั่ง</Button>
       </SheetTrigger>
@@ -42,30 +74,48 @@ export function BeanOrderSheet({ bean }: { bean: BeanOrderItem }) {
             </SheetDescription>
           </SheetHeader>
 
-          <div className="px-4 pb-2">
-            <QuantityStepper value={quantity} onChange={setQuantity} max={max} unit="ถุง" />
-            {bean.stock <= MAX_QUANTITY ? (
-              <p className="mt-2 text-right text-sm text-muted-foreground">
-                เหลือ {bean.stock} ถุง
-              </p>
-            ) : null}
-          </div>
+          {added ? (
+            <div className="space-y-4 px-4 pb-6">
+              <FormMessage tone="success">
+                ใส่ “{bean.name}” {added.quantity} ถุงลงตะกร้าแล้ว
+                {added.capped ? ` (ในตะกร้ามีครบจำนวนที่เหลือในร้านแล้ว ${max} ถุง)` : ""}
+              </FormMessage>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Button asChild className="h-12 text-base">
+                  <Link href="/cart">ดูตะกร้า</Link>
+                </Button>
+                <SheetClose asChild>
+                  <Button variant="outline" className="h-12 text-base">
+                    เลือกเมล็ดต่อ
+                  </Button>
+                </SheetClose>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="px-4 pb-2">
+                <QuantityStepper value={quantity} onChange={setQuantity} max={max} unit="ถุง" />
+                {bean.stock <= MAX_QUANTITY ? (
+                  <p className="mt-2 text-right text-sm text-muted-foreground">
+                    เหลือ {bean.stock} ถุง
+                  </p>
+                ) : null}
+              </div>
 
-          <SheetFooter className="mt-2 border-t">
-            <p className="flex items-baseline justify-between">
-              <span className="text-muted-foreground">รวม</span>
-              <span className="font-heading text-2xl font-semibold tabular-nums">
-                {formatBaht(bean.price * quantity)}
-              </span>
-            </p>
-            <Button disabled className="h-12 w-full gap-2 text-base">
-              <ShoppingBag className="size-5" aria-hidden="true" />
-              ใส่ตะกร้า
-            </Button>
-            <p className="text-center text-sm text-muted-foreground">
-              ระบบตะกร้าจะเปิดให้ใช้เร็ว ๆ นี้
-            </p>
-          </SheetFooter>
+              <SheetFooter className="mt-2 border-t">
+                <p className="flex items-baseline justify-between">
+                  <span className="text-muted-foreground">รวม</span>
+                  <span className="font-heading text-2xl font-semibold tabular-nums">
+                    {formatBaht(bean.price * quantity)}
+                  </span>
+                </p>
+                <Button className="h-12 w-full gap-2 text-base" onClick={addToCart}>
+                  <ShoppingBag className="size-5" aria-hidden="true" />
+                  ใส่ตะกร้า
+                </Button>
+              </SheetFooter>
+            </>
+          )}
         </div>
       </SheetContent>
     </Sheet>

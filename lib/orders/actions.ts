@@ -1,0 +1,109 @@
+"use server";
+
+import { MAX_CART_LINES } from "@/lib/cart";
+import { orderErrorMessage, type PlaceOrderState } from "@/lib/orders/form";
+import type { FulfillmentType, Json } from "@/lib/supabase/database.types";
+import { createClient } from "@/lib/supabase/server";
+
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const PHONE = /^[0-9+\-\s()]{9,20}$/;
+
+function text(formData: FormData, name: string): string {
+  const value = formData.get(name);
+  return typeof value === "string" ? value.trim() : "";
+}
+
+/** อ่านรายการจากตะกร้า (ส่งมาเป็น JSON) ตรวจรูปแบบเบื้องต้น ฐานข้อมูลจะตรวจละเอียดอีกรอบ */
+function parseItems(raw: string): unknown[] | null {
+  let items: unknown;
+  try {
+    items = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!Array.isArray(items) || items.length === 0 || items.length > MAX_CART_LINES) return null;
+  const valid = items.every((item) => {
+    if (typeof item !== "object" || item === null) return false;
+    const { type, id, quantity } = item as Record<string, unknown>;
+    return (
+      (type === "menu" || type === "bean") &&
+      typeof id === "string" &&
+      UUID.test(id) &&
+      Number.isInteger(quantity) &&
+      (quantity as number) >= 1 &&
+      (quantity as number) <= 20
+    );
+  });
+  return valid ? items : null;
+}
+
+/**
+ * สร้างออร์เดอร์จากตะกร้า
+ * ราคา ยอดรวม และการตัดสต็อก ฐานข้อมูลคิดเองทั้งหมด (ฟังก์ชัน create_order)
+ */
+export async function placeOrder(
+  _prev: PlaceOrderState,
+  formData: FormData,
+): Promise<PlaceOrderState> {
+  const items = parseItems(text(formData, "items"));
+  if (!items) {
+    return { status: "error", message: "ตะกร้าว่างหรือข้อมูลไม่ถูกต้อง กรุณาเพิ่มสินค้าใหม่อีกครั้ง" };
+  }
+
+  const fulfillment = text(formData, "fulfillment") as FulfillmentType;
+  if (fulfillment !== "pickup" && fulfillment !== "delivery") {
+    return { status: "error", message: "กรุณาเลือกรับที่ร้านหรือจัดส่ง" };
+  }
+
+  const errors: Record<string, string> = {};
+  const customerName = text(formData, "customer_name");
+  if (!customerName) errors.customer_name = "กรุณากรอกชื่อผู้รับ";
+  else if (customerName.length > 100) errors.customer_name = "ชื่อยาวเกิน 100 ตัวอักษร";
+
+  const phone = text(formData, "phone");
+  if (phone && !PHONE.test(phone)) errors.phone = "เบอร์โทรไม่ถูกต้อง";
+  else if (fulfillment === "delivery" && !phone) errors.phone = "การจัดส่งต้องกรอกเบอร์โทร";
+
+  const address = fulfillment === "delivery" ? text(formData, "address") : "";
+  if (fulfillment === "delivery" && !address) errors.address = "กรุณากรอกที่อยู่สำหรับจัดส่ง";
+  else if (address.length > 500) errors.address = "ที่อยู่ยาวเกิน 500 ตัวอักษร";
+
+  const note = text(formData, "note");
+  if (note.length > 300) errors.note = "หมายเหตุยาวเกิน 300 ตัวอักษร";
+
+  if (Object.keys(errors).length > 0) {
+    return { status: "error", message: "กรุณาแก้ช่องที่มีข้อความสีแดง", fieldErrors: errors };
+  }
+
+  const supabase = await createClient();
+  const { data: claims } = await supabase.auth.getClaims();
+  const userId = claims?.claims?.sub;
+  if (!userId) return { status: "error", message: orderErrorMessage({ message: "NOT_AUTHENTICATED" }) };
+
+  const { data: orderId, error } = await supabase.rpc("create_order", {
+    p_items: items as Json,
+    p_fulfillment: fulfillment,
+    p_customer_name: customerName,
+    p_phone: phone,
+    p_address: address,
+    p_note: note,
+  });
+  if (error || !orderId) {
+    if (error) console.error("[order:create]", error.message, error.details ?? "");
+    return { status: "error", message: orderErrorMessage(error ?? { message: "" }) };
+  }
+
+  // จำเบอร์และที่อยู่ไว้ในโปรไฟล์สำหรับครั้งหน้า (ไม่สำเร็จก็ไม่กระทบออร์เดอร์)
+  if (formData.get("save_profile") === "on" && (phone || address)) {
+    const { error: profileError } = await supabase
+      .from("profiles")
+      .update({
+        ...(phone ? { phone } : {}),
+        ...(address ? { address } : {}),
+      })
+      .eq("id", userId);
+    if (profileError) console.error("[order:save-profile]", profileError.message);
+  }
+
+  return { status: "success", orderId };
+}
