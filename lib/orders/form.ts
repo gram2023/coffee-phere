@@ -45,9 +45,14 @@ export const ORDER_STATUS_HINTS: Record<OrderStatus, string> = {
   ready: "มารับที่ร้านได้เลย แสดงเลขออร์เดอร์นี้ที่เคาน์เตอร์",
   delivering: "ออร์เดอร์กำลังเดินทางไปหาคุณ",
   completed: "ขอบคุณที่อุดหนุนร้านเรา",
-  rejected: "ร้านตรวจแล้วสลิปไม่ถูกต้อง กรุณาติดต่อร้าน",
+  rejected: "ร้านตรวจแล้วสลิปไม่ถูกต้อง แนบสลิปใหม่ หรือยกเลิกออร์เดอร์ได้",
   cancelled: "ออร์เดอร์นี้ถูกยกเลิกแล้ว ถ้ายังอยากได้สินค้า สั่งใหม่ได้เลย",
 };
+
+/** สถานะที่ลูกค้ายังจ่าย/แนบสลิป หรือยกเลิกเองได้ (ตรงกับ submit_payment_slip และ cancel_my_order) */
+export function isAwaitingPayment(status: OrderStatus): boolean {
+  return status === "pending_payment" || status === "rejected";
+}
 
 /** แปลง error จากฟังก์ชันในฐานข้อมูล (ดู migrations/0003) เป็นข้อความที่ลูกค้าเข้าใจ */
 export function orderErrorMessage(error: { message: string; details?: string | null }): string {

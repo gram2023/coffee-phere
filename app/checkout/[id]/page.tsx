@@ -7,7 +7,7 @@ import { CancelOrderDialog } from "@/components/orders/cancel-order-dialog";
 import { OrderSummary } from "@/components/orders/order-summary";
 import { PromptPayCard } from "@/components/orders/promptpay-card";
 import { SlipUploadForm } from "@/components/orders/slip-upload-form";
-import { ORDER_STATUS_LABELS } from "@/lib/orders/form";
+import { isAwaitingPayment, ORDER_STATUS_LABELS } from "@/lib/orders/form";
 import { promptPayQrDataUrl } from "@/lib/orders/payment-qr";
 import { getMyOrder, getPromptPayId } from "@/lib/orders/queries";
 
@@ -34,7 +34,8 @@ async function CheckoutContent({
   const { order, items } = result;
 
   // แนบสลิปแล้ว หรือยกเลิกแล้ว → ไม่ต้องจ่ายอีก ไปหน้าติดตามออร์เดอร์
-  if (order.status !== "pending_payment") redirect(`/orders/${order.id}`);
+  // (สลิปถูกปฏิเสธ = ยังอยู่หน้านี้ เพื่อแนบสลิปใหม่)
+  if (!isAwaitingPayment(order.status)) redirect(`/orders/${order.id}`);
 
   const promptPayId = await getPromptPayId();
   const qrDataUrl = promptPayId ? await promptPayQrDataUrl(promptPayId, order.total) : null;
@@ -46,6 +47,14 @@ async function CheckoutContent({
         <h1 className="font-heading text-4xl font-semibold tabular-nums">{order.order_no}</h1>
         <p className="mt-1 font-medium">{ORDER_STATUS_LABELS[order.status]}</p>
       </header>
+
+      {order.status === "rejected" ? (
+        <FormMessage tone="error">
+          ร้านปฏิเสธสลิปก่อนหน้า{order.reject_reason ? `เพราะ: ${order.reject_reason}` : ""}
+          <br />
+          ตรวจยอดเงินแล้วแนบสลิปใหม่ หรือติดต่อร้านถ้าโอนไปแล้วจริง
+        </FormMessage>
+      ) : null}
 
       {promptPayId && qrDataUrl ? (
         <>

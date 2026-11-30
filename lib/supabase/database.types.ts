@@ -149,6 +149,8 @@ export type OrderRow = {
   /** path ใน bucket "slips" (ส่วนตัว) */
   slip_path: string | null;
   paid_at: string | null;
+  /** เหตุผลที่พนักงานปฏิเสธสลิปครั้งล่าสุด (migrations/0004) */
+  reject_reason: string | null;
   created_at: string;
   updated_at: string;
 };
@@ -212,6 +214,11 @@ export type Database = {
       };
       cancel_my_order: {
         Args: { p_order_id: string };
+        Returns: undefined;
+      };
+      /** พนักงาน/แอดมินเปลี่ยนสถานะ (ดู supabase/migrations/0004) */
+      staff_set_order_status: {
+        Args: { p_order_id: string; p_next: OrderStatus; p_reason?: string | null };
         Returns: undefined;
       };
     };

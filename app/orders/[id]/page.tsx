@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ProtectedPage } from "@/components/auth/protected-page";
 import { OrderSummary } from "@/components/orders/order-summary";
 import { Button } from "@/components/ui/button";
-import { ORDER_STATUS_HINTS, ORDER_STATUS_LABELS } from "@/lib/orders/form";
+import { isAwaitingPayment, ORDER_STATUS_HINTS, ORDER_STATUS_LABELS } from "@/lib/orders/form";
 import { getMyOrder } from "@/lib/orders/queries";
 
 export const metadata: Metadata = { title: "ติดตามออร์เดอร์" };
@@ -32,7 +32,7 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
   const result = await getMyOrder(id);
   if (!result) notFound();
   const { order, items } = result;
-  const pendingPayment = order.status === "pending_payment";
+  const awaitingPayment = isAwaitingPayment(order.status);
 
   return (
     <div className="page-shell max-w-2xl space-y-8 pt-10 pb-16 md:pt-14">
@@ -47,12 +47,19 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
           {ORDER_STATUS_HINTS[order.status]}
         </p>
+        {order.status === "rejected" && order.reject_reason ? (
+          <p className="mx-auto mt-3 max-w-md rounded-md bg-destructive/5 px-3 py-2 text-sm text-destructive">
+            เหตุผล: {order.reject_reason}
+          </p>
+        ) : null}
         {IN_PROGRESS.has(order.status) ? (
           <p className="mt-2 text-xs text-muted-foreground">รีเฟรชหน้านี้เพื่อดูสถานะล่าสุด</p>
         ) : null}
-        {pendingPayment ? (
+        {awaitingPayment ? (
           <Button asChild className="mt-6 h-12 px-8 text-base">
-            <Link href={`/checkout/${order.id}`}>ไปชำระเงิน</Link>
+            <Link href={`/checkout/${order.id}`}>
+              {order.status === "rejected" ? "แนบสลิปใหม่" : "ไปชำระเงิน"}
+            </Link>
           </Button>
         ) : null}
       </header>
