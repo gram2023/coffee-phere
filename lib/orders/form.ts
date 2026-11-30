@@ -49,6 +49,15 @@ export const ORDER_STATUS_HINTS: Record<OrderStatus, string> = {
   cancelled: "ออร์เดอร์นี้ถูกยกเลิกแล้ว ถ้ายังอยากได้สินค้า สั่งใหม่ได้เลย",
 };
 
+/** "29 พ.ย. 2569 14:32" ตามเวลาไทยเสมอ (เซิร์ฟเวอร์อาจตั้งเวลาเป็น UTC) */
+export function formatThaiDateTime(value: string): string {
+  return new Date(value).toLocaleString("th-TH", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Bangkok",
+  });
+}
+
 /** สถานะที่ลูกค้ายังจ่าย/แนบสลิป หรือยกเลิกเองได้ (ตรงกับ submit_payment_slip และ cancel_my_order) */
 export function isAwaitingPayment(status: OrderStatus): boolean {
   return status === "pending_payment" || status === "rejected";

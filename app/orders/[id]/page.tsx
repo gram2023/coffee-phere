@@ -3,23 +3,18 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ProtectedPage } from "@/components/auth/protected-page";
+import { OrderLiveStatus } from "@/components/orders/order-live-status";
 import { OrderSummary } from "@/components/orders/order-summary";
 import { Button } from "@/components/ui/button";
-import { isAwaitingPayment, ORDER_STATUS_HINTS, ORDER_STATUS_LABELS } from "@/lib/orders/form";
+import {
+  formatThaiDateTime,
+  isAwaitingPayment,
+  ORDER_STATUS_HINTS,
+  ORDER_STATUS_LABELS,
+} from "@/lib/orders/form";
 import { getMyOrder } from "@/lib/orders/queries";
 
 export const metadata: Metadata = { title: "ติดตามออร์เดอร์" };
-
-/** สถานะที่ยังรอร้านทำอะไรต่อ (Phase 5 จะอัปเดตเองแบบ realtime ตอนนี้ต้องรีเฟรชหน้า) */
-const IN_PROGRESS = new Set(["paid", "accepted", "preparing", "ready", "delivering"]);
-
-function formatThaiDateTime(value: string): string {
-  return new Date(value).toLocaleString("th-TH", {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: "Asia/Bangkok",
-  });
-}
 
 export default function OrderPage({ params }: PageProps<"/orders/[id]">) {
   return (
@@ -52,9 +47,6 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
             เหตุผล: {order.reject_reason}
           </p>
         ) : null}
-        {IN_PROGRESS.has(order.status) ? (
-          <p className="mt-2 text-xs text-muted-foreground">รีเฟรชหน้านี้เพื่อดูสถานะล่าสุด</p>
-        ) : null}
         {awaitingPayment ? (
           <Button asChild className="mt-6 h-12 px-8 text-base">
             <Link href={`/checkout/${order.id}`}>
@@ -62,6 +54,8 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
             </Link>
           </Button>
         ) : null}
+        {/* แสดงทุกสถานะ: ตัวนี้ทั้งฟังการเปลี่ยนแปลงสดและส่งเสียงเตือน */}
+        <OrderLiveStatus orderId={order.id} orderNo={order.order_no} status={order.status} />
       </header>
 
       <section aria-labelledby="order-items-title" className="space-y-3">

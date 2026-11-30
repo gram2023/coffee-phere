@@ -61,6 +61,57 @@ export async function getPromptPayId(): Promise<string | null> {
   return data?.promptpay_id ?? null;
 }
 
+export type MyOrderListItem = Pick<
+  OrderRow,
+  "id" | "order_no" | "status" | "fulfillment" | "total" | "created_at"
+> & {
+  /** เช่น "ลาเต้ ×2, อเมริกาโน่ ×1 และอีก 2 รายการ" */
+  summary: string;
+};
+
+const MAX_LISTED_ORDERS = 50;
+
+function summarizeItems(items: Pick<OrderItemRow, "name_snapshot" | "quantity">[]): string {
+  const shown = items.slice(0, 2).map((item) => `${item.name_snapshot} ×${item.quantity}`);
+  const more = items.length - shown.length;
+  return more > 0 ? `${shown.join(", ")} และอีก ${more} รายการ` : shown.join(", ");
+}
+
+/**
+ * ออร์เดอร์ของคนที่ล็อกอินอยู่ ล่าสุดก่อน
+ * กรองด้วย user_id เสมอ เพราะ RLS ให้พนักงาน/แอดมินเห็นออร์เดอร์ของทุกคน
+ */
+export async function getMyOrders(): Promise<MyOrderListItem[]> {
+  const user = await getCurrentUser();
+  if (!user) return [];
+  const supabase = await createClient();
+
+  const { data: orders, error } = await supabase
+    .from("orders")
+    .select("id, order_no, status, fulfillment, total, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(MAX_LISTED_ORDERS);
+  if (error) throw new Error(`โหลดออร์เดอร์ไม่สำเร็จ: ${error.message}`);
+  if (orders.length === 0) return [];
+
+  const { data: items, error: itemsError } = await supabase
+    .from("order_items")
+    .select("order_id, name_snapshot, quantity")
+    .in(
+      "order_id",
+      orders.map((order) => order.id),
+    )
+    .order("item_type", { ascending: false })
+    .order("name_snapshot", { ascending: true });
+  if (itemsError) throw new Error(`โหลดรายการในออร์เดอร์ไม่สำเร็จ: ${itemsError.message}`);
+
+  return orders.map((order) => ({
+    ...order,
+    summary: summarizeItems(items.filter((item) => item.order_id === order.id)),
+  }));
+}
+
 export type OrderWithItems = { order: OrderRow; items: OrderItemRow[] };
 
 /** ออร์เดอร์ของลูกค้าที่ล็อกอินอยู่ (RLS กันไม่ให้เห็นของคนอื่น) null = ไม่พบ */

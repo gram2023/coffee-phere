@@ -17,7 +17,7 @@ import {
 } from "@/components/ui/sheet";
 import { signOut } from "@/lib/auth/actions";
 import { backOfficeLink, ROLE_LABELS, type NavUser } from "@/lib/auth/roles";
-import { isActivePath, loginLink, mainNav, type NavItem } from "@/lib/site-nav";
+import { isActivePath, loginLink, mainNav, myOrdersLink, type NavItem } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 
 type NavProps = {
@@ -62,7 +62,11 @@ export function DesktopNav({ pathname }: NavProps) {
 /** ปุ่มเมนูพับ (แฮมเบอร์เกอร์) สำหรับมือถือ เปิดแผงเมนูจากด้านขวา */
 export function MobileNav({ pathname, user }: MobileNavProps) {
   const extraLink = user ? backOfficeLink(user.role) : null;
-  const links: NavItem[] = extraLink ? [...mainNav, extraLink] : mainNav;
+  const links: NavItem[] = [
+    ...mainNav,
+    ...(user ? [myOrdersLink] : []),
+    ...(extraLink ? [extraLink] : []),
+  ];
 
   return (
     <Sheet>

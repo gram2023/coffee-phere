@@ -11,6 +11,8 @@ export const mainNav: NavItem[] = [
 ];
 
 export const cartLink: NavItem = { href: "/cart", label: "ตะกร้า" };
+/** แสดงเฉพาะคนที่ล็อกอินแล้ว */
+export const myOrdersLink: NavItem = { href: "/orders", label: "ออร์เดอร์ของฉัน" };
 export const loginLink: NavItem = { href: "/login", label: "เข้าสู่ระบบ" };
 
 /** ลิงก์นี้คือหน้าที่เปิดอยู่หรือไม่ (รวมหน้าย่อย เช่น /menu/123) */

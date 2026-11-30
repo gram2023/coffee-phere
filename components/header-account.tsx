@@ -1,12 +1,12 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import { LogOut, UserRound } from "lucide-react";
+import { LogOut, ReceiptText, UserRound } from "lucide-react";
 
 import { ActiveMobileNav, MobileNav } from "@/components/site-nav";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/lib/auth/actions";
 import { backOfficeLink, ROLE_LABELS, type NavUser } from "@/lib/auth/roles";
-import { loginLink } from "@/lib/site-nav";
+import { loginLink, myOrdersLink } from "@/lib/site-nav";
 import { getCurrentUser } from "@/lib/auth/user";
 
 /**
@@ -39,6 +39,12 @@ function DesktopAccount({ user }: { user: NavUser }) {
 
   return (
     <div className="hidden items-center gap-1 md:flex">
+      <Button asChild variant="ghost" className="h-10 gap-2 px-3 text-sm">
+        <Link href={myOrdersLink.href}>
+          <ReceiptText className="size-5" aria-hidden="true" />
+          <span className="sr-only lg:not-sr-only">{myOrdersLink.label}</span>
+        </Link>
+      </Button>
       {extraLink ? (
         <Button asChild variant="outline" className="h-10 px-3 text-sm">
           <Link href={extraLink.href}>{extraLink.label}</Link>
