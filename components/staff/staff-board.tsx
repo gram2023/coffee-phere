@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { STAFF_COLUMNS, type StaffColumnId } from "@/lib/orders/staff-flow";
 import type { StaffOrder } from "@/lib/orders/staff-queries";
 import { createBrowserSupabase } from "@/lib/supabase/client";
+import { subscribeWithAuth } from "@/lib/supabase/realtime";
 import { cn } from "@/lib/utils";
 
 type Connection = "connecting" | "live" | "offline";
@@ -72,19 +73,22 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
 
     // ชื่อช่องไม่ซ้ำกันในแต่ละครั้งที่เปิด (กันชนกับช่องเก่าที่กำลังปิด)
     const topic = `staff-orders-${Math.random().toString(36).slice(2)}`;
-    const channel = supabase
-      .channel(topic)
-      .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, scheduleRefresh)
-      .subscribe((status) => {
-        if (disposed) return;
-        if (status === "SUBSCRIBED") {
-          setConnection("live");
-          // เพิ่งต่อติด (หรือต่อใหม่หลังหลุด) โหลดจอใหม่เผื่อพลาดอะไรไประหว่างนั้น
-          scheduleRefresh();
-        } else {
-          setConnection("offline");
-        }
-      });
+    // ต้องรอ token ก่อน ไม่งั้น RLS จะไม่ส่งออร์เดอร์มาให้ (ดู lib/supabase/realtime.ts)
+    const unsubscribe = subscribeWithAuth(supabase, () =>
+      supabase
+        .channel(topic)
+        .on("postgres_changes", { event: "*", schema: "public", table: "orders" }, scheduleRefresh)
+        .subscribe((status) => {
+          if (disposed) return;
+          if (status === "SUBSCRIBED") {
+            setConnection("live");
+            // เพิ่งต่อติด (หรือต่อใหม่หลังหลุด) โหลดจอใหม่เผื่อพลาดอะไรไประหว่างนั้น
+            scheduleRefresh();
+          } else {
+            setConnection("offline");
+          }
+        }),
+    );
 
     const onVisible = () => {
       if (document.visibilityState === "visible") scheduleRefresh();
@@ -99,7 +103,7 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
       clearTimeout(timer);
       clearInterval(poll);
       document.removeEventListener("visibilitychange", onVisible);
-      void supabase.removeChannel(channel);
+      unsubscribe();
     };
   }, [router]);
 
