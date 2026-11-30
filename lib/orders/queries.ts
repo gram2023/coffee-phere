@@ -49,6 +49,18 @@ export async function getCartContext(): Promise<{
   };
 }
 
+/** เบอร์พร้อมเพย์ของร้าน สำหรับสร้าง QR ในหน้าชำระเงิน (null = ร้านยังไม่ได้ตั้ง) */
+export async function getPromptPayId(): Promise<string | null> {
+  const supabase = await createClient();
+  const { data, error } = await supabase
+    .from("shop_settings")
+    .select("promptpay_id")
+    .eq("id", 1)
+    .maybeSingle();
+  if (error) throw new Error(`โหลดการตั้งค่าชำระเงินไม่สำเร็จ: ${error.message}`);
+  return data?.promptpay_id ?? null;
+}
+
 export type OrderWithItems = { order: OrderRow; items: OrderItemRow[] };
 
 /** ออร์เดอร์ของลูกค้าที่ล็อกอินอยู่ (RLS กันไม่ให้เห็นของคนอื่น) null = ไม่พบ */

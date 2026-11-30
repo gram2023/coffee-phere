@@ -1,7 +1,11 @@
 "use server";
 
 import { MAX_CART_LINES } from "@/lib/cart";
-import { orderErrorMessage, type PlaceOrderState } from "@/lib/orders/form";
+import {
+  orderErrorMessage,
+  type OrderActionState,
+  type PlaceOrderState,
+} from "@/lib/orders/form";
 import type { FulfillmentType, Json } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 
@@ -106,4 +110,47 @@ export async function placeOrder(
   }
 
   return { status: "success", orderId };
+}
+
+/**
+ * แนบสลิป: เบราว์เซอร์อัปโหลดรูปเข้า bucket "slips" เองแล้ว ตรงนี้แค่บันทึก path และเปลี่ยนสถานะเป็น paid
+ * ฟังก์ชัน submit_payment_slip ในฐานข้อมูลตรวจว่าเป็นออร์เดอร์ของคนนี้ ยังรอชำระ และไฟล์อยู่ในโฟลเดอร์ของออร์เดอร์นี้จริง
+ */
+export async function submitPaymentSlip(orderId: string, slipPath: string): Promise<OrderActionState> {
+  if (typeof orderId !== "string" || !UUID.test(orderId)) {
+    return { status: "error", message: orderErrorMessage({ message: "ORDER_NOT_FOUND" }) };
+  }
+  if (typeof slipPath !== "string" || !slipPath || slipPath.length > 300) {
+    return { status: "error", message: orderErrorMessage({ message: "INVALID_SLIP" }) };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("submit_payment_slip", {
+    p_order_id: orderId,
+    p_slip_path: slipPath,
+  });
+  if (error) {
+    console.error("[order:slip]", error.message);
+    return { status: "error", message: orderErrorMessage(error) };
+  }
+  return { status: "success" };
+}
+
+/** ลูกค้ายกเลิกออร์เดอร์ที่ยังไม่แนบสลิป (ฐานข้อมูลคืนสต็อกเมล็ดกาแฟให้) */
+export async function cancelMyOrder(
+  _prev: OrderActionState,
+  formData: FormData,
+): Promise<OrderActionState> {
+  const orderId = text(formData, "order_id");
+  if (!UUID.test(orderId)) {
+    return { status: "error", message: orderErrorMessage({ message: "ORDER_NOT_FOUND" }) };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("cancel_my_order", { p_order_id: orderId });
+  if (error) {
+    console.error("[order:cancel]", error.message);
+    return { status: "error", message: orderErrorMessage(error) };
+  }
+  return { status: "success" };
 }

@@ -17,7 +17,7 @@ export const ACCEPTED_IMAGE_TYPES = "image/jpeg,image/png,image/webp";
  * crypto.randomUUID ใช้ได้เฉพาะหน้า https หรือ localhost
  * (เปิดผ่าน IP ในวง Wi-Fi จะไม่มี) จึงสร้างเองจาก getRandomValues
  */
-function randomUuid(): string {
+export function randomUuid(): string {
   if (typeof crypto.randomUUID === "function") return crypto.randomUUID();
   const bytes = crypto.getRandomValues(new Uint8Array(16));
   bytes[6] = (bytes[6] & 0x0f) | 0x40;

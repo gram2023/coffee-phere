@@ -23,6 +23,14 @@ export function isValidPromptPayId(id: string): boolean {
   return /^0\d{9}$/.test(digits) || /^\d{13}$/.test(digits) || /^\d{15}$/.test(digits);
 }
 
+/** สำหรับแสดงผล: "0812345678" → "081-234-5678", เลข 13 หลัก → "1-2345-67890-12-3" */
+export function formatPromptPayId(id: string): string {
+  const digits = normalizePromptPayId(id);
+  if (/^0\d{9}$/.test(digits)) return digits.replace(/^(\d{3})(\d{3})(\d{4})$/, "$1-$2-$3");
+  if (/^\d{13}$/.test(digits)) return digits.replace(/^(\d)(\d{4})(\d{5})(\d{2})(\d)$/, "$1-$2-$3-$4-$5");
+  return digits;
+}
+
 /** ช่องข้อมูลรูปแบบ EMVCo: รหัส 2 หลัก + ความยาว 2 หลัก + ค่า */
 function field(id: string, value: string): string {
   return `${id}${String(value.length).padStart(2, "0")}${value}`;

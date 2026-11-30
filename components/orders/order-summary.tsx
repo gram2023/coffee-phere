@@ -4,7 +4,15 @@ import { FULFILLMENT_LABELS } from "@/lib/orders/form";
 import type { OrderItemRow, OrderRow } from "@/lib/supabase/database.types";
 
 /** สรุปรายการและยอดเงินของออร์เดอร์ (ใช้ในหน้าชำระเงินและหน้าติดตามออร์เดอร์) */
-export function OrderSummary({ order, items }: { order: OrderRow; items: OrderItemRow[] }) {
+export function OrderSummary({
+  order,
+  items,
+  totalLabel = "ยอดที่ต้องชำระ",
+}: {
+  order: OrderRow;
+  items: OrderItemRow[];
+  totalLabel?: string;
+}) {
   return (
     <div className="space-y-4">
       <ul className="divide-y border-y">
@@ -35,7 +43,7 @@ export function OrderSummary({ order, items }: { order: OrderRow; items: OrderIt
           <dd className="tabular-nums">{order.delivery_fee > 0 ? formatBaht(order.delivery_fee) : "ไม่มี"}</dd>
         </div>
         <div className="flex items-baseline justify-between border-t pt-2">
-          <dt className="font-semibold">ยอดที่ต้องชำระ</dt>
+          <dt className="font-semibold">{totalLabel}</dt>
           <dd className="font-heading text-2xl font-semibold tabular-nums">{formatBaht(order.total)}</dd>
         </div>
       </dl>

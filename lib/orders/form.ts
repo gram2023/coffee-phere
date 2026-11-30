@@ -11,6 +11,14 @@ export type PlaceOrderState = {
 
 export const initialPlaceOrderState: PlaceOrderState = { status: "idle" };
 
+/** ผลของการแนบสลิป / ยกเลิกออร์เดอร์ */
+export type OrderActionState = {
+  status: "idle" | "error" | "success";
+  message?: string;
+};
+
+export const initialOrderActionState: OrderActionState = { status: "idle" };
+
 export const FULFILLMENT_LABELS: Record<FulfillmentType, string> = {
   pickup: "รับที่ร้าน",
   delivery: "จัดส่ง",
@@ -26,6 +34,19 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   completed: "ได้รับสินค้าแล้ว",
   rejected: "สลิปไม่ถูกต้อง",
   cancelled: "ยกเลิกแล้ว",
+};
+
+/** คำอธิบายใต้สถานะในหน้าติดตามออร์เดอร์ */
+export const ORDER_STATUS_HINTS: Record<OrderStatus, string> = {
+  pending_payment: "ยังไม่ได้แนบสลิป กรุณาชำระเงินและแนบสลิป เพื่อให้ร้านเริ่มทำออร์เดอร์",
+  paid: "ร้านกำลังตรวจสลิป ตรวจเสร็จแล้วจะเริ่มทำออร์เดอร์ให้ทันที",
+  accepted: "ร้านยืนยันการชำระเงินแล้ว กำลังจะเริ่มทำ",
+  preparing: "ร้านกำลังทำออร์เดอร์ของคุณ",
+  ready: "มารับที่ร้านได้เลย แสดงเลขออร์เดอร์นี้ที่เคาน์เตอร์",
+  delivering: "ออร์เดอร์กำลังเดินทางไปหาคุณ",
+  completed: "ขอบคุณที่อุดหนุนร้านเรา",
+  rejected: "ร้านตรวจแล้วสลิปไม่ถูกต้อง กรุณาติดต่อร้าน",
+  cancelled: "ออร์เดอร์นี้ถูกยกเลิกแล้ว ถ้ายังอยากได้สินค้า สั่งใหม่ได้เลย",
 };
 
 /** แปลง error จากฟังก์ชันในฐานข้อมูล (ดู migrations/0003) เป็นข้อความที่ลูกค้าเข้าใจ */
