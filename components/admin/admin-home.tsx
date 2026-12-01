@@ -7,6 +7,7 @@ import {
   ClipboardList,
   Coffee,
   House,
+  UsersRound,
   type LucideIcon,
 } from "lucide-react";
 
@@ -53,6 +54,12 @@ const SECTIONS: AdminSection[] = [
     description: "คะแนนความพึงพอใจและความคิดเห็นรายออร์เดอร์",
     icon: ChartColumn,
     href: "/admin/ratings",
+  },
+  {
+    title: "ผู้ใช้และสิทธิ์",
+    description: "ตั้งพนักงานหรือแอดมิน",
+    icon: UsersRound,
+    href: "/admin/users",
   },
 ];
 

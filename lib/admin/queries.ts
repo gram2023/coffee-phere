@@ -5,6 +5,7 @@ import type {
   CoffeeBeanRow,
   GalleryImageRow,
   MenuItemRow,
+  ProfileRow,
   ShopInfoRow,
   ShopSettingsRow,
   ShopReviewRow,
@@ -105,5 +106,30 @@ export async function getAdminShopSettings(): Promise<ShopSettingsRow | null> {
   const supabase = await createClient();
   const { data, error } = await supabase.from("shop_settings").select("*").eq("id", 1).maybeSingle();
   if (error) throw new Error(`โหลดการตั้งค่าชำระเงินไม่สำเร็จ: ${error.message}`);
+  return data;
+}
+
+export type AdminUser = Pick<ProfileRow, "id" | "email" | "full_name" | "role" | "created_at">;
+
+const MAX_LISTED_USERS = 100;
+
+/**
+ * ผู้ใช้สำหรับหน้าเปลี่ยนสิทธิ์: แอดมินและพนักงานขึ้นก่อน (enum เรียง customer < staff < admin) แล้วคนสมัครล่าสุด
+ * search = ค้นจากอีเมลบางส่วน
+ */
+export async function getAdminUsers(search: string): Promise<AdminUser[]> {
+  const supabase = await createClient();
+  let query = supabase
+    .from("profiles")
+    .select("id, email, full_name, role, created_at")
+    .order("role", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(MAX_LISTED_USERS);
+  if (search) {
+    // % และ _ เป็นตัวพิเศษของ ilike ต้อง escape ให้ค้นตามตัวอักษรจริง
+    query = query.ilike("email", `%${search.replace(/[\\%_]/g, "\\$&")}%`);
+  }
+  const { data, error } = await query;
+  if (error) throw new Error(`โหลดรายชื่อผู้ใช้ไม่สำเร็จ: ${error.message}`);
   return data;
 }
