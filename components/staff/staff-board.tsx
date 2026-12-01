@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { BellOff, BellRing, RefreshCw } from "lucide-react";
 
 import { FormMessage } from "@/components/auth/form-message";
 import { useChime } from "@/components/notify/use-chime";
+import { NewOrderStamp, type StampOrder } from "@/components/staff/new-order-stamp";
 import { StaffOrderCard } from "@/components/staff/staff-order-card";
 import { Button } from "@/components/ui/button";
 import { STAFF_COLUMNS, type StaffColumnId } from "@/lib/orders/staff-flow";
@@ -39,6 +40,8 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
   const [flashing, setFlashing] = useState<ReadonlySet<string>>(() => new Set());
   const [chimeCount, setChimeCount] = useState(0);
   const [previousOrders, setPreviousOrders] = useState(orders);
+  /** ตั๋วประทับตรากลางจอของสลิปล่าสุด (key เปลี่ยน = อนิเมชันเริ่มใหม่) */
+  const [stamp, setStamp] = useState<(StampOrder & { key: number }) | null>(null);
 
   // ได้ข้อมูลชุดใหม่หลังโหลดจอ → หาสลิปที่เพิ่งเข้ามาเทียบกับชุดก่อน
   // (ปรับ state ระหว่าง render ตามแนวทางของ React แทนการใช้ effect)
@@ -51,8 +54,23 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
     if (fresh.length > 0) {
       setFlashing((current) => new Set([...current, ...fresh.map((order) => order.id)]));
       setChimeCount((count) => count + 1);
+      // ออร์เดอร์เรียงตามเวลาแนบสลิป ตัวสุดท้ายคือใบล่าสุด
+      const newest = fresh[fresh.length - 1];
+      setStamp({
+        key: chimeCount + 1,
+        orderNo: newest.order_no,
+        fulfillment: newest.fulfillment,
+        pieces: newest.items.reduce((sum, item) => sum + item.quantity, 0),
+        extra: fresh.length - 1,
+      });
     }
   }
+
+  const closeStamp = useCallback(() => setStamp(null), []);
+  const openReview = useCallback(() => {
+    setStamp(null);
+    setActiveColumn("review");
+  }, []);
 
   useEffect(() => {
     if (chimeCount > 0) play(2);
@@ -122,6 +140,8 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
 
   return (
     <div className="page-shell space-y-6 pt-8 pb-16 md:pt-10">
+      {stamp ? <NewOrderStamp key={stamp.key} order={stamp} onDone={closeStamp} onOpen={openReview} /> : null}
+
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-heading text-3xl font-semibold">จอออร์เดอร์</h1>
