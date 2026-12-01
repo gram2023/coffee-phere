@@ -11,7 +11,7 @@ export function RoastScale({ level }: { level: RoastLevel }) {
         {[1, 2, 3].map((step) => (
           <span
             key={step}
-            className={cn("h-1.5 w-5 rounded-full", step <= steps ? "bg-teak" : "bg-input")}
+            className={cn("h-1.5 w-5 rounded-full", step <= steps ? "bg-foreground" : "bg-input")}
           />
         ))}
       </span>

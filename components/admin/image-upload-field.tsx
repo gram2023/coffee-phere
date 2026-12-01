@@ -100,7 +100,7 @@ export function ImageUploadField({
           {previewUrl ? (
             <Image src={previewUrl} alt="ตัวอย่างรูปที่เลือก" fill sizes="96px" unoptimized className="object-cover" />
           ) : (
-            <span aria-hidden="true" className="grid size-full place-items-center text-teak-gold">
+            <span aria-hidden="true" className="grid size-full place-items-center text-muted-foreground">
               <ImagePlus className="size-8" />
             </span>
           )}
@@ -109,7 +109,7 @@ export function ImageUploadField({
           <Button
             type="button"
             variant="outline"
-            className="h-10 px-4"
+            className="h-11 px-4"
             disabled={uploading}
             aria-describedby={describedBy}
             onClick={() => fileInput.current?.click()}
@@ -117,7 +117,7 @@ export function ImageUploadField({
             {uploading ? "กำลังอัปโหลด…" : previewUrl ? "เปลี่ยนรูป" : "เลือกรูป"}
           </Button>
           {previewUrl && !uploading ? (
-            <Button type="button" variant="ghost" className="h-9 px-4" onClick={removeImage}>
+            <Button type="button" variant="ghost" className="h-11 px-4" onClick={removeImage}>
               เอารูปออก
             </Button>
           ) : null}

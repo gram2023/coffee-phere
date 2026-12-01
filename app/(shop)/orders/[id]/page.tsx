@@ -49,7 +49,7 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
           </p>
         ) : null}
         {awaitingPayment ? (
-          <Button asChild className="mt-6 h-12 px-8 text-base">
+          <Button asChild className="mt-6 h-13 px-8 text-[17px]">
             <Link href={`/checkout/${order.id}`}>
               {order.status === "rejected" ? "แนบสลิปใหม่" : "ไปชำระเงิน"}
             </Link>

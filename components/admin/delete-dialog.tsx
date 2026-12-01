@@ -43,7 +43,7 @@ export function DeleteDialog({ id, name, action, description = DEFAULT_DESCRIPTI
   return (
     <AlertDialog open={open} onOpenChange={(next) => !pending && setOpen(next)}>
       <AlertDialogTrigger asChild>
-        <Button type="button" variant="destructive" className="h-10 px-4">
+        <Button type="button" variant="destructive" className="h-11 px-4">
           ลบ
         </Button>
       </AlertDialogTrigger>

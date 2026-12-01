@@ -48,7 +48,7 @@ export function StaffOrderCard({ order, flashing, onSeen }: StaffOrderCardProps)
           <h3 id={titleId} className="flex items-center gap-2 font-heading text-2xl font-semibold tabular-nums">
             {order.order_no}
             {flashing ? (
-              <span className="rounded-full bg-teak px-2 py-0.5 font-sans text-xs font-semibold text-teak-foreground">
+              <span className="rounded-full bg-rose px-2 py-0.5 font-sans text-xs font-semibold text-rose-foreground">
                 ใหม่
               </span>
             ) : null}
@@ -186,7 +186,7 @@ function StatusActionButton({ orderId, next, label }: { orderId: string; next: O
       {state.status === "error" && state.message ? (
         <FormMessage tone="error">{state.message}</FormMessage>
       ) : null}
-      <Button type="submit" className="h-12 w-full text-base" disabled={pending}>
+      <Button type="submit" className="h-13 w-full text-[17px]" disabled={pending}>
         {pending ? "กำลังบันทึก…" : label}
       </Button>
     </form>

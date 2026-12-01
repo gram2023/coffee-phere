@@ -7,11 +7,9 @@ type BrandLogoProps = {
   /** ชื่อร้านจากฐานข้อมูล (shop_info.name) */
   name: string;
   className?: string;
-  /** "inverse" ใช้บนพื้นสีเข้ม เช่น footer */
-  tone?: "default" | "inverse";
 };
 
-export function BrandLogo({ name, className, tone = "default" }: BrandLogoProps) {
+export function BrandLogo({ name, className }: BrandLogoProps) {
   return (
     <Link
       href="/"
@@ -24,7 +22,7 @@ export function BrandLogo({ name, className, tone = "default" }: BrandLogoProps)
         aria-hidden="true"
         className={cn(
           "grid size-9 place-items-center rounded-full",
-          tone === "inverse" ? "bg-rose text-teak" : "bg-teak text-teak-foreground",
+          "bg-rose text-teak", // วงกลมสีอ่อน เห็นชัดบนพื้นเข้มทั้งแถบเมนูและ footer
         )}
       >
         <Coffee className="size-5" />

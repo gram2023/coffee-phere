@@ -20,7 +20,7 @@ export async function HeaderAccount() {
   return (
     <>
       {navUser ? null : (
-        <Button asChild className="hidden h-10 px-4 text-sm md:inline-flex">
+        <Button asChild variant="outline" className="hidden h-11 px-4 text-sm md:inline-flex">
           <Link href={loginLink.href}>{loginLink.label}</Link>
         </Button>
       )}

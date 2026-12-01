@@ -28,7 +28,7 @@ export function AvailabilityToggle({
     <form action={formAction} className="flex flex-col items-start gap-1">
       <input type="hidden" name="id" value={id} />
       <input type="hidden" name="available" value={available ? "false" : "true"} />
-      <Button type="submit" variant="outline" className="h-10 px-4" disabled={pending}>
+      <Button type="submit" variant="outline" className="h-11 px-4" disabled={pending}>
         {pending ? "กำลังบันทึก…" : available ? turnOffLabel : turnOnLabel}
       </Button>
       {state.status === "error" && state.message ? (

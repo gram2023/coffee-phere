@@ -8,7 +8,7 @@ import type { ShopInfo } from "@/lib/shop-data";
 
 export function HeroSection({ shop }: { shop: ShopInfo }) {
   return (
-    <section aria-labelledby="hero-title" className="bg-rose text-rose-foreground">
+    <section aria-labelledby="hero-title" className="bg-background text-foreground">
       <div className="page-shell grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
         <div>
           <h1
@@ -22,21 +22,21 @@ export function HeroSection({ shop }: { shop: ShopInfo }) {
           ) : null}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="h-12 px-6 text-base">
+            <Button asChild size="lg" className="h-13 px-6 text-[17px]">
               <Link href="/menu">ดูเมนูกาแฟ</Link>
             </Button>
             <Button
               asChild
               size="lg"
               variant="outline"
-              className="h-12 border-teak/30 bg-transparent px-6 text-base hover:bg-teak/5 hover:text-rose-foreground"
+              className="h-13 px-6 text-[17px]"
             >
               <Link href="/beans">เลือกซื้อเมล็ดกาแฟ</Link>
             </Button>
           </div>
         </div>
 
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg ring-1 ring-teak/15">
+        <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg ring-1 ring-border">
           {shop.heroImageUrl ? (
             // รูปใหญ่สุดของหน้าแรก (LCP) ให้โหลดทันที
             <Image

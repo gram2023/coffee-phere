@@ -89,7 +89,7 @@ function MenuAdminRow({ item }: { item: MenuItemRow }) {
         </div>
       </div>
       <div className="flex flex-wrap items-start gap-2 sm:justify-end">
-        <Button asChild variant="outline" className="h-10 px-4">
+        <Button asChild variant="outline" className="h-11 px-4">
           <Link href={`/admin/menu/${item.id}`}>แก้ไข</Link>
         </Button>
         <AvailabilityToggle id={item.id} available={item.is_available} action={setMenuAvailability} />

@@ -83,7 +83,7 @@ export function MenuOrderSheet({ item }: { item: MenuOrderItem }) {
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger asChild>
-        <Button className="h-10 px-5 text-sm">สั่ง</Button>
+        <Button className="h-11 px-5 text-sm">สั่ง</Button>
       </SheetTrigger>
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto bg-background">
         <div className="mx-auto w-full max-w-lg">
@@ -99,11 +99,11 @@ export function MenuOrderSheet({ item }: { item: MenuOrderItem }) {
                 {added.capped ? ` (สั่งได้สูงสุด ${MAX_QUANTITY} แก้วต่อรายการ)` : ""}
               </FormMessage>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Button asChild className="h-12 text-base">
+                <Button asChild className="h-13 text-[17px]">
                   <Link href="/cart">ดูตะกร้า</Link>
                 </Button>
                 <SheetClose asChild>
-                  <Button variant="outline" className="h-12 text-base">
+                  <Button variant="outline" className="h-13 text-[17px]">
                     เลือกเมนูต่อ
                   </Button>
                 </SheetClose>
@@ -145,7 +145,7 @@ export function MenuOrderSheet({ item }: { item: MenuOrderItem }) {
                     {formatBaht(total)}
                   </span>
                 </p>
-                <Button className="h-12 w-full gap-2 text-base" onClick={addToCart}>
+                <Button className="h-13 w-full gap-2 text-[17px]" onClick={addToCart}>
                   <ShoppingBag className="size-5" aria-hidden="true" />
                   ใส่ตะกร้า
                 </Button>

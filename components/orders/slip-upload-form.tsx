@@ -89,7 +89,7 @@ export function SlipUploadForm({ orderId, userId }: SlipUploadFormProps) {
           aria-describedby={hintId}
           className="flex w-full flex-col items-center gap-2 rounded-lg border border-dashed bg-card px-6 py-10 text-center outline-none transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
         >
-          <ReceiptText className="size-8 text-teak-gold" aria-hidden="true" />
+          <ReceiptText className="size-8 text-muted-foreground" aria-hidden="true" />
           <span className="font-medium">แตะเพื่อเลือกรูปสลิป</span>
           <span className="text-sm text-muted-foreground">รูปภาพหน้าจอจากแอปธนาคาร</span>
         </button>
@@ -115,14 +115,14 @@ export function SlipUploadForm({ orderId, userId }: SlipUploadFormProps) {
       </p>
 
       <div className="flex flex-col gap-3 sm:flex-row-reverse">
-        <Button type="submit" className="h-12 flex-1 text-base" disabled={pending || !previewUrl}>
+        <Button type="submit" className="h-13 flex-1 text-[17px]" disabled={pending || !previewUrl}>
           {pending ? "กำลังส่งสลิป…" : "ยืนยันการชำระเงิน"}
         </Button>
         {previewUrl ? (
           <Button
             type="button"
             variant="outline"
-            className="h-12 text-base sm:px-6"
+            className="h-13 text-[17px] sm:px-6"
             disabled={pending}
             onClick={() => fileInput.current?.click()}
           >

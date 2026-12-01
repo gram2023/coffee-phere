@@ -29,7 +29,7 @@ export function UserRoleForm({ userId, email, role }: { userId: string; email: s
           name="role"
           value={value}
           onChange={(event) => setValue(event.target.value as AppRole)}
-          className="h-10 rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="h-12 rounded-md border border-input bg-background px-3 text-base outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           {ROLES.map((option) => (
             <option key={option} value={option}>
@@ -37,7 +37,7 @@ export function UserRoleForm({ userId, email, role }: { userId: string; email: s
             </option>
           ))}
         </select>
-        <Button type="submit" variant={changed ? "default" : "outline"} className="h-10 px-4" disabled={pending || !changed}>
+        <Button type="submit" variant={changed ? "default" : "outline"} className="h-11 px-4" disabled={pending || !changed}>
           {pending ? "กำลังบันทึก…" : "บันทึก"}
         </Button>
       </div>

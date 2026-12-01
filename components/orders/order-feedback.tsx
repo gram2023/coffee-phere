@@ -62,7 +62,7 @@ export function OrderFeedback({ orderId, orderNo, status, rating }: OrderFeedbac
           {state.status === "error" && state.message ? (
             <FormMessage tone="error">{state.message}</FormMessage>
           ) : null}
-          <Button type="submit" className="h-12 px-8 text-base" disabled={pending}>
+          <Button type="submit" className="h-13 px-8 text-[17px]" disabled={pending}>
             {pending ? "กำลังบันทึก…" : "รับสินค้าแล้ว"}
           </Button>
           <p className="text-xs text-muted-foreground">กดเมื่อได้รับของครบแล้ว</p>

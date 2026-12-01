@@ -59,42 +59,44 @@
 }
 
 /*
- * ธีมบ้านไม้สัก (แรงบันดาลใจจากบ้านวงศ์บุรี เมืองแพร่)
- *   สักเข้ม #3B2418  ตัวหนังสือ, footer
- *   สักทอง #B0743A  ลายไม้ฉลุ ไอคอน ดาว (ใช้ตกแต่งเท่านั้น ไม่ใช้เป็นตัวหนังสือบนพื้นอ่อน)
- *   ชมพูวงศ์บุรี #E9C4BC  พื้นส่วนบนของหน้าแรก
- *   ปูนขาว #FAF6F2  พื้นหลังหลัก
- *   เขียวบานเกล็ด #2F5D50  ปุ่มหลัก ลิงก์ ราคา
- * ทุกคู่ตัวหนังสือ/พื้นหลังผ่านเกณฑ์ 4.5:1 (WCAG AA)
+ * ธีม "สักทองยามค่ำ": เรือนไม้สักเมืองแพร่ตอนกลางคืน พื้นเข้มทั้งเว็บ
+ * (docs/superpowers/specs/2026-12-01-dark-teak-redesign-design.md)
+ *   ไม้สักเข้ม #1A120D  พื้นหลังหน้า
+ *   การ์ด #241911 / แผงลอย #2E2017  พื้นผิวที่ยกขึ้นมา
+ *   ครีม #F4EBE1  ตัวหนังสือหลัก ราคา ชื่อร้าน เลขออร์เดอร์
+ *   ทองคาราเมล #C99A62  "การกระทำ" เท่านั้น: ปุ่มหลัก ขีดใต้แท็บที่เลือก วงโฟกัส ลายไม้ฉลุ
+ *   --teak = พื้นผิวเข้ม (footer แถบหลังร้าน)  --shutter = สำเร็จ/สถานะ  --rose = ป้ายสีอ่อน
+ * ค่าสีและ contrast ทุกคู่ตรวจด้วย node scripts/check-theme.mjs (ตัวหนังสือ 4.5:1 ขอบปุ่ม/ช่องกรอก 3:1)
  */
 :root {
-  --background: #faf6f2;
-  --foreground: #3b2418;
-  --card: #fffdfb;
-  --card-foreground: #3b2418;
-  --popover: #fffdfb;
-  --popover-foreground: #3b2418;
-  --primary: #2f5d50;
-  --primary-foreground: #faf6f2;
-  --secondary: #f4e1dc;
-  --secondary-foreground: #3b2418;
-  --muted: #f2e9e2;
-  --muted-foreground: #6a4a36;
-  --accent: #f4e1dc;
-  --accent-foreground: #3b2418;
-  /* แดงเข้มกว่าค่าเริ่มต้นของ shadcn ให้ข้อความ error อ่านชัดบนพื้นอ่อน */
-  --destructive: oklch(0.52 0.2 27);
-  --border: #e6d8cc;
-  --input: #dcc9bb;
-  --ring: #2f5d50;
-  --teak: #3b2418;
-  --teak-foreground: #faf6f2;
-  --teak-gold: #b0743a;
+  --background: #1a120d;
+  --foreground: #f4ebe1;
+  --card: #241911;
+  --card-foreground: #f4ebe1;
+  --popover: #2e2017;
+  --popover-foreground: #f4ebe1;
+  --primary: #c99a62;
+  --primary-foreground: #1a120d;
+  --secondary: #2e2017;
+  --secondary-foreground: #f4ebe1;
+  --muted: #2e2017;
+  --muted-foreground: #b9a593;
+  --accent: #2e2017;
+  --accent-foreground: #f4ebe1;
+  --destructive: #f08470;
+  --border: #3d2c20;
+  /* ขอบช่องกรอกและปุ่มรอง ต้องเห็นชัดอย่างน้อย 3:1 */
+  --input: #8a7260;
+  /* วงโฟกัสใช้ทองอ่อน: ชิ้นส่วน shadcn ใช้แบบโปร่ง 50% ทองคาราเมลจะจางเหลือ 2.7:1 ทองอ่อนได้ 3.3:1 ขึ้นไป */
+  --ring: #e2bd8a;
+  --teak: #241911;
+  --teak-foreground: #f4ebe1;
+  --teak-gold: #c99a62;
   --rose: #e9c4bc;
   --rose-foreground: #3b2418;
-  --shutter: #2f5d50;
-  --shutter-foreground: #faf6f2;
-  --star: #b0743a;
+  --shutter: #5fae86;
+  --shutter-foreground: #1a120d;
+  --star: #e2bd8a;
   /* ความสูงแถบเมนูบน (h-16 = 64px) + ลายไม้ฉลุ (10px) ใช้ให้แถบอื่นติดอยู่ใต้พอดี */
   --header-height: 74px;
   /* สีแท่งกราฟในแดชบอร์ด: เขียวบานเฟี้ยมที่สดขึ้น (เฉด --shutter เดิมอิ่มสีน้อยจนแท่งดูเป็นสีเทา)

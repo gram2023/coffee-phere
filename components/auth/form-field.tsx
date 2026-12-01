@@ -28,7 +28,7 @@ export function FormField({ id, label, hint, error, className, ...inputProps }: 
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         // h-11 = กดง่ายบนมือถือ, text-base = iPhone ไม่ซูมหน้าตอนแตะช่อง
-        className={cn("h-11 bg-background px-3 text-base md:text-base", className)}
+        className={cn("h-12 bg-background px-3 text-base md:text-base", className)}
         {...inputProps}
       />
       {hint ? (

@@ -43,7 +43,7 @@ export function CartLineRow({ line, onQuantityChange, onRemove }: CartLineRowPro
           <Button
             type="button"
             variant="ghost"
-            className="h-10 gap-1.5 px-3 text-sm text-muted-foreground"
+            className="h-11 gap-1.5 px-3 text-sm text-muted-foreground"
             onClick={onRemove}
             aria-label={`ลบ ${line.name} ${options} ออกจากตะกร้า`}
           >

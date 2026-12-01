@@ -49,7 +49,7 @@ async function BackOfficeHeader() {
         <div className="ml-auto flex items-center gap-1">
           <Link
             href="/"
-            className="flex h-10 items-center gap-2 rounded-md px-3 text-sm outline-none hover:bg-teak-foreground/10 focus-visible:ring-3 focus-visible:ring-teak-gold/70"
+            className="flex h-11 items-center gap-2 rounded-md px-3 text-sm outline-none hover:bg-teak-foreground/10 focus-visible:ring-3 focus-visible:ring-teak-gold/70"
           >
             <Store className="size-5" aria-hidden="true" />
             <span className="sr-only sm:not-sr-only">ไปหน้าร้าน</span>
@@ -62,7 +62,7 @@ async function BackOfficeHeader() {
               type="submit"
               aria-label="ออกจากระบบ"
               title="ออกจากระบบ"
-              className="grid size-10 place-items-center rounded-md outline-none hover:bg-teak-foreground/10 focus-visible:ring-3 focus-visible:ring-teak-gold/70"
+              className="grid size-11 place-items-center rounded-md outline-none hover:bg-teak-foreground/10 focus-visible:ring-3 focus-visible:ring-teak-gold/70"
             >
               <LogOut className="size-5" aria-hidden="true" />
             </button>

@@ -156,7 +156,7 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
       </header>
 
       {!soundOn ? (
-        <div className="flex flex-col gap-3 rounded-xl border border-teak-gold/40 bg-rose/30 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-3 rounded-xl border border-input bg-rose/30 p-4 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-relaxed">
             เปิดเสียงไว้ จะได้ยินทันทีที่มีสลิปใหม่เข้ามา
             <span className="block text-muted-foreground">เบราว์เซอร์บังคับให้กดใหม่ทุกครั้งที่เปิดหน้านี้</span>
@@ -239,10 +239,10 @@ function ConnectionStatus({ connection, onRefresh }: { connection: Connection; o
   }
   return (
     <p role="status" className="mt-1 flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
-      <span aria-hidden="true" className="size-2.5 rounded-full bg-teak-gold" />
+      <span aria-hidden="true" className="size-2.5 rounded-full bg-muted-foreground" />
       {connection === "connecting" ? "กำลังเชื่อมต่อ…" : "ขาดการเชื่อมต่อสด จอจะโหลดใหม่ทุก 1 นาที"}
       {connection === "offline" ? (
-        <Button type="button" variant="ghost" className="h-9 gap-1.5 px-2" onClick={onRefresh}>
+        <Button type="button" variant="ghost" className="h-11 gap-1.5 px-2" onClick={onRefresh}>
           <RefreshCw className="size-4" aria-hidden="true" />
           โหลดเดี๋ยวนี้
         </Button>

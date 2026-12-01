@@ -72,7 +72,7 @@ function BeanRow({ bean }: { bean: CoffeeBeanRow }) {
             <RoastScale level={bean.roast_level} />
             {status === "low" ? (
               <span className="inline-flex items-center gap-1 font-medium">
-                <CircleAlert className="size-4 text-teak-gold" aria-hidden="true" />
+                <CircleAlert className="size-4 text-muted-foreground" aria-hidden="true" />
                 เหลือ {bean.stock} ถุง
               </span>
             ) : null}

@@ -5,9 +5,9 @@ export function PriceLine({ name, price }: { name: string; price: string }) {
       <h3 className="min-w-0 font-heading text-lg font-semibold leading-snug">{name}</h3>
       <span
         aria-hidden="true"
-        className="min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted border-teak-gold/50"
+        className="min-w-4 flex-1 -translate-y-1 border-b-2 border-dotted border-border"
       />
-      <p className="shrink-0 font-semibold tabular-nums text-shutter">{price}</p>
+      <p className="shrink-0 font-semibold tabular-nums text-foreground">{price}</p>
     </div>
   );
 }

@@ -92,7 +92,7 @@ export function CartView({ settings, contact }: CartViewProps) {
     return (
       <div className="page-shell pb-16">
         <div className="rounded-lg border border-dashed bg-card px-6 py-12 text-center">
-          <ShoppingBag className="mx-auto size-10 text-teak-gold" aria-hidden="true" />
+          <ShoppingBag className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
           <p className="mt-4 font-heading text-xl font-semibold">ตะกร้ายังว่าง</p>
           <p className="mt-1 text-muted-foreground">เลือกเครื่องดื่มหรือเมล็ดกาแฟ แล้วกด “ใส่ตะกร้า”</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
@@ -254,7 +254,7 @@ export function CartView({ settings, contact }: CartViewProps) {
 
         <Button
           type="submit"
-          className="h-12 w-full text-base"
+          className="h-13 w-full text-[17px]"
           disabled={pending || !settings.paymentReady || cart.lines.length === 0}
         >
           {pending ? "กำลังสร้างออร์เดอร์…" : "ยืนยันสั่งซื้อและไปชำระเงิน"}

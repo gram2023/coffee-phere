@@ -17,7 +17,7 @@ export function ProductThumb({ src, kind }: ProductThumbProps) {
       {src ? (
         <Image src={src} alt="" fill sizes="64px" className="object-cover" />
       ) : (
-        <span aria-hidden="true" className="grid size-full place-items-center text-teak-gold">
+        <span aria-hidden="true" className="grid size-full place-items-center text-muted-foreground">
           <Icon className="size-7" />
         </span>
       )}

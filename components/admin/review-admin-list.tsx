@@ -79,7 +79,7 @@ export async function ReviewAdminList({ saved }: { saved?: string }) {
                     </p>
                   </div>
                   <div className="flex flex-wrap items-start gap-2 sm:justify-end">
-                    <Button asChild variant="outline" className="h-10 px-4">
+                    <Button asChild variant="outline" className="h-11 px-4">
                       <Link href={`/admin/home/reviews/${row.id}`}>แก้ไข</Link>
                     </Button>
                     <AvailabilityToggle

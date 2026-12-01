@@ -79,7 +79,7 @@ export function VisitSection({ shop }: { shop: ShopInfo }) {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             {shop.mapUrl ? (
-              <Button asChild size="lg" className="h-12 px-6 text-base">
+              <Button asChild size="lg" className="h-13 px-6 text-[17px]">
                 <a href={shop.mapUrl} target="_blank" rel="noopener noreferrer">
                   เปิดใน Google Maps
                   <ExternalLink data-icon="inline-end" aria-hidden="true" />
@@ -92,7 +92,7 @@ export function VisitSection({ shop }: { shop: ShopInfo }) {
                 asChild
                 size="lg"
                 variant="outline"
-                className="h-12 px-6 text-base"
+                className="h-13 px-6 text-[17px]"
               >
                 <a href={phoneHref(shop.phone)}>
                   <Phone data-icon="inline-start" aria-hidden="true" />

@@ -18,7 +18,7 @@ export function CategoryNav({ categories }: CategoryNavProps) {
           <li key={category.id}>
             <a
               href={`#${category.id}`}
-              className="inline-flex h-9 items-center whitespace-nowrap rounded-full border border-input bg-card px-4 text-sm font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
+              className="inline-flex h-11 items-center whitespace-nowrap rounded-full border border-input bg-card px-4 text-sm font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
             >
               {category.label}
             </a>

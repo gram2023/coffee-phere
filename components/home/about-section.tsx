@@ -32,7 +32,7 @@ export function AboutSection({ shop }: { shop: ShopInfo }) {
             const Icon = HIGHLIGHT_ICONS[item.icon];
             return (
               <li key={item.title} className="flex gap-4">
-                <Icon className="mt-1 size-6 shrink-0 text-teak-gold" aria-hidden="true" />
+                <Icon className="mt-1 size-6 shrink-0 text-muted-foreground" aria-hidden="true" />
                 <div>
                   <h3 className="font-heading text-xl font-semibold leading-snug">
                     {item.title}

@@ -96,7 +96,7 @@ export function RatingForm({ orderId, onRated }: RatingFormProps) {
         <FormMessage tone="error">{state.message}</FormMessage>
       ) : null}
 
-      <Button type="submit" className="h-12 w-full text-base" disabled={pending || score === null}>
+      <Button type="submit" className="h-13 w-full text-[17px]" disabled={pending || score === null}>
         {pending ? "กำลังส่ง…" : "ส่งคะแนน"}
       </Button>
     </form>

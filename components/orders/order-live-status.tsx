@@ -134,7 +134,7 @@ export function OrderLiveStatus({ orderId, orderNo, status }: OrderLiveStatusPro
       <p className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
         <span
           aria-hidden="true"
-          className={cn("size-2 rounded-full", connection === "live" ? "bg-shutter" : "bg-teak-gold")}
+          className={cn("size-2 rounded-full", connection === "live" ? "bg-shutter" : "bg-muted-foreground")}
         />
         {connection === "live"
           ? "สถานะอัปเดตอัตโนมัติ"

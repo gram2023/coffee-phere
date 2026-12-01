@@ -104,7 +104,7 @@ export function GalleryItemForm({ id, caption, sortOrder }: GalleryItemFormProps
         />
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" variant="outline" className="h-10 px-4" disabled={pending}>
+        <Button type="submit" variant="outline" className="h-11 px-4" disabled={pending}>
           {pending ? "กำลังบันทึก…" : "บันทึก"}
         </Button>
         {state.status === "success" ? (
