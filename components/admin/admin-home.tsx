@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
   Bean,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { AdminDashboard, AdminDashboardSkeleton } from "@/components/admin/dashboard/admin-dashboard";
 import type { CurrentUser } from "@/lib/auth/user";
 
 type AdminSection = {
@@ -47,37 +49,47 @@ const SECTIONS: AdminSection[] = [
     href: "/staff",
   },
   {
-    title: "ยอดขายและความพึงพอใจ",
-    description: "สรุปยอดขายและคะแนนจากลูกค้า",
+    title: "คะแนนจากลูกค้า",
+    description: "คะแนนความพึงพอใจและความคิดเห็นรายออร์เดอร์",
     icon: ChartColumn,
-    status: "เปิดใช้ใน Phase 6",
+    href: "/admin/ratings",
   },
 ];
 
 export function AdminHome({ user }: { user: CurrentUser }) {
   return (
     <>
-      <AdminPageHeader title="หลังร้าน" description={`สวัสดี ${user.name} เลือกสิ่งที่ต้องการจัดการ`} />
-      <div className="page-shell pb-16">
-        <ul className="divide-y rounded-lg border bg-card">
-          {SECTIONS.map((section) => (
-            <li key={section.title}>
-              {section.href ? (
-                <Link
-                  href={section.href}
-                  className="flex items-center gap-4 p-4 outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  <SectionContent section={section} />
-                  <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-                </Link>
-              ) : (
-                <div className="flex items-center gap-4 p-4 opacity-70">
-                  <SectionContent section={section} />
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
+      <AdminPageHeader title="หลังร้าน" description={`สวัสดี ${user.name}`} />
+      <div className="page-shell space-y-10 pb-16">
+        {/* ตัวเลขโหลดแยก ลิงก์จัดการร้านด้านล่างกดได้ทันทีไม่ต้องรอ */}
+        <Suspense fallback={<AdminDashboardSkeleton />}>
+          <AdminDashboard />
+        </Suspense>
+
+        <section aria-labelledby="admin-sections-title" className="space-y-3">
+          <h2 id="admin-sections-title" className="font-heading text-xl font-semibold">
+            จัดการร้าน
+          </h2>
+          <ul className="divide-y rounded-lg border bg-card">
+            {SECTIONS.map((section) => (
+              <li key={section.title}>
+                {section.href ? (
+                  <Link
+                    href={section.href}
+                    className="flex items-center gap-4 p-4 outline-none transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    <SectionContent section={section} />
+                    <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
+                  </Link>
+                ) : (
+                  <div className="flex items-center gap-4 p-4 opacity-70">
+                    <SectionContent section={section} />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
     </>
   );
