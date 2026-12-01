@@ -155,6 +155,17 @@ export type OrderRow = {
   updated_at: string;
 };
 
+/** คะแนนความพึงพอใจ 1 ครั้งต่อออร์เดอร์ (migrations/0005) */
+export type RatingRow = {
+  id: string;
+  order_id: string;
+  user_id: string | null;
+  /** 0 = ไม่พอใจเลย, 10 = พอใจมากที่สุด */
+  score: number;
+  comment: string | null;
+  created_at: string;
+};
+
 export type OrderItemRow = {
   id: string;
   order_id: string;
@@ -180,6 +191,7 @@ export type Database = {
         OrderItemRow,
         "order_id" | "item_type" | "name_snapshot" | "unit_price" | "quantity" | "line_total"
       >;
+      ratings: TableDef<RatingRow, "order_id" | "score">;
       profiles: TableDef<ProfileRow, "id" | "email">;
       menu_items: TableDef<MenuItemRow, "name">;
       coffee_beans: TableDef<
@@ -214,6 +226,15 @@ export type Database = {
       };
       cancel_my_order: {
         Args: { p_order_id: string };
+        Returns: undefined;
+      };
+      /** ลูกค้ากด "รับสินค้าแล้ว" (ดู supabase/migrations/0005) */
+      confirm_order_received: {
+        Args: { p_order_id: string };
+        Returns: undefined;
+      };
+      submit_rating: {
+        Args: { p_order_id: string; p_score: number; p_comment: string };
         Returns: undefined;
       };
       /** พนักงาน/แอดมินเปลี่ยนสถานะ (ดู supabase/migrations/0004) */

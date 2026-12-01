@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ProtectedPage } from "@/components/auth/protected-page";
+import { OrderFeedback } from "@/components/orders/order-feedback";
 import { OrderLiveStatus } from "@/components/orders/order-live-status";
 import { OrderSummary } from "@/components/orders/order-summary";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
   const { id } = await params;
   const result = await getMyOrder(id);
   if (!result) notFound();
-  const { order, items } = result;
+  const { order, items, rating } = result;
   const awaitingPayment = isAwaitingPayment(order.status);
 
   return (
@@ -54,6 +55,8 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
             </Link>
           </Button>
         ) : null}
+        {/* แสดงทุกสถานะ: ปุ่มรับสินค้า + ให้คะแนน (หน้าต่างให้คะแนนต้องไม่หายตอนสถานะเปลี่ยน) */}
+        <OrderFeedback orderId={order.id} orderNo={order.order_no} status={order.status} rating={rating} />
         {/* แสดงทุกสถานะ: ตัวนี้ทั้งฟังการเปลี่ยนแปลงสดและส่งเสียงเตือน */}
         <OrderLiveStatus orderId={order.id} orderNo={order.order_no} status={order.status} />
       </header>

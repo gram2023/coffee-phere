@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Star } from "lucide-react";
 
 import { formatBaht } from "@/lib/catalog";
 import { FULFILLMENT_LABELS, formatThaiDateTime, ORDER_STATUS_LABELS } from "@/lib/orders/form";
@@ -37,8 +37,16 @@ export function MyOrderList({ orders }: { orders: MyOrderListItem[] }) {
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="font-heading text-xl font-semibold tabular-nums">{order.order_no}</span>
-                <span className={cn("rounded-full px-3 py-0.5 text-sm font-medium", statusTone(order.status))}>
-                  {ORDER_STATUS_LABELS[order.status]}
+                <span className="flex flex-wrap items-center gap-1.5">
+                  {order.needsRating ? (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-rose px-3 py-0.5 text-sm font-medium text-rose-foreground">
+                      <Star className="size-3.5" aria-hidden="true" />
+                      รอให้คะแนน
+                    </span>
+                  ) : null}
+                  <span className={cn("rounded-full px-3 py-0.5 text-sm font-medium", statusTone(order.status))}>
+                    {ORDER_STATUS_LABELS[order.status]}
+                  </span>
                 </span>
               </div>
               {order.summary ? <p className="truncate text-sm">{order.summary}</p> : null}

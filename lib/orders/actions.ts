@@ -154,3 +154,56 @@ export async function cancelMyOrder(
   }
   return { status: "success" };
 }
+
+/** ลูกค้ากด "รับสินค้าแล้ว" (ถ้าพนักงานปิดออร์เดอร์ไปก่อน ก็ถือว่าสำเร็จ) */
+export async function confirmOrderReceived(
+  _prev: OrderActionState,
+  formData: FormData,
+): Promise<OrderActionState> {
+  const orderId = text(formData, "order_id");
+  if (!UUID.test(orderId)) {
+    return { status: "error", message: orderErrorMessage({ message: "ORDER_NOT_FOUND" }) };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("confirm_order_received", { p_order_id: orderId });
+  if (error) {
+    console.error("[order:received]", error.message);
+    return { status: "error", message: orderErrorMessage(error) };
+  }
+  return { status: "success" };
+}
+
+const MAX_RATING_COMMENT = 500;
+
+/** ให้คะแนนความพึงพอใจ 0–10 (1 ออร์เดอร์ได้ครั้งเดียว ฐานข้อมูลกันซ้ำให้) */
+export async function submitRating(
+  _prev: OrderActionState,
+  formData: FormData,
+): Promise<OrderActionState> {
+  const orderId = text(formData, "order_id");
+  if (!UUID.test(orderId)) {
+    return { status: "error", message: orderErrorMessage({ message: "ORDER_NOT_FOUND" }) };
+  }
+  const rawScore = text(formData, "score");
+  const score = Number(rawScore);
+  if (rawScore === "" || !Number.isInteger(score) || score < 0 || score > 10) {
+    return { status: "error", message: orderErrorMessage({ message: "INVALID_SCORE" }) };
+  }
+  const comment = text(formData, "comment");
+  if (comment.length > MAX_RATING_COMMENT) {
+    return { status: "error", message: `ความคิดเห็นยาวเกิน ${MAX_RATING_COMMENT} ตัวอักษร` };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("submit_rating", {
+    p_order_id: orderId,
+    p_score: score,
+    p_comment: comment,
+  });
+  if (error) {
+    console.error("[order:rating]", error.message);
+    return { status: "error", message: orderErrorMessage(error) };
+  }
+  return { status: "success" };
+}

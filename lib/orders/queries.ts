@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getCurrentUser } from "@/lib/auth/user";
-import type { OrderItemRow, OrderRow } from "@/lib/supabase/database.types";
+import type { OrderItemRow, OrderRow, RatingRow } from "@/lib/supabase/database.types";
 import { createClient } from "@/lib/supabase/server";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -67,6 +67,8 @@ export type MyOrderListItem = Pick<
 > & {
   /** เช่น "ลาเต้ ×2, อเมริกาโน่ ×1 และอีก 2 รายการ" */
   summary: string;
+  /** ส่งมอบแล้วแต่ยังไม่ได้ให้คะแนน */
+  needsRating: boolean;
 };
 
 const MAX_LISTED_ORDERS = 50;
@@ -95,24 +97,40 @@ export async function getMyOrders(): Promise<MyOrderListItem[]> {
   if (error) throw new Error(`โหลดออร์เดอร์ไม่สำเร็จ: ${error.message}`);
   if (orders.length === 0) return [];
 
-  const { data: items, error: itemsError } = await supabase
-    .from("order_items")
-    .select("order_id, name_snapshot, quantity")
-    .in(
-      "order_id",
-      orders.map((order) => order.id),
-    )
-    .order("item_type", { ascending: false })
-    .order("name_snapshot", { ascending: true });
-  if (itemsError) throw new Error(`โหลดรายการในออร์เดอร์ไม่สำเร็จ: ${itemsError.message}`);
+  const completedIds = orders.filter((order) => order.status === "completed").map((order) => order.id);
+  const [itemsResult, ratingsResult] = await Promise.all([
+    supabase
+      .from("order_items")
+      .select("order_id, name_snapshot, quantity")
+      .in(
+        "order_id",
+        orders.map((order) => order.id),
+      )
+      .order("item_type", { ascending: false })
+      .order("name_snapshot", { ascending: true }),
+    completedIds.length > 0
+      ? supabase.from("ratings").select("order_id").in("order_id", completedIds)
+      : null,
+  ]);
+  if (itemsResult.error) throw new Error(`โหลดรายการในออร์เดอร์ไม่สำเร็จ: ${itemsResult.error.message}`);
+  // โหลดคะแนนไม่ได้ (เช่น ยังไม่ได้รัน migrations/0005) ไม่ต้องขึ้นป้ายรอให้คะแนน
+  if (ratingsResult?.error) console.error("[orders] load ratings", ratingsResult.error.message);
+  const ratingsLoaded = ratingsResult !== null && !ratingsResult.error;
+  const rated = new Set((ratingsResult?.data ?? []).map((rating) => rating.order_id));
 
   return orders.map((order) => ({
     ...order,
-    summary: summarizeItems(items.filter((item) => item.order_id === order.id)),
+    summary: summarizeItems(itemsResult.data.filter((item) => item.order_id === order.id)),
+    needsRating: order.status === "completed" && ratingsLoaded && !rated.has(order.id),
   }));
 }
 
-export type OrderWithItems = { order: OrderRow; items: OrderItemRow[] };
+export type OrderWithItems = {
+  order: OrderRow;
+  items: OrderItemRow[];
+  /** คะแนนที่ลูกค้าให้ไว้แล้ว (null = ยังไม่ได้ให้ หรือโหลดไม่ได้) */
+  rating: Pick<RatingRow, "score" | "comment" | "created_at"> | null;
+};
 
 /** ออร์เดอร์ของลูกค้าที่ล็อกอินอยู่ (RLS กันไม่ให้เห็นของคนอื่น) null = ไม่พบ */
 export async function getMyOrder(id: string): Promise<OrderWithItems | null> {
@@ -122,13 +140,19 @@ export async function getMyOrder(id: string): Promise<OrderWithItems | null> {
   if (error) throw new Error(`โหลดออร์เดอร์ไม่สำเร็จ: ${error.message}`);
   if (!order) return null;
 
-  const { data: items, error: itemsError } = await supabase
-    .from("order_items")
-    .select("*")
-    .eq("order_id", id)
-    .order("item_type", { ascending: false })
-    .order("name_snapshot", { ascending: true });
-  if (itemsError) throw new Error(`โหลดรายการในออร์เดอร์ไม่สำเร็จ: ${itemsError.message}`);
+  const [itemsResult, ratingResult] = await Promise.all([
+    supabase
+      .from("order_items")
+      .select("*")
+      .eq("order_id", id)
+      .order("item_type", { ascending: false })
+      .order("name_snapshot", { ascending: true }),
+    order.status === "completed"
+      ? supabase.from("ratings").select("score, comment, created_at").eq("order_id", id).maybeSingle()
+      : null,
+  ]);
+  if (itemsResult.error) throw new Error(`โหลดรายการในออร์เดอร์ไม่สำเร็จ: ${itemsResult.error.message}`);
+  if (ratingResult?.error) console.error("[order] load rating", ratingResult.error.message);
 
-  return { order, items };
+  return { order, items: itemsResult.data, rating: ratingResult?.data ?? null };
 }

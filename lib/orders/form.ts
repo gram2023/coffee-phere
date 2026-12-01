@@ -93,6 +93,14 @@ export function orderErrorMessage(error: { message: string; details?: string | n
       return "ออร์เดอร์นี้ไม่ได้อยู่ในสถานะรอชำระเงินแล้ว";
     case "INVALID_SLIP":
       return "อัปโหลดสลิปไม่สมบูรณ์ กรุณาเลือกรูปสลิปอีกครั้ง";
+    case "ORDER_NOT_READY":
+      return "ออร์เดอร์นี้ยังไม่พร้อมส่งมอบ รอร้านแจ้งก่อนนะ";
+    case "ORDER_NOT_COMPLETED":
+      return "ให้คะแนนได้หลังได้รับสินค้าแล้ว";
+    case "INVALID_SCORE":
+      return "กรุณาเลือกคะแนน 0 ถึง 10";
+    case "ALREADY_RATED":
+      return "ออร์เดอร์นี้ให้คะแนนไปแล้ว ขอบคุณมากนะ";
     default:
       return "ทำรายการไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
   }
