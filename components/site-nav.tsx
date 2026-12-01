@@ -59,7 +59,10 @@ export function DesktopNav({ pathname }: NavProps) {
   );
 }
 
-/** ปุ่มเมนูพับ (แฮมเบอร์เกอร์) สำหรับมือถือ เปิดแผงเมนูจากด้านขวา */
+/**
+ * ปุ่มเมนูพับ (แฮมเบอร์เกอร์) เปิดแผงเมนูจากด้านขวา
+ * มือถือ: ทุกคน / จอใหญ่: เฉพาะคนที่ล็อกอินแล้ว (รวมออร์เดอร์ หลังร้าน ชื่อ และออกจากระบบไว้ในนี้)
+ */
 export function MobileNav({ pathname, user }: MobileNavProps) {
   const extraLink = user ? backOfficeLink(user.role) : null;
   const links: NavItem[] = [
@@ -74,7 +77,7 @@ export function MobileNav({ pathname, user }: MobileNavProps) {
         <Button
           variant="ghost"
           size="icon-lg"
-          className="size-11 md:hidden"
+          className={cn("size-11", !user && "md:hidden")}
           aria-label="เปิดเมนู"
         >
           <Menu className="size-6" />
@@ -87,7 +90,8 @@ export function MobileNav({ pathname, user }: MobileNavProps) {
             ลิงก์ไปยังหน้าต่าง ๆ ของร้าน
           </SheetDescription>
         </SheetHeader>
-        <nav aria-label="เมนูหลัก" className="px-2">
+        {/* ชื่อไม่ซ้ำกับเมนูแนวนอน เพราะบนจอใหญ่ทั้งสองอันโผล่พร้อมกันได้ */}
+        <nav aria-label="เมนูทั้งหมด" className="px-2">
           <ul className="flex flex-col gap-1">
             {links.map((item) => {
               const active = isActivePath(item.href, pathname);
