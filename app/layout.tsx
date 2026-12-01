@@ -1,8 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Anuphan, Pridi } from "next/font/google";
 
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { getShopInfo } from "@/lib/data/shop";
 import "./globals.css";
 
@@ -49,11 +47,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           ข้ามไปที่เนื้อหาหลัก
         </a>
-        <SiteHeader />
-        <main id="main-content" className="flex-1">
-          {children}
-        </main>
-        <SiteFooter />
+        {/* แถบเมนูและ <main id="main-content"> อยู่ใน layout ของแต่ละส่วน:
+            หน้าร้าน app/(shop)/layout.tsx, หลังร้าน app/admin/layout.tsx และ app/staff/layout.tsx */}
+        {children}
       </body>
     </html>
   );

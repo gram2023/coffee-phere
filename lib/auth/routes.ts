@@ -50,6 +50,17 @@ export function safeNextPath(value: string | null | undefined, fallback = "/"): 
   return value;
 }
 
+/**
+ * หน้าที่จะไปหลังล็อกอิน: ถ้าไม่ได้ขอหน้าไหนไว้ (next = "/") แอดมินไปหลังร้าน พนักงานไปจอออร์เดอร์
+ * ถ้าขอหน้าไว้ (เช่น กดลิงก์ /admin/menu มาก่อนล็อกอิน) พากลับหน้านั้นตามเดิม
+ */
+export function pathAfterLogin(next: string, role: AppRole | null | undefined): string {
+  if (next !== "/") return next;
+  if (role === "admin") return "/admin";
+  if (role === "staff") return "/staff";
+  return next;
+}
+
 /** ลิงก์หน้าเข้าสู่ระบบ พร้อมจำหน้าที่จะกลับไปหลังล็อกอิน */
 export function loginPath(returnTo: string): string {
   return returnTo === "/" ? "/login" : `/login?next=${encodeURIComponent(returnTo)}`;

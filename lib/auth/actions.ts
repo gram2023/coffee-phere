@@ -13,7 +13,7 @@ import {
   type AuthField,
   type AuthFormState,
 } from "@/lib/auth/form";
-import { safeNextPath } from "@/lib/auth/routes";
+import { pathAfterLogin, safeNextPath } from "@/lib/auth/routes";
 import { createClient, SupabaseNotConfiguredError } from "@/lib/supabase/server";
 
 const NOT_CONFIGURED_STATE: AuthFormState = {
@@ -77,13 +77,14 @@ export async function signInWithPassword(
   const supabase = await tryCreateClient();
   if (!supabase) return { ...NOT_CONFIGURED_STATE, values: { email } };
 
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     if (!error.code) logUnexpected("sign-in", error);
     return { status: "error", message: authErrorMessage(error), values: { email } };
   }
 
-  redirect(next);
+  const { data: profile } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+  redirect(pathAfterLogin(next, profile?.role));
 }
 
 // ---------------------------------------------------------------------
