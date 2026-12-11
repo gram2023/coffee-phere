@@ -56,7 +56,7 @@ export type ShopReview = {
 
 /**
  * ใช้เมื่อยังไม่ได้เชื่อม Supabase ยังไม่มีข้อมูลร้าน หรือโหลดไม่สำเร็จ
- * (ค่าเดียวกับ supabase/seed/0002_sample_content.sql)
+ * (ข้อความร้านเดียวกับ supabase/seed.sql และไม่มีข้อมูลติดต่อเหมือนกัน)
  */
 export const DEFAULT_SHOP_INFO: ShopInfo = {
   name: "Coffee Made Phere",
