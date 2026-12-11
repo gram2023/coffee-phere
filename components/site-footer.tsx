@@ -6,6 +6,9 @@ import { getShopInfo } from "@/lib/data/shop";
 import { phoneHref } from "@/lib/shop-data";
 import { mainNav } from "@/lib/site-nav";
 
+/** ซ่อนเมื่อหน้านั้นมีส่วน "แวะมานั่งที่ร้าน" (#visit-title) ใช้ CSS :has() ไม่ต้องรู้ URL */
+const HIDE_ON_HOME = "[body:has(#visit-title)_&]:hidden";
+
 export async function SiteFooter() {
   const shop = await getShopInfo();
 
@@ -15,41 +18,44 @@ export async function SiteFooter() {
         <div>
           <BrandLogo name={shop.name} />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-teak-foreground/80">
-            {shop.tagline} ชงสดทุกแก้วจากเมล็ดที่คั่วในร้าน
+            {shop.tagline}
           </p>
         </div>
 
-        <div>
-          <h2 className="font-heading text-base font-semibold text-rose">ติดต่อเรา</h2>
-          <ul className="mt-4 space-y-3 text-sm">
-            {shop.address ? (
-              <li className="flex gap-3">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-                <span className="leading-relaxed">{shop.address}</span>
-              </li>
-            ) : null}
-            {shop.phone ? (
-              <li className="flex gap-3">
-                <Phone className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-                <a
-                  href={phoneHref(shop.phone)}
-                  className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
-                >
-                  {shop.phone}
-                </a>
-              </li>
-            ) : null}
-            {shop.lineId ? (
-              <li className="flex gap-3">
-                <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
-                <span>LINE: {shop.lineId}</span>
-              </li>
-            ) : null}
-          </ul>
-        </div>
+        {/* หน้าแรกมีส่วน "แวะมานั่งที่ร้าน" แสดงข้อมูลชุดนี้แล้ว จึงซ่อนใน footer ไม่ให้ซ้ำกันติด ๆ */}
+        {shop.address || shop.phone || shop.lineId ? (
+          <div className={HIDE_ON_HOME}>
+            <h2 className="font-heading text-base font-semibold text-rose">ติดต่อเรา</h2>
+            <ul className="mt-4 space-y-3 text-sm">
+              {shop.address ? (
+                <li className="flex gap-3">
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <span className="leading-relaxed">{shop.address}</span>
+                </li>
+              ) : null}
+              {shop.phone ? (
+                <li className="flex gap-3">
+                  <Phone className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <a
+                    href={phoneHref(shop.phone)}
+                    className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
+                  >
+                    {shop.phone}
+                  </a>
+                </li>
+              ) : null}
+              {shop.lineId ? (
+                <li className="flex gap-3">
+                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <span>LINE: {shop.lineId}</span>
+                </li>
+              ) : null}
+            </ul>
+          </div>
+        ) : null}
 
         {shop.openHours.length > 0 ? (
-          <div>
+          <div className={HIDE_ON_HOME}>
             <h2 className="font-heading text-base font-semibold text-rose">เวลาเปิดร้าน</h2>
             <dl className="mt-4 space-y-3 text-sm">
               {shop.openHours.map((row) => (

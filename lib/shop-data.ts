@@ -68,31 +68,21 @@ export const DEFAULT_SHOP_INFO: ShopInfo = {
     "จะนั่งทำงานริมหน้าต่าง นั่งเล่นในสวนหลังร้าน หรือแวะซื้อเมล็ดกลับไปชงที่บ้านก็ได้ บาริสต้าของเรายินดีแนะนำเมนูและวิธีชงให้เสมอ",
   ],
   highlights: [
-    { icon: "flame", title: "คั่วสดทุกสัปดาห์", description: "คั่วเมล็ดในร้านทีละน้อย กาแฟจึงสดและหอมเสมอ" },
     { icon: "mountain", title: "เมล็ดจากดอยภาคเหนือ", description: "รับเมล็ดตรงจากเกษตรกร ทั้งอาราบิก้าและโรบัสต้า" },
     { icon: "wifi", title: "นั่งทำงานได้สบาย", description: "มี Wi-Fi ฟรี ปลั๊กไฟทุกโต๊ะ และที่จอดรถหน้าร้าน" },
   ],
-  address: "88/8 หมู่ 3 ตำบลในเวียง อำเภอเมืองแพร่ จังหวัดแพร่ 54000",
-  phone: "081-234-5678",
-  lineId: "@coffeemadephere",
-  openHours: [
-    { days: "จันทร์ – ศุกร์", time: "07:00 – 18:00 น." },
-    { days: "เสาร์ – อาทิตย์", time: "08:00 – 19:00 น." },
-  ],
-  mapUrl: "https://www.google.com/maps/search/?api=1&query=Coffee%20Made%20Phere",
+  // ไม่มีข้อมูลติดต่อสำรอง: ถ้าอ่านฐานข้อมูลไม่ได้ ไม่แสดงดีกว่าแสดงที่อยู่/เบอร์ที่ไม่ใช่ของจริง
+  address: "",
+  phone: "",
+  lineId: "",
+  openHours: [],
+  mapUrl: "",
   heroImageUrl: null,
 };
 
-/** ชื่อภาพวาดที่ใช้แทนรูปบรรยากาศ จนกว่าแอดมินจะอัปโหลดรูปจริง */
+/** ชื่อภาพวาดใน components/illustrations/gallery-scenes.tsx (ตอนนี้ไม่มีหน้าไหนใช้) */
 export type SceneName = "window-seat" | "coffee-bar" | "garden" | "latte-art" | "roaster";
 
-export const ILLUSTRATED_GALLERY: { id: string; caption: string; scene: SceneName }[] = [
-  { id: "g1", caption: "มุมริมหน้าต่าง แดดเช้าส่องถึงโต๊ะ", scene: "window-seat" },
-  { id: "g2", caption: "บาร์กาแฟ ชงสดทุกแก้ว", scene: "coffee-bar" },
-  { id: "g3", caption: "สวนหลังร้าน นั่งเล่นได้ทั้งวัน", scene: "garden" },
-  { id: "g4", caption: "ลาเต้อาร์ตจากบาริสต้าประจำร้าน", scene: "latte-art" },
-  { id: "g5", caption: "เครื่องคั่วเมล็ดในร้าน", scene: "roaster" },
-];
 
 // ---------------------------------------------------------------------
 // ตัวแปลงข้อมูลจากฐานข้อมูล (ข้อมูลรูปแบบผิดจะถูกข้ามไป ไม่ทำให้หน้าเว็บพัง)

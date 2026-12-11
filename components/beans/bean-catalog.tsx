@@ -38,6 +38,8 @@ export async function BeanCatalog() {
         </CatalogMessage>
       ) : (
         <div className="page-shell pt-2 pb-16">
+          {/* ให้หัวข้อเรียงระดับ h1 → h2 → h3 (ชื่อเมล็ดในการ์ดเป็น h3) */}
+          <h2 className="sr-only">เมล็ดกาแฟทั้งหมด</h2>
           <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {beans.map((bean) => (
               <BeanRow key={bean.id} bean={bean} />

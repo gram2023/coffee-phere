@@ -12,7 +12,7 @@ export default function NoAccessPage() {
       <div className="mx-auto max-w-md rounded-2xl border bg-card p-8 text-center">
         <span
           aria-hidden="true"
-          className="mx-auto grid size-12 place-items-center rounded-full bg-secondary text-primary"
+          className="mx-auto grid size-12 place-items-center rounded-full bg-secondary text-muted-foreground"
         >
           <ShieldAlert className="size-6" />
         </span>

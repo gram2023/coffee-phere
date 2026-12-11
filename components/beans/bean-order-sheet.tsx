@@ -63,7 +63,9 @@ export function BeanOrderSheet({ bean }: { bean: BeanOrderItem }) {
   return (
     <Sheet open={open} onOpenChange={handleOpenChange}>
       <SheetTrigger asChild>
-        <Button className="h-11 w-full text-base">ใส่ตะกร้า</Button>
+        <Button className="h-11 w-full text-base" aria-label={`ใส่ตะกร้า ${bean.name}`}>
+          ใส่ตะกร้า
+        </Button>
       </SheetTrigger>
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto bg-background">
         <div className="mx-auto w-full max-w-lg">

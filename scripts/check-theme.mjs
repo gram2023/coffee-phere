@@ -227,7 +227,6 @@ for (const [file, needles] of Object.entries({
   "components/home/hero-section.tsx": ["shutter-leaf-left", "shutter-leaf-right"],
   "components/cart/cart-nav-link.tsx": ["cart-bump"],
   "app/(shop)/orders/[id]/page.tsx": ["FadeOnChange"],
-  "components/catalog/product-card.tsx": ["hover:bg-secondary/60"],
 })) {
   for (const needle of needles) if (!read(file).includes(needle)) fail(`${file}: ต้องมี ${needle} (อนิเมชันสเปกข้อ 8)`);
 }

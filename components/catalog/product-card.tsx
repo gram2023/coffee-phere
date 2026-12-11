@@ -21,7 +21,7 @@ type ProductCardProps = {
 /** การ์ดสินค้าในตารางหน้าเมนูและหน้าเมล็ดกาแฟ ราคาและปุ่มอยู่ล่างสุดเสมอ การ์ดในแถวเดียวกันจึงตรงกัน */
 export function ProductCard({ imageUrl, kind, name, tag, children, price, action, dimmed }: ProductCardProps) {
   return (
-    <li className="flex flex-col rounded-2xl border border-border bg-card p-3 transition-colors hover:bg-secondary/60">
+    <li className="flex flex-col rounded-2xl border border-border bg-card p-3">
       <ProductThumb
         src={imageUrl}
         kind={kind}
