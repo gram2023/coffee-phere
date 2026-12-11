@@ -80,10 +80,6 @@ export const DEFAULT_SHOP_INFO: ShopInfo = {
   heroImageUrl: null,
 };
 
-/** ชื่อภาพวาดใน components/illustrations/gallery-scenes.tsx (ตอนนี้ไม่มีหน้าไหนใช้) */
-export type SceneName = "window-seat" | "coffee-bar" | "garden" | "latte-art" | "roaster";
-
-
 // ---------------------------------------------------------------------
 // ตัวแปลงข้อมูลจากฐานข้อมูล (ข้อมูลรูปแบบผิดจะถูกข้ามไป ไม่ทำให้หน้าเว็บพัง)
 // ---------------------------------------------------------------------
