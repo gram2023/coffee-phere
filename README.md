@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Coffee Made Phere
 
-## Getting Started
+เว็บร้านกาแฟเมืองแพร่ ลูกค้าดูเมนูและเมล็ดกาแฟ สั่งแล้วจ่ายด้วย QR พร้อมเพย์ แนบสลิป และดูสถานะออร์เดอร์แบบสดได้ พนักงานมีจอรับออร์เดอร์ที่เด้งทันทีที่ลูกค้าแนบสลิป แอดมินจัดการเมนู หน้าแรกร้าน และผู้ใช้ได้เอง
 
-First, run the development server:
+## ใครทำอะไรได้
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+| บทบาท | ทำอะไรได้ |
+|---|---|
+| **ลูกค้า** | สมัครด้วย Gmail หรือปุ่ม Google · สั่งเครื่องดื่ม (ร้อน/เย็น/ปั่น ความหวาน) และเมล็ดกาแฟ · รับที่ร้านหรือให้ส่ง · จ่ายด้วย QR พร้อมเพย์แล้วแนบสลิป · ยกเลิกก่อนจ่าย · ดูสถานะสดพร้อมเสียงเตือน · กด "ได้รับแล้ว" และให้คะแนน 0–10 |
+| **พนักงาน** (`/staff`) | จอออร์เดอร์แบบสด ตรวจสลิป รับหรือปฏิเสธพร้อมเหตุผล เปลี่ยนสถานะจนส่งมอบ มีเสียงและตราปั๊มเมื่อสลิปใหม่เข้ามา |
+| **แอดมิน** (`/admin`) | ทุกอย่างของพนักงาน · สรุปยอดขายและคะแนน · แก้เมนู เมล็ด ข้อมูลร้าน รูปหน้าแรก รีวิว · ตั้งเบอร์พร้อมเพย์และค่าส่ง · เปลี่ยนสิทธิ์ผู้ใช้ |
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## เทคโนโลยี
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Next.js 16 (App Router) + React 19, TypeScript
+- Tailwind CSS v4 + ชิ้นส่วน shadcn/ui ธีม "สักทองยามค่ำ" (พื้นไม้สักเข้ม ทองใช้กับปุ่มเท่านั้น)
+- Supabase: ฐานข้อมูล Postgres พร้อม RLS, ระบบสมาชิก (อีเมลและ Google), ที่เก็บรูป และ Realtime
+- Deploy บน Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## ติดตั้งบนเครื่อง
 
-## Learn More
+ต้องมี **Node.js 20.9 ขึ้นไป** และบัญชี [Supabase](https://supabase.com) (แบบฟรีพอ)
 
-To learn more about Next.js, take a look at the following resources:
+1. ติดตั้ง package
+   ```bash
+   npm install
+   ```
+2. สร้างโปรเจกต์ Supabase แล้วสร้างไฟล์ `.env.local` ตาม [supabase/SETUP.md ข้อ 1–2](supabase/SETUP.md#1-สร้างโปรเจกต์-supabase) ต้องมี 3 ค่า:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_xxxx
+   NEXT_PUBLIC_SITE_URL=http://localhost:3000
+   ```
+3. สร้างตาราง: Supabase → **SQL Editor** → วางทีละไฟล์ใน `supabase/migrations/` **ตามลำดับเลข** แล้วกด **Run** (รันซ้ำได้ทุกไฟล์)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+   | ไฟล์ | สร้างอะไร |
+   |---|---|
+   | `0001_profiles_and_roles.sql` | ผู้ใช้และสิทธิ์ (ลูกค้า / พนักงาน / แอดมิน) รับเฉพาะ `@gmail.com` |
+   | `0002_menu_content_storage.sql` | เมนู เมล็ดกาแฟ ข้อมูลร้าน รีวิว แกลเลอรี และที่เก็บรูปสินค้า |
+   | `0003_orders_payments.sql` | ออร์เดอร์ การตั้งค่าพร้อมเพย์/ค่าส่ง และที่เก็บสลิป (ส่วนตัว) |
+   | `0004_staff_order_flow.sql` | ขั้นตอนของพนักงาน การปฏิเสธสลิป และการอัปเดตสด |
+   | `0005_ratings.sql` | ปุ่ม "ได้รับแล้ว" และคะแนนความพึงพอใจ |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. (ไม่บังคับ) ใส่ข้อมูลตัวอย่าง: รัน `supabase/seed.sql` แบบเดียวกัน จะได้เมนู 8 รายการ เมล็ดกาแฟ 4 รายการ และรีวิว "ลูกค้าตัวอย่าง" 3 รายการ
+5. ตั้งค่าการสมัครด้วยอีเมลและปุ่ม Google ตาม [SETUP.md ข้อ 4–5](supabase/SETUP.md#4-ตั้งค่า-authentication)
+6. เปิดเว็บ
+   ```bash
+   npm run dev
+   ```
+   แล้วเข้า <http://localhost:3000>
+7. ตั้งแอดมินคนแรก: สมัครด้วย Gmail ของคุณ แล้วรัน SQL ใน [SETUP.md ข้อ 6](supabase/SETUP.md#6-ตั้งแอดมินคนแรก)
+   ```sql
+   update public.profiles set role = 'admin' where email = 'yourname@gmail.com';
+   ```
+   คนต่อไปไม่ต้องใช้ SQL แล้ว แอดมินตั้งพนักงานได้ที่ `/admin/users`
 
-## Deploy on Vercel
+## คำสั่งที่ใช้บ่อย
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| คำสั่ง | ใช้ทำอะไร |
+|---|---|
+| `npm run dev` | เปิดเว็บสำหรับพัฒนา |
+| `npm run build` | build แบบเดียวกับที่ Vercel ทำ ใช้ตรวจก่อน deploy |
+| `npm run lint` | ตรวจโค้ด |
+| `node scripts/check-theme.mjs` | ตรวจธีม: สีและ contrast, ขนาดปุ่ม, มุมโค้ง, เงา, อนิเมชันที่ต้องหยุดเมื่อตั้ง "ลดการเคลื่อนไหว" |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Deploy ขึ้น Vercel
+
+1. เอาโค้ดขึ้น GitHub (ไฟล์ `.env.local` ถูกตั้งไว้ไม่ให้ขึ้น git อยู่แล้ว)
+2. [vercel.com](https://vercel.com) → **Add New → Project** → เลือก repo นี้ Vercel จะรู้เองว่าเป็น Next.js
+3. **Environment Variables** ใส่ 3 ค่าเดียวกับ `.env.local` แต่ `NEXT_PUBLIC_SITE_URL` เป็นลิงก์เว็บจริง เช่น `https://ชื่อเว็บ.vercel.app`
+4. กด **Deploy** รอ 1–2 นาที
+5. **Supabase → Authentication → URL Configuration**
+   - **Site URL** เปลี่ยนเป็น `https://ชื่อเว็บ.vercel.app`
+   - **Redirect URLs** เพิ่ม `https://ชื่อเว็บ.vercel.app/auth/callback`
+   - ถ้าข้ามข้อนี้ ล็อกอินบนเว็บจริงจะเด้งกลับไป localhost
+6. **Google Cloud → OAuth client** เพิ่ม `https://ชื่อเว็บ.vercel.app` ใน **Authorized JavaScript origins** (ช่อง Redirect URI ยังเป็น Callback URL ของ Supabase เหมือนเดิม)
+   - ถ้าหน้า OAuth consent ยังเป็นสถานะ **Testing** จะล็อกอินได้เฉพาะ Gmail ที่อยู่ใน Test users ถ้าจะเปิดให้ทุกคนต้องกด **Publish app**
+7. ทดสอบบนเว็บจริงด้วย 3 บัญชี (ลูกค้า พนักงาน แอดมิน) **คนละเบราว์เซอร์** ตามรายการใน [SETUP.md ข้อ 7](supabase/SETUP.md#7-รายการทดสอบ) แล้วลองสั่งจนให้คะแนนหนึ่งรอบ
+
+## ก่อนเปิดร้านจริง
+
+- [ ] กรอกที่อยู่ เบอร์โทร LINE และเวลาเปิดร้านจริงที่ `/admin/home`
+- [ ] ตั้งเบอร์พร้อมเพย์และค่าส่งที่ `/admin/home/payment` **ถ้ายังไม่ตั้ง ลูกค้าจะสั่งไม่ได้**
+- [ ] ลบรีวิว "ลูกค้าตัวอย่าง" ที่ `/admin/home/reviews` (ถ้าใช้ `seed.sql`)
+- [ ] อัปโหลดรูปส่วนบนของหน้าแรก รูปแกลเลอรี และรูปสินค้า
+  - แกลเลอรีจะซ่อนไว้จนกว่าจะมีรูปอย่างน้อย 1 รูป
+  - ถ่ายบนพื้นเรียบหรือพื้นเข้ม และให้แสงมาทางเดียวกันทุกรูป จะเข้ากับธีมที่สุด
+- [ ] ตั้งพนักงานที่ `/admin/users`
+- [ ] ต่อ SMTP ของตัวเองใน Supabase (อีเมลยืนยันแบบฟรีส่งได้ไม่กี่ฉบับต่อชั่วโมง) ดู [SETUP.md ข้อ 4.2](supabase/SETUP.md#42-สมัครด้วยอีเมล)
+
+## ข้อจำกัดที่ควรรู้
+
+- **เสียงและการแจ้งเตือนดังเฉพาะตอนเปิดหน้าค้างไว้** ลูกค้าต้องเปิดหน้าติดตามออร์เดอร์ พนักงานต้องเปิด `/staff` ไว้ ถ้าปิดเว็บจะไม่มีการแจ้งเตือน
+- **ระบบไม่ได้ตรวจสลิปอัตโนมัติ** พนักงานต้องดูในแอปธนาคารของร้านว่าเงินเข้าจริงก่อนกดรับออร์เดอร์
+- รับสมัครเฉพาะอีเมล `@gmail.com` (กันไว้ที่ฐานข้อมูล)
+- ตะกร้าเก็บในเบราว์เซอร์ของลูกค้า เปลี่ยนเครื่องแล้วตะกร้าไม่ตามไปด้วย
+- ตอนพัฒนา ปุ่ม Google ใช้ไม่ได้ถ้าเปิดเว็บผ่าน IP ของคอม (เช่นทดสอบบนมือถือ) หลัง deploy จะใช้ได้ปกติ
+
+## ความปลอดภัย
+
+- ใช้แค่ publishable key ที่เปิดเผยได้ **ห้าม**ใส่ secret key หรือ service_role key ในโค้ดหรือใน Vercel
+- ราคาและยอดรวมคำนวณในฐานข้อมูลจากราคาในตาราง ลูกค้าแก้ราคาจากเบราว์เซอร์ไม่ได้
+- ทุกตารางเปิด RLS ลูกค้าเห็นเฉพาะออร์เดอร์ของตัวเอง
+- สลิปเก็บใน bucket `slips` แบบส่วนตัว เปิดได้เฉพาะเจ้าของออร์เดอร์ พนักงาน และแอดมิน
+
+## โครงสร้างโฟลเดอร์
+
+| โฟลเดอร์ | มีอะไร |
+|---|---|
+| `app/(shop)/` | หน้าร้าน: หน้าแรก เมนู เมล็ด ตะกร้า ชำระเงิน ออร์เดอร์ เข้าสู่ระบบ |
+| `app/staff/`, `app/admin/` | หลังร้าน: จอพนักงานและหน้าแอดมิน |
+| `components/` | ชิ้นส่วนหน้าเว็บ แยกตามส่วน (`orders/`, `staff/`, `admin/` …) ชิ้นพื้นฐานอยู่ใน `ui/` |
+| `lib/` | ตรรกะและการคุยกับ Supabase (`orders/`, `auth/`, `admin/`, `supabase/`) |
+| `supabase/` | ไฟล์ SQL (`migrations/`, `seed.sql`) และคู่มือตั้งค่า `SETUP.md` |
+| `app/globals.css` | สีและระบบดีไซน์ของธีม |
+| `docs/superpowers/` | เอกสารออกแบบและแผนงานแต่ละเฟส |
