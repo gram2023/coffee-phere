@@ -32,7 +32,7 @@ export function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
       : ILLUSTRATED_GALLERY.map((item) => ({
           id: item.id,
           caption: item.caption,
-          content: <GalleryScene scene={item.scene} className="h-full w-full" />,
+          content: <GalleryScene scene={item.scene} className="daylight-art h-full w-full" />,
         }));
 
   return (

@@ -1,11 +1,9 @@
 import { Ban, CircleAlert } from "lucide-react";
 
 import { BeanOrderSheet } from "@/components/beans/bean-order-sheet";
-import { RoastScale } from "@/components/beans/roast-scale";
 import { CatalogHeader, CatalogMessage } from "@/components/catalog/catalog-states";
-import { PriceLine } from "@/components/catalog/price-line";
-import { ProductThumb } from "@/components/catalog/product-thumb";
-import { BEAN_TYPE_LABELS, beanStockStatus, formatBaht } from "@/lib/catalog";
+import { ProductCard } from "@/components/catalog/product-card";
+import { BEAN_TYPE_LABELS, beanStockStatus, formatBaht, ROAST_LABELS } from "@/lib/catalog";
 import { getCoffeeBeans } from "@/lib/data/catalog";
 import { publicImageUrl } from "@/lib/storage";
 import type { CoffeeBeanRow } from "@/lib/supabase/database.types";
@@ -40,7 +38,7 @@ export async function BeanCatalog() {
         </CatalogMessage>
       ) : (
         <div className="page-shell pt-2 pb-16">
-          <ul className="grid md:grid-cols-2 md:gap-x-12">
+          <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {beans.map((bean) => (
               <BeanRow key={bean.id} bean={bean} />
             ))}
@@ -56,46 +54,44 @@ function BeanRow({ bean }: { bean: CoffeeBeanRow }) {
   const imageUrl = publicImageUrl("beans", bean.image_path);
 
   return (
-    <li className="flex gap-4 border-t border-border py-5">
-      <ProductThumb src={imageUrl} kind="bean" />
-      <div className="min-w-0 flex-1">
-        <PriceLine name={bean.name} price={formatBaht(bean.price)} />
-        <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-          {BEAN_TYPE_LABELS[bean.bean_type]} แหล่งปลูก {bean.origin} ถุงละ{" "}
-          {bean.pack_size_g.toLocaleString("th-TH")} กรัม
+    <ProductCard
+      imageUrl={imageUrl}
+      kind="bean"
+      name={bean.name}
+      tag={ROAST_LABELS[bean.roast_level]}
+      price={formatBaht(bean.price)}
+      dimmed={status === "out"}
+      action={
+        status === "out" ? (
+          <p className="flex h-11 items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground">
+            <Ban className="size-4" aria-hidden="true" />
+            หมด
+          </p>
+        ) : (
+          <BeanOrderSheet
+            bean={{
+              id: bean.id,
+              name: bean.name,
+              price: bean.price,
+              stock: bean.stock,
+              packSizeG: bean.pack_size_g,
+              imageUrl,
+            }}
+          />
+        )
+      }
+    >
+      <p className="leading-relaxed">
+        {BEAN_TYPE_LABELS[bean.bean_type]} แหล่งปลูก {bean.origin} ถุงละ{" "}
+        {bean.pack_size_g.toLocaleString("th-TH")} กรัม
+      </p>
+      {bean.tasting_notes ? <p className="leading-relaxed">กลิ่นรส {bean.tasting_notes}</p> : null}
+      {status === "low" ? (
+        <p className="inline-flex items-center gap-1 font-medium text-foreground">
+          <CircleAlert className="size-4 text-muted-foreground" aria-hidden="true" />
+          เหลือ {bean.stock} ถุง
         </p>
-        {bean.tasting_notes ? (
-          <p className="mt-1 text-sm leading-relaxed">กลิ่นรส {bean.tasting_notes}</p>
-        ) : null}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-            <RoastScale level={bean.roast_level} />
-            {status === "low" ? (
-              <span className="inline-flex items-center gap-1 font-medium">
-                <CircleAlert className="size-4 text-muted-foreground" aria-hidden="true" />
-                เหลือ {bean.stock} ถุง
-              </span>
-            ) : null}
-          </div>
-          {status === "out" ? (
-            <p className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-              <Ban className="size-4" aria-hidden="true" />
-              หมด
-            </p>
-          ) : (
-            <BeanOrderSheet
-              bean={{
-                id: bean.id,
-                name: bean.name,
-                price: bean.price,
-                stock: bean.stock,
-                packSizeG: bean.pack_size_g,
-                imageUrl,
-              }}
-            />
-          )}
-        </div>
-      </div>
-    </li>
+      ) : null}
+    </ProductCard>
   );
 }

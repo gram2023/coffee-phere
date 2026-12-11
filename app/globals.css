@@ -20,6 +20,9 @@
   --color-shutter: var(--shutter);
   --color-shutter-foreground: var(--shutter-foreground);
   --color-star: var(--star);
+  --color-gold-light: var(--gold-light);
+  --color-indigo: var(--indigo);
+  --color-indigo-foreground: var(--indigo-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -97,6 +100,11 @@
   --shutter: #5fae86;
   --shutter-foreground: #1a120d;
   --star: #e2bd8a;
+  /* ทองอ่อน: คำเน้นวลีเดียวในหัวข้อส่วนบนของหน้าแรก */
+  --gold-light: #e2bd8a;
+  /* ครามหม้อห้อม: ป้ายข้อมูลจริงบนการ์ด (ระดับการคั่ว) */
+  --indigo: #34487f;
+  --indigo-foreground: #e3e8f7;
   /* ความสูงแถบเมนูบน (h-16 = 64px) + ลายไม้ฉลุ (10px) ใช้ให้แถบอื่นติดอยู่ใต้พอดี */
   --header-height: 74px;
   /* สีแท่งกราฟในแดชบอร์ด: เขียวบานเฟี้ยมที่สดขึ้น (เฉด --shutter เดิมอิ่มสีน้อยจนแท่งดูเป็นสีเทา)
@@ -307,4 +315,20 @@
     animation-duration: 1ms;
     animation-delay: 0ms;
   }
+}
+
+/*
+ * ชุดสีกลางวันเดิม สำหรับภาพวาดประกอบเท่านั้น (HeroScene, GalleryScene, MapSketch)
+ * ใส่ที่ <svg> หรือกรอบของภาพวาด สีข้างในจะกลับเป็นค่ากลางวัน เหมือนหน้าต่างที่เปิดไฟ
+ */
+@utility daylight-art {
+  --background: #faf6f2;
+  --card: #fffdfb;
+  --muted: #f2e9e2;
+  --muted-foreground: #6a4a36;
+  --primary: #2f5d50;
+  --secondary: #f4e1dc;
+  --shutter: #2f5d50;
+  --teak: #3b2418;
+  --teak-gold: #b0743a;
 }

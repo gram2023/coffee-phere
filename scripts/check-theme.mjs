@@ -36,6 +36,9 @@ const EXPECTED_TOKENS = {
   shutter: "#5fae86",
   "shutter-foreground": "#1a120d",
   star: "#e2bd8a",
+  "gold-light": "#e2bd8a",
+  indigo: "#34487f",
+  "indigo-foreground": "#e3e8f7",
 };
 
 const css = readFileSync(join(ROOT, "app/globals.css"), "utf8");
@@ -76,6 +79,8 @@ const CONTRAST_RULES = [
   ["input", "background", 3],
   ["input", "card", 3],
   ["star", "card", 3],
+  ["gold-light", "background", 4.5],
+  ["indigo-foreground", "indigo", 4.5],
 ];
 
 const isHex = (value) => /^#[0-9a-f]{6}$/.test(value ?? "");

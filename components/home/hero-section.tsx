@@ -6,51 +6,65 @@ import { PhraseText } from "@/components/phrase-text";
 import { Button } from "@/components/ui/button";
 import type { ShopInfo } from "@/lib/shop-data";
 
+/** สโลแกนเป็นสองบรรทัด: วลีหลังช่องว่างสุดท้ายเป็นคำเน้น (ไม่มีช่องว่าง = ไม่มีคำเน้น) */
+export function splitTagline(tagline: string): { lead: string; accent: string | null } {
+  const text = tagline.trim();
+  const at = text.lastIndexOf(" ");
+  if (at === -1) return { lead: text, accent: null };
+  return { lead: text.slice(0, at).trimEnd(), accent: text.slice(at + 1) };
+}
+
 export function HeroSection({ shop }: { shop: ShopInfo }) {
+  const { lead, accent } = splitTagline(shop.tagline);
+
   return (
     <section aria-labelledby="hero-title" className="bg-background text-foreground">
-      <div className="page-shell grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:py-20">
+      <div className="page-shell grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-20">
         <div>
-          <h1
-            id="hero-title"
-            className="font-heading text-4xl font-semibold leading-snug sm:text-5xl lg:text-6xl"
-          >
-            <PhraseText text={shop.tagline} />
+          <h1 id="hero-title" className="text-[34px] font-bold leading-tight sm:text-5xl lg:text-[54px]">
+            <span className="block">
+              <PhraseText text={lead} />
+            </span>
+            {accent ? (
+              <span className="block font-heading font-semibold text-gold-light">
+                <PhraseText text={accent} />
+              </span>
+            ) : null}
           </h1>
           {shop.heroText ? (
-            <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg">{shop.heroText}</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+              {shop.heroText}
+            </p>
           ) : null}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg" className="h-13 px-6 text-[17px]">
+            <Button asChild size="lg">
               <Link href="/menu">ดูเมนูกาแฟ</Link>
             </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="h-13 px-6 text-[17px]"
-            >
+            <Button asChild size="lg" variant="outline">
               <Link href="/beans">เลือกซื้อเมล็ดกาแฟ</Link>
             </Button>
           </div>
         </div>
 
-        <div className="relative aspect-4/3 w-full overflow-hidden rounded-lg ring-1 ring-border">
-          {shop.heroImageUrl ? (
-            // รูปใหญ่สุดของหน้าแรก (LCP) ให้โหลดทันที
-            <Image
-              src={shop.heroImageUrl}
-              alt={`บรรยากาศร้าน ${shop.name}`}
-              fill
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              loading="eager"
-              fetchPriority="high"
-              className="object-cover"
-            />
-          ) : (
-            <HeroScene className="h-full w-full" />
-          )}
+        <div className="mx-auto w-full max-w-[320px] lg:max-w-[360px]">
+          {/* กรอบซุ้มหน้าต่างเรือนไม้: บนครึ่งวงกลม (รัศมีตั้ง = ครึ่งความกว้าง = 40% ของความสูงที่ 4:5) ล่างมุมมน */}
+          <div className="relative aspect-4/5 overflow-hidden rounded-[50%_50%_16px_16px/40%_40%_16px_16px] border-2 border-primary bg-secondary">
+            {shop.heroImageUrl ? (
+              // รูปใหญ่สุดของหน้าแรก (LCP) ให้โหลดทันที
+              <Image
+                src={shop.heroImageUrl}
+                alt={`บรรยากาศร้าน ${shop.name}`}
+                fill
+                sizes="(min-width: 1024px) 360px, 320px"
+                loading="eager"
+                fetchPriority="high"
+                className="object-cover"
+              />
+            ) : (
+              <HeroScene className="daylight-art h-full w-full" />
+            )}
+          </div>
         </div>
       </div>
     </section>

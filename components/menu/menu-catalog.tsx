@@ -2,8 +2,7 @@ import { Ban } from "lucide-react";
 
 import { CatalogHeader, CatalogMessage } from "@/components/catalog/catalog-states";
 import { CategoryNav } from "@/components/catalog/category-nav";
-import { PriceLine } from "@/components/catalog/price-line";
-import { ProductThumb } from "@/components/catalog/product-thumb";
+import { ProductCard } from "@/components/catalog/product-card";
 import { MenuOrderSheet } from "@/components/menu/menu-order-sheet";
 import { groupMenuByCategory, menuPriceOptions, priceRangeLabel } from "@/lib/catalog";
 import { getMenuItems } from "@/lib/data/catalog";
@@ -12,7 +11,7 @@ import type { MenuItemRow } from "@/lib/supabase/database.types";
 
 const HEADER = {
   title: "เมนูเครื่องดื่ม",
-  description: "ราคาเป็นบาท กด “สั่ง” เพื่อเลือกร้อน เย็น หรือปั่น ระดับความหวาน และจำนวน",
+  description: "ราคาเป็นบาท กด “ใส่ตะกร้า” เพื่อเลือกร้อน เย็น หรือปั่น ระดับความหวาน และจำนวน",
 };
 
 export async function MenuCatalog() {
@@ -57,7 +56,7 @@ export async function MenuCatalog() {
                 <h2 id={`cat-${index}-title`} className="font-heading text-2xl font-semibold">
                   {group.category}
                 </h2>
-                <ul className="mt-3 grid md:grid-cols-2 md:gap-x-12">
+                <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                   {group.items.map((item) => (
                     <MenuRow key={item.id} item={item} />
                   ))}
@@ -77,43 +76,34 @@ function MenuRow({ item }: { item: MenuItemRow }) {
   const imageUrl = publicImageUrl("menu", item.image_path);
 
   return (
-    <li className="flex gap-4 border-t border-border py-5">
-      <ProductThumb src={imageUrl} kind="drink" />
-      <div className="min-w-0 flex-1">
-        <PriceLine name={item.name} price={priceRangeLabel(options)} />
-        {item.description ? (
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
-        ) : null}
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <ul aria-label="แบบที่มีขาย" className="flex flex-wrap gap-1.5">
-            {options.map((option) => (
-              <li
-                key={option.temperature}
-                className="rounded-full border border-input px-2.5 py-0.5 text-xs text-muted-foreground tabular-nums"
-              >
-                {option.label} {option.price}
-              </li>
-            ))}
-          </ul>
-          {soldOut ? (
-            <p className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
-              <Ban className="size-4" aria-hidden="true" />
-              หมดชั่วคราว
-            </p>
-          ) : (
-            <MenuOrderSheet
-              item={{
-                id: item.id,
-                name: item.name,
-                description: item.description,
-                sweetnessEnabled: item.sweetness_enabled,
-                options,
-                imageUrl,
-              }}
-            />
-          )}
-        </div>
-      </div>
-    </li>
+    <ProductCard
+      imageUrl={imageUrl}
+      kind="drink"
+      name={item.name}
+      price={priceRangeLabel(options)}
+      dimmed={soldOut}
+      action={
+        soldOut ? (
+          <p className="flex h-11 items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground">
+            <Ban className="size-4" aria-hidden="true" />
+            หมดชั่วคราว
+          </p>
+        ) : (
+          <MenuOrderSheet
+            item={{
+              id: item.id,
+              name: item.name,
+              description: item.description,
+              sweetnessEnabled: item.sweetness_enabled,
+              options,
+              imageUrl,
+            }}
+          />
+        )
+      }
+    >
+      {item.description ? <p className="line-clamp-2 leading-relaxed">{item.description}</p> : null}
+      <p className="tabular-nums">{options.map((option) => `${option.label} ${option.price}`).join(" / ")}</p>
+    </ProductCard>
   );
 }
