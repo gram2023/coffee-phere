@@ -91,6 +91,8 @@ export function orderErrorMessage(error: { message: string; details?: string | n
       return "ไม่พบออร์เดอร์นี้";
     case "ORDER_NOT_PENDING":
       return "ออร์เดอร์นี้ไม่ได้อยู่ในสถานะรอชำระเงินแล้ว";
+    case "ORDER_NOT_CANCELLED":
+      return "ลบได้เฉพาะออร์เดอร์ที่ยกเลิกแล้ว";
     case "INVALID_SLIP":
       return "อัปโหลดสลิปไม่สมบูรณ์ กรุณาเลือกรูปสลิปอีกครั้ง";
     case "ORDER_NOT_READY":

@@ -92,6 +92,8 @@ export async function getMyOrders(): Promise<MyOrderListItem[]> {
     .from("orders")
     .select("id, order_no, status, fulfillment, total, created_at")
     .eq("user_id", user.id)
+    // ออร์เดอร์ที่ลูกค้าลบออกจากรายการแล้ว (migrations/0006)
+    .eq("hidden_by_customer", false)
     .order("created_at", { ascending: false })
     .limit(MAX_LISTED_ORDERS);
   if (error) throw new Error(`โหลดออร์เดอร์ไม่สำเร็จ: ${error.message}`);

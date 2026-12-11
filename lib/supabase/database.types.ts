@@ -151,6 +151,8 @@ export type OrderRow = {
   paid_at: string | null;
   /** เหตุผลที่พนักงานปฏิเสธสลิปครั้งล่าสุด (migrations/0004) */
   reject_reason: string | null;
+  /** ลูกค้าลบออร์เดอร์ที่ยกเลิกแล้วออกจากรายการของตัวเอง (migrations/0006) ร้านยังเห็นตามปกติ */
+  hidden_by_customer: boolean;
   created_at: string;
   updated_at: string;
 };
@@ -225,6 +227,10 @@ export type Database = {
         Returns: undefined;
       };
       cancel_my_order: {
+        Args: { p_order_id: string };
+        Returns: undefined;
+      };
+      hide_my_order: {
         Args: { p_order_id: string };
         Returns: undefined;
       };

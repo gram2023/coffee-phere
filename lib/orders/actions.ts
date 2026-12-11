@@ -1,5 +1,7 @@
 "use server";
 
+import { refresh } from "next/cache";
+
 import { MAX_CART_LINES } from "@/lib/cart";
 import {
   orderErrorMessage,
@@ -152,6 +154,27 @@ export async function cancelMyOrder(
     console.error("[order:cancel]", error.message);
     return { status: "error", message: orderErrorMessage(error) };
   }
+  return { status: "success" };
+}
+
+/** ลูกค้าลบออร์เดอร์ที่ยกเลิกแล้วออกจากรายการของตัวเอง (ร้านยังเห็นตามปกติ) */
+export async function hideMyOrder(
+  _prev: OrderActionState,
+  formData: FormData,
+): Promise<OrderActionState> {
+  const orderId = text(formData, "order_id");
+  if (!UUID.test(orderId)) {
+    return { status: "error", message: orderErrorMessage({ message: "ORDER_NOT_FOUND" }) };
+  }
+
+  const supabase = await createClient();
+  const { error } = await supabase.rpc("hide_my_order", { p_order_id: orderId });
+  if (error) {
+    console.error("[order:hide]", error.message);
+    return { status: "error", message: orderErrorMessage(error) };
+  }
+  // ให้หน้า "ออร์เดอร์ของฉัน" โหลดรายการใหม่ (ออร์เดอร์ที่ลบหายไปทันที)
+  refresh();
   return { status: "success" };
 }
 
