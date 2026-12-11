@@ -87,7 +87,7 @@ export function ShopInfoForm({ shop, heroImagePath }: ShopInfoFormProps) {
           {Array.from({ length: HIGHLIGHT_ROWS }, (_, i) => {
             const highlight = shop.highlights[i];
             return (
-              <div key={i} className="grid gap-3 rounded-lg border bg-card p-4 sm:grid-cols-[10rem_1fr]">
+              <div key={i} className="grid gap-3 rounded-2xl border bg-card p-4 sm:grid-cols-[10rem_1fr]">
                 <SelectField
                   id={`highlight-icon-${i}`}
                   name={`highlight_icon_${i}`}

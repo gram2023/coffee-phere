@@ -87,7 +87,7 @@ export function SlipUploadForm({ orderId, userId }: SlipUploadFormProps) {
           type="button"
           onClick={() => fileInput.current?.click()}
           aria-describedby={hintId}
-          className="flex w-full flex-col items-center gap-2 rounded-lg border border-dashed bg-card px-6 py-10 text-center outline-none transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed bg-card px-6 py-10 text-center outline-none transition-colors hover:bg-secondary focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           <ReceiptText className="size-8 text-muted-foreground" aria-hidden="true" />
           <span className="font-medium">แตะเพื่อเลือกรูปสลิป</span>

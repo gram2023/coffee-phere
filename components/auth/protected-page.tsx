@@ -34,7 +34,7 @@ function PageSkeleton() {
       <div className="mx-auto max-w-xl space-y-4">
         <div className="mx-auto h-4 w-24 animate-pulse rounded bg-muted" />
         <div className="mx-auto h-9 w-2/3 animate-pulse rounded bg-muted" />
-        <div className="h-24 animate-pulse rounded-xl bg-muted" />
+        <div className="h-24 animate-pulse rounded-2xl bg-muted" />
       </div>
     </div>
   );

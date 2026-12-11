@@ -16,7 +16,7 @@ type PromptPayCardProps = {
 /** QR พร้อมเพย์ตามยอด พร้อมปุ่มบันทึกรูป (สำหรับคนที่จ่ายด้วยมือถือเครื่องเดียวกัน) */
 export function PromptPayCard({ qrDataUrl, promptPayId, amount, orderNo }: PromptPayCardProps) {
   return (
-    <section aria-labelledby="promptpay-title" className="space-y-5 rounded-xl border bg-card p-5 sm:p-6">
+    <section aria-labelledby="promptpay-title" className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6">
       <h2 id="promptpay-title" className="font-heading text-xl font-semibold">
         1. สแกนจ่ายด้วยพร้อมเพย์
       </h2>
@@ -27,7 +27,7 @@ export function PromptPayCard({ qrDataUrl, promptPayId, amount, orderNo }: Promp
       </div>
 
       {/* พื้นขาวเสมอ แอปธนาคารอ่าน QR บนพื้นสีเข้มไม่ค่อยได้ */}
-      <div className="mx-auto w-full max-w-64 rounded-lg bg-white p-2 shadow-sm ring-1 ring-border">
+      <div className="mx-auto w-full max-w-64 rounded-lg bg-white p-2 ring-1 ring-border">
         <Image
           src={qrDataUrl}
           alt={`QR พร้อมเพย์ ออร์เดอร์ ${orderNo} ยอด ${formatBaht(amount)}`}

@@ -50,12 +50,13 @@ export function NewOrderStamp({ order, onDone, onOpen }: NewOrderStampProps) {
       role="alert"
       onClick={onDone}
       className={cn(
-        "fixed inset-0 z-50 grid place-items-center bg-teak/60 p-4 backdrop-blur-[2px]",
+        "fixed inset-0 z-50 grid place-items-center bg-black/60 p-4",
         leaving ? "stamp-leaving" : "stamp-backdrop",
       )}
     >
       <div className="stamp-ticket w-full max-w-sm">
-        <div className="stamp-shudder overflow-hidden rounded-xl bg-card text-card-foreground shadow-2xl">
+        {/* daylight-art: ตั๋วกระดาษสีครีม ตัวหนังสือเข้ม เด่นบนพื้นเข้ม */}
+        <div className="daylight-art stamp-shudder overflow-hidden rounded-xl bg-card text-card-foreground shadow-2xl">
           {/* ลายไม้ฉลุประจำร้าน เป็นหัวตั๋ว */}
           <div aria-hidden="true" className="fretwork" />
           <div className="px-6 pt-6 pb-7 text-center">
@@ -87,7 +88,7 @@ export function NewOrderStamp({ order, onDone, onOpen }: NewOrderStampProps) {
             event.stopPropagation();
             onOpen();
           }}
-          className="mx-auto mt-4 block min-h-11 rounded-full bg-card px-6 text-base font-medium text-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="mx-auto mt-4 block min-h-11 rounded-lg bg-card px-6 text-base font-medium text-foreground shadow-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           ไปตรวจสลิป
         </button>

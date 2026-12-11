@@ -18,7 +18,7 @@ type ComingSoonProps = {
 export function ComingSoon({ title, phase, description, audience, user }: ComingSoonProps) {
   return (
     <section className="page-shell py-16 md:py-24">
-      <div className="mx-auto max-w-xl rounded-xl border border-dashed bg-card p-8 text-center">
+      <div className="mx-auto max-w-xl rounded-2xl border border-dashed bg-card p-8 text-center">
         <span
           aria-hidden="true"
           className="mx-auto grid size-12 place-items-center rounded-full bg-secondary text-shutter"

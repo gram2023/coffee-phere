@@ -60,7 +60,7 @@ export function RatingForm({ orderId, onRated }: RatingFormProps) {
           {SCORES.map((value) => (
             <label
               key={value}
-              className="flex min-h-12 cursor-pointer items-center justify-center rounded-md border border-input bg-background text-lg font-semibold tabular-nums transition-colors hover:bg-secondary has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+              className="flex min-h-12 cursor-pointer items-center justify-center rounded-lg border border-input bg-background text-lg font-semibold tabular-nums transition-colors hover:bg-secondary has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
             >
               <input
                 type="radio"

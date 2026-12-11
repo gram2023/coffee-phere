@@ -24,7 +24,7 @@ export function GalleryAddForm() {
   );
 
   return (
-    <section aria-labelledby="gallery-add-title" className="rounded-lg border bg-card p-4 sm:p-6">
+    <section aria-labelledby="gallery-add-title" className="rounded-2xl border bg-card p-4 sm:p-6">
       <h2 id="gallery-add-title" className="font-heading text-xl font-semibold">
         เพิ่มรูป
       </h2>

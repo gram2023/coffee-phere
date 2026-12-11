@@ -81,8 +81,8 @@ export function CartView({ settings, contact }: CartViewProps) {
     return (
       <div className="page-shell pb-16" role="status" aria-label="กำลังโหลดตะกร้า">
         <div className="space-y-4">
-          <div className="h-24 animate-pulse rounded-lg bg-muted" />
-          <div className="h-24 animate-pulse rounded-lg bg-muted" />
+          <div className="h-24 animate-pulse rounded-2xl bg-muted" />
+          <div className="h-24 animate-pulse rounded-2xl bg-muted" />
         </div>
       </div>
     );
@@ -91,7 +91,7 @@ export function CartView({ settings, contact }: CartViewProps) {
   if (cart.lines.length === 0 && state.status !== "success") {
     return (
       <div className="page-shell pb-16">
-        <div className="rounded-lg border border-dashed bg-card px-6 py-12 text-center">
+        <div className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
           <ShoppingBag className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
           <p className="mt-4 font-heading text-xl font-semibold">ตะกร้ายังว่าง</p>
           <p className="mt-1 text-muted-foreground">เลือกเครื่องดื่มหรือเมล็ดกาแฟ แล้วกด “ใส่ตะกร้า”</p>
@@ -154,7 +154,7 @@ export function CartView({ settings, contact }: CartViewProps) {
         noValidate
         onSubmit={onSubmit}
         aria-labelledby="checkout-title"
-        className="space-y-6 rounded-xl border bg-card p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
+        className="space-y-6 rounded-2xl border bg-card p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
       >
         <h2 id="checkout-title" className="font-heading text-xl font-semibold">
           สั่งซื้อ

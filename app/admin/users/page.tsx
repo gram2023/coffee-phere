@@ -67,11 +67,11 @@ async function UsersContent({
         {!users ? (
           <FormMessage tone="error">โหลดรายชื่อผู้ใช้ไม่สำเร็จ กรุณารีเฟรชหน้านี้อีกครั้ง</FormMessage>
         ) : users.length === 0 ? (
-          <p className="rounded-lg border border-dashed bg-card px-6 py-10 text-center text-muted-foreground">
+          <p className="rounded-2xl border border-dashed bg-card px-6 py-10 text-center text-muted-foreground">
             {search ? `ไม่พบอีเมลที่มี “${search}”` : "ยังไม่มีผู้ใช้"}
           </p>
         ) : (
-          <ul className="divide-y rounded-lg border bg-card">
+          <ul className="divide-y rounded-2xl border bg-card">
             {users.map((item) => (
               <li key={item.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <div className="min-w-0">

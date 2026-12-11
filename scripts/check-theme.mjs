@@ -39,6 +39,7 @@ const EXPECTED_TOKENS = {
   "gold-light": "#e2bd8a",
   indigo: "#34487f",
   "indigo-foreground": "#e3e8f7",
+  placeholder: "#9c8673",
 };
 
 const css = readFileSync(join(ROOT, "app/globals.css"), "utf8");
@@ -81,6 +82,8 @@ const CONTRAST_RULES = [
   ["star", "card", 3],
   ["gold-light", "background", 4.5],
   ["indigo-foreground", "indigo", 4.5],
+  ["placeholder", "background", 4.5],
+  ["placeholder", "card", 4.5],
 ];
 
 const isHex = (value) => /^#[0-9a-f]{6}$/.test(value ?? "");
@@ -142,6 +145,60 @@ for (const file of files) {
       fail(`${where}: สูงไม่ถึง 44px (${line.match(SMALL)[0]})`);
     }
   });
+}
+
+// 6) มุมโค้งตามสเปกข้อ 7.3: ป้าย 6px ปุ่ม/ช่องกรอก 10px รูปในการ์ด 12px การ์ด 16px
+const themeBlock = css.match(/@theme inline\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+for (const [name, value] of Object.entries({ md: "6px", lg: "10px", xl: "12px", "2xl": "16px" })) {
+  if (!new RegExp(`--radius-${name}:\\s*${value};`).test(themeBlock)) fail(`@theme: --radius-${name} ควรเป็น ${value}`);
+}
+
+const read = (file) => readFileSync(join(ROOT, file), "utf8");
+
+// 7) กระจกฝ้าใช้ได้เฉพาะแถบที่ติดอยู่ด้านบน
+const BLUR_ALLOWED = ["components/site-header.tsx", "components/catalog/category-nav.tsx"];
+for (const file of files) {
+  if (!BLUR_ALLOWED.includes(file) && read(file).includes("backdrop-blur")) fail(`${file}: ห้ามใช้ backdrop-blur (กระจกฝ้า)`);
+}
+
+// 8) ฉากหลังของแผงเลื่อนและหน้าต่างต้องมืดพอบนพื้นเข้ม
+for (const file of ["components/ui/sheet.tsx", "components/ui/alert-dialog.tsx"]) {
+  if (!read(file).includes("bg-black/60")) fail(`${file}: ฉากหลังต้องเป็น bg-black/60`);
+}
+
+// 9) ช่องกรอก: สีตัวอย่างของธีม และตัวหนังสือ 16px (iPhone ไม่ซูม)
+for (const file of ["components/ui/input.tsx", "components/ui/textarea.tsx"]) {
+  if (!read(file).includes("placeholder:text-placeholder")) fail(`${file}: ต้องใช้ placeholder:text-placeholder`);
+}
+if (read("components/ui/textarea.tsx").includes("md:text-sm")) fail("components/ui/textarea.tsx: ห้ามใช้ md:text-sm (ตัวหนังสือต้อง 16px)");
+
+// 10) การ์ด (พื้น card มีขอบ ไม่ใช่ปุ่มสูงคงที่) มุม 16px · 11) ปุ่มตัวเลือกมุม 10px · 12) เงาเฉพาะชั้นที่ลอย
+const SHADOW_ALLOWED = ["components/admin/dashboard/chart-tooltip.tsx", "components/staff/new-order-stamp.tsx"];
+for (const file of files) {
+  if (inFolder(file, "components/ui") || inFolder(file, "components/illustrations")) continue;
+  read(file).split("\n").forEach((line, index) => {
+    const where = `${file}:${index + 1}`;
+    if (/\bbg-card\b/.test(line) && /\bborder\b/.test(line) && /\brounded-(sm|md|lg|xl)\b/.test(line) && !/\bh-\d+\b/.test(line)) {
+      fail(`${where}: การ์ดต้องเป็น rounded-2xl (16px)`);
+    }
+    if (line.includes("has-checked:") && /\brounded-md\b/.test(line)) fail(`${where}: ปุ่มตัวเลือกต้องเป็น rounded-lg (10px)`);
+    if (!SHADOW_ALLOWED.includes(file) && /\bshadow(-[\w[\]/(),_-]+)?\b/.test(line)) fail(`${where}: ห้ามใช้เงา (ใช้ได้เฉพาะชั้นที่ลอย)`);
+  });
+}
+
+// 13) ลายไม้ฉลุใต้แถบหลังร้าน
+if (!read("components/back-office/back-office-shell.tsx").includes('className="fretwork"')) {
+  fail("components/back-office/back-office-shell.tsx: ต้องมีลายไม้ฉลุ (className=\"fretwork\") ใต้แถบหลังร้าน");
+}
+
+// 14) ตั๋วตราปั๊มเป็นกระดาษครีม (ชุดสีกลางวัน) ฉากหลังมืด ปุ่มมุม 10px
+const stamp = read("components/staff/new-order-stamp.tsx");
+if (!stamp.includes("daylight-art")) fail("components/staff/new-order-stamp.tsx: ตั๋วต้องใช้ daylight-art (กระดาษครีม)");
+if (!stamp.includes("bg-black/60")) fail("components/staff/new-order-stamp.tsx: ฉากหลังต้องเป็น bg-black/60");
+if (/\brounded-full\b/.test(stamp)) fail("components/staff/new-order-stamp.tsx: ห้ามใช้ rounded-full (ปุ่มมุม 10px)");
+const daylight = css.match(/@utility daylight-art\s*\{([\s\S]*?)\}/)?.[1] ?? "";
+for (const name of ["foreground", "card-foreground"]) {
+  if (!new RegExp(`--${name}:\\s*#3b2418;`).test(daylight)) fail(`daylight-art: --${name} ควรเป็น #3b2418 (ตัวหนังสือเข้มบนกระดาษครีม)`);
 }
 
 if (failures.length > 0) {

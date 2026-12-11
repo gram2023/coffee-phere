@@ -103,7 +103,7 @@ export function VisitSection({ shop }: { shop: ShopInfo }) {
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-lg border bg-card">
+        <div className="overflow-hidden rounded-2xl border bg-card">
           <MapSketch className="daylight-art aspect-4/3 w-full" />
         </div>
       </div>

@@ -53,11 +53,11 @@ export async function ReviewAdminList({ saved }: { saved?: string }) {
       <div className="page-shell space-y-4 pb-16">
         {saved ? <FormMessage tone="success">บันทึกรีวิวของ “{saved}” แล้ว</FormMessage> : null}
         {reviews.length === 0 ? (
-          <p className="rounded-lg border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
+          <p className="rounded-2xl border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
             ยังไม่มีรีวิว กด “เพิ่มรีวิว” เพื่อเริ่ม
           </p>
         ) : (
-          <ul className="divide-y rounded-lg border bg-card">
+          <ul className="divide-y rounded-2xl border bg-card">
             {reviews.map((row) => {
               const review = reviewFromRow(row);
               return (

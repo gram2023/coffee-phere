@@ -71,6 +71,8 @@ async function BackOfficeHeader() {
       </div>
       {/* พนักงานมีหน้าเดียว ไม่ต้องมีแถบแท็บ */}
       {tabs.length > 1 ? <BackOfficeTabs items={tabs} /> : null}
+      {/* ลายไม้ฉลุทองแบบเดียวกับแถบหน้าร้าน แยกแถบออกจากพื้นหลังสีเข้ม */}
+      <div aria-hidden="true" className="fretwork" />
     </header>
   );
 }

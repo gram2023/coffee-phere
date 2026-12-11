@@ -49,7 +49,7 @@ async function RatingsContent() {
             supabase/migrations/0005_ratings.sql แล้ว
           </FormMessage>
         ) : ratings.length === 0 ? (
-          <p className="rounded-lg border border-dashed bg-card px-6 py-12 text-center text-muted-foreground">
+          <p className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center text-muted-foreground">
             ยังไม่มีคะแนน ลูกค้าจะให้คะแนนได้หลังกด “รับสินค้าแล้ว”
           </p>
         ) : (

@@ -34,7 +34,7 @@ export function StaffOrderCard({ order, flashing, onSeen }: StaffOrderCardProps)
       aria-labelledby={titleId}
       onPointerDown={flashing ? onSeen : undefined}
       onFocus={flashing ? onSeen : undefined}
-      className={cn("relative space-y-4 rounded-xl border bg-card p-4 shadow-sm", flashing && "border-teak-gold")}
+      className={cn("relative space-y-4 rounded-2xl border bg-card p-4", flashing && "border-teak-gold")}
     >
       {flashing ? (
         <span

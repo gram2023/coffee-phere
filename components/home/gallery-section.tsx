@@ -70,7 +70,7 @@ export function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
                 >
                   {tile.content}
                 </div>
-                <figcaption className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-3 py-2 text-sm font-medium text-foreground backdrop-blur-sm">
+                <figcaption className="absolute inset-x-3 bottom-3 rounded-md bg-background/90 px-3 py-2 text-sm font-medium text-foreground">
                   {tile.caption}
                 </figcaption>
               </figure>

@@ -54,11 +54,11 @@ export async function MenuAdminList({ saved }: { saved?: string }) {
           </FormMessage>
         ) : null}
         {items.length === 0 ? (
-          <p className="rounded-lg border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
+          <p className="rounded-2xl border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
             ยังไม่มีเมนู กด “เพิ่มเมนู” เพื่อเริ่ม
           </p>
         ) : (
-          <ul className="divide-y rounded-lg border bg-card">
+          <ul className="divide-y rounded-2xl border bg-card">
             {items.map((item) => (
               <MenuAdminRow key={item.id} item={item} />
             ))}

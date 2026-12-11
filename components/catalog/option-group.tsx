@@ -35,7 +35,7 @@ export function OptionGroup<T extends string | number>({
         {options.map((option) => (
           <label
             key={String(option.value)}
-            className="flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-md border border-input bg-background px-2 py-2 text-center transition-colors has-checked:border-primary has-checked:bg-secondary has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
+            className="flex min-h-12 cursor-pointer flex-col items-center justify-center rounded-lg border border-input bg-background px-2 py-2 text-center transition-colors has-checked:border-primary has-checked:bg-secondary has-checked:ring-2 has-checked:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring/50"
           >
             <input
               type="radio"

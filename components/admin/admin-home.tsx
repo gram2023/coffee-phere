@@ -77,7 +77,7 @@ export function AdminHome({ user }: { user: CurrentUser }) {
           <h2 id="admin-sections-title" className="font-heading text-xl font-semibold">
             จัดการร้าน
           </h2>
-          <ul className="divide-y rounded-lg border bg-card">
+          <ul className="divide-y rounded-2xl border bg-card">
             {SECTIONS.map((section) => (
               <li key={section.title}>
                 {section.href ? (

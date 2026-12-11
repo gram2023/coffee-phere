@@ -25,7 +25,7 @@ export function CatalogMessage({
     <div className="page-shell pb-16">
       <div
         role={tone === "error" ? "alert" : "status"}
-        className="flex gap-3 rounded-lg border border-dashed bg-card px-5 py-6"
+        className="flex gap-3 rounded-2xl border border-dashed bg-card px-5 py-6"
       >
         {tone === "error" ? (
           <CircleAlert className="mt-0.5 size-5 shrink-0 text-destructive" aria-hidden="true" />

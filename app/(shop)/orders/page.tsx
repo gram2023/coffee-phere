@@ -49,7 +49,7 @@ async function OrdersContent() {
   if (orders.length === 0) {
     return (
       <div className="page-shell max-w-2xl pb-16">
-        <div className="rounded-lg border border-dashed bg-card px-6 py-12 text-center">
+        <div className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
           <ReceiptText className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
           <p className="mt-4 font-heading text-xl font-semibold">ยังไม่มีออร์เดอร์</p>
           <p className="mt-1 text-muted-foreground">สั่งเครื่องดื่มหรือเมล็ดกาแฟ แล้วติดตามสถานะได้ที่หน้านี้</p>

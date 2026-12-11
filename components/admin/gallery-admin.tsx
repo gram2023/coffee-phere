@@ -45,11 +45,11 @@ export async function GalleryAdmin() {
             รูปที่มีอยู่ ({images.length})
           </h2>
           {images.length === 0 ? (
-            <p className="mt-3 rounded-lg border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
+            <p className="mt-3 rounded-2xl border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
               ยังไม่มีรูป ตอนนี้หน้าแรกแสดงภาพวาดอยู่
             </p>
           ) : (
-            <ul className="mt-3 divide-y rounded-lg border bg-card">
+            <ul className="mt-3 divide-y rounded-2xl border bg-card">
               {images.map((image) => {
                 const url = publicImageUrl("gallery", image.image_path);
                 return (

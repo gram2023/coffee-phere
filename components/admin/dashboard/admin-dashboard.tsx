@@ -33,7 +33,7 @@ export async function AdminDashboard() {
       </h2>
 
       <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
-        <div className="rounded-xl border bg-card p-5 sm:p-6">
+        <div className="rounded-2xl border bg-card p-5 sm:p-6">
           <p className="text-sm text-muted-foreground">ยอดขายวันนี้</p>
           <p className="mt-1 text-5xl font-semibold leading-tight sm:text-6xl">
             {data.sales.toLocaleString("th-TH")}
@@ -48,7 +48,7 @@ export async function AdminDashboard() {
           </p>
         </div>
 
-        <div className="rounded-xl border bg-card p-5 sm:p-6">
+        <div className="rounded-2xl border bg-card p-5 sm:p-6">
           <p className="text-sm text-muted-foreground">คะแนนเฉลี่ย 7 วันล่าสุด</p>
           <p className="mt-1 text-4xl font-semibold leading-tight">
             {data.ratingAverage ?? "–"}
@@ -67,7 +67,7 @@ export async function AdminDashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-xl border bg-card p-5 sm:p-6">
+        <div className="rounded-2xl border bg-card p-5 sm:p-6">
           <h3 className="font-semibold">ออร์เดอร์วันนี้ตามสถานะ</h3>
           <p className="mb-4 text-sm text-muted-foreground">ทั้งหมด {data.totalOrders} ออร์เดอร์</p>
           {data.totalOrders > 0 ? (
@@ -79,7 +79,7 @@ export async function AdminDashboard() {
           )}
         </div>
 
-        <div className="rounded-xl border bg-card p-5 sm:p-6">
+        <div className="rounded-2xl border bg-card p-5 sm:p-6">
           <h3 className="font-semibold">คะแนนเฉลี่ยรายวัน</h3>
           <p className="mb-8 text-sm text-muted-foreground">7 วันล่าสุด คะแนนเต็ม 10</p>
           {data.ratingCount > 0 ? (
@@ -101,12 +101,12 @@ export function AdminDashboardSkeleton() {
     <div role="status" aria-label="กำลังโหลดตัวเลขสรุป" className="space-y-4">
       <div className="h-7 w-64 animate-pulse rounded bg-muted" />
       <div className="grid gap-4 md:grid-cols-[3fr_2fr]">
-        <div className="h-40 animate-pulse rounded-xl bg-muted" />
-        <div className="h-40 animate-pulse rounded-xl bg-muted" />
+        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
+        <div className="h-40 animate-pulse rounded-2xl bg-muted" />
       </div>
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="h-72 animate-pulse rounded-xl bg-muted" />
-        <div className="h-72 animate-pulse rounded-xl bg-muted" />
+        <div className="h-72 animate-pulse rounded-2xl bg-muted" />
+        <div className="h-72 animate-pulse rounded-2xl bg-muted" />
       </div>
     </div>
   );

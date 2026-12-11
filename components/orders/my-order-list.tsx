@@ -32,7 +32,7 @@ export function MyOrderList({ orders }: { orders: MyOrderListItem[] }) {
         <li key={order.id}>
           <Link
             href={`/orders/${order.id}`}
-            className="flex items-center gap-3 rounded-xl border bg-card p-4 outline-none transition-colors hover:bg-secondary/40 focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="flex items-center gap-3 rounded-2xl border bg-card p-4 outline-none transition-colors hover:bg-secondary/40 focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">

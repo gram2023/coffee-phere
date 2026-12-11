@@ -54,11 +54,11 @@ export async function BeanAdminList({ saved }: { saved?: string }) {
           </FormMessage>
         ) : null}
         {beans.length === 0 ? (
-          <p className="rounded-lg border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
+          <p className="rounded-2xl border border-dashed bg-card px-5 py-8 text-center text-muted-foreground">
             ยังไม่มีเมล็ดกาแฟ กด “เพิ่มเมล็ดกาแฟ” เพื่อเริ่ม
           </p>
         ) : (
-          <ul className="divide-y rounded-lg border bg-card">
+          <ul className="divide-y rounded-2xl border bg-card">
             {beans.map((bean) => (
               <BeanAdminRow key={bean.id} bean={bean} />
             ))}
