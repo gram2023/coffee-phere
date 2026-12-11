@@ -201,6 +201,37 @@ for (const name of ["foreground", "card-foreground"]) {
   if (!new RegExp(`--${name}:\\s*#3b2418;`).test(daylight)) fail(`daylight-art: --${name} ควรเป็น #3b2418 (ตัวหนังสือเข้มบนกระดาษครีม)`);
 }
 
+// 15) keyframes ขยับได้แค่ transform/opacity (สเปกข้อ 8)
+for (const [, name, body] of css.matchAll(/@keyframes ([\w-]+)\s*\{([\s\S]*?)\n\}/g)) {
+  for (const [, prop] of body.matchAll(/([\w-]+)\s*:/g)) {
+    if (!["transform", "opacity"].includes(prop)) fail(`@keyframes ${name}: ใช้ ${prop} ไม่ได้ (transform/opacity เท่านั้น)`);
+  }
+}
+
+// 16) ทุก utility ที่มี animation ต้องนิ่งเมื่อตั้ง "ลดการเคลื่อนไหว"
+const reducedMotion = [...css.matchAll(/@media \(prefers-reduced-motion: reduce\)\s*\{([\s\S]*?)\n\}/g)].map((m) => m[1]).join("\n");
+for (const [, name, body] of css.matchAll(/@utility ([\w-]+)\s*\{([\s\S]*?)\n\}/g)) {
+  if (/\banimation\s*:/.test(body) && !new RegExp(`\\.${name}\\b`).test(reducedMotion)) {
+    fail(`@utility ${name}: มี animation แต่ไม่อยู่ในบล็อก prefers-reduced-motion`);
+  }
+}
+
+// 17) animate-in นอก components/ui ต้องผ่าน motion-safe: · 18) อนิเมชันตามสเปกข้อ 8 ครบ
+for (const file of files) {
+  if (inFolder(file, "components/ui")) continue;
+  read(file).split("\n").forEach((line, index) => {
+    if (/(^|[\s"'`])animate-in\b/.test(line)) fail(`${file}:${index + 1}: animate-in ต้องเป็น motion-safe:animate-in`);
+  });
+}
+for (const [file, needles] of Object.entries({
+  "components/home/hero-section.tsx": ["shutter-leaf-left", "shutter-leaf-right"],
+  "components/cart/cart-nav-link.tsx": ["cart-bump"],
+  "app/(shop)/orders/[id]/page.tsx": ["FadeOnChange"],
+  "components/catalog/product-card.tsx": ["hover:bg-secondary/60"],
+})) {
+  for (const needle of needles) if (!read(file).includes(needle)) fail(`${file}: ต้องมี ${needle} (อนิเมชันสเปกข้อ 8)`);
+}
+
 if (failures.length > 0) {
   console.log(failures.join("\n"));
   console.log(`\nไม่ผ่าน ${failures.length} ข้อ`);

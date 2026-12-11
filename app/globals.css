@@ -308,7 +308,10 @@
   animation: stamp-ink-ring 900ms ease-out 870ms both;
 }
 
-/* เครื่องที่ตั้ง "ลดการเคลื่อนไหว": แสดงตั๋วนิ่ง ๆ ไม่หล่น ไม่ปั๊ม ไม่สะเทือน */
+/*
+ * เครื่องที่ตั้ง "ลดการเคลื่อนไหว": แสดงตั๋วนิ่ง ๆ ไม่หล่น ไม่ปั๊ม ไม่สะเทือน
+ * ไม่มีบานเฟี้ยม (เห็นรูปทันที) และตัวเลขตะกร้าไม่เด้ง
+ */
 @media (prefers-reduced-motion: reduce) {
   .stamp-backdrop,
   .stamp-leaving,
@@ -318,6 +321,15 @@
   .stamp-ink {
     animation-duration: 1ms;
     animation-delay: 0ms;
+  }
+
+  .shutter-leaf-left,
+  .shutter-leaf-right {
+    display: none;
+  }
+
+  .cart-bump {
+    animation: none;
   }
 }
 
@@ -337,4 +349,45 @@
   --shutter: #2f5d50;
   --teak: #3b2418;
   --teak-gold: #b0743a;
+}
+
+/*
+ * บานเฟี้ยมเปิด (สเปกข้อ 8.1): บานเกล็ดไม้สองบานปิดรูปในกรอบซุ้ม แล้วหมุนเปิดออกครั้งเดียวตอนโหลดหน้าแรก
+ * ตัวหนังสือส่วนบนไม่รอ บานเป็นของตกแต่ง (aria-hidden) และกดทะลุได้
+ */
+@keyframes shutter-open-left {
+  to {
+    transform: perspective(900px) rotateY(-100deg);
+    opacity: 0;
+  }
+}
+
+@keyframes shutter-open-right {
+  to {
+    transform: perspective(900px) rotateY(100deg);
+    opacity: 0;
+  }
+}
+
+@utility shutter-leaf-left {
+  background: repeating-linear-gradient(to bottom, var(--teak) 0 9px, var(--border) 9px 11px);
+  transform-origin: left center;
+  animation: shutter-open-left 800ms cubic-bezier(0.6, 0, 0.2, 1) 150ms both;
+}
+
+@utility shutter-leaf-right {
+  background: repeating-linear-gradient(to bottom, var(--teak) 0 9px, var(--border) 9px 11px);
+  transform-origin: right center;
+  animation: shutter-open-right 800ms cubic-bezier(0.6, 0, 0.2, 1) 150ms both;
+}
+
+/* ตัวเลขบนไอคอนตะกร้าเด้งเบา ๆ เมื่อใส่ของสำเร็จ (สเปกข้อ 8.2) */
+@keyframes cart-bump {
+  50% {
+    transform: scale(1.35);
+  }
+}
+
+@utility cart-bump {
+  animation: cart-bump 400ms ease-out;
 }

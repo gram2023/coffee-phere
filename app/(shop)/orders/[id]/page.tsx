@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { ProtectedPage } from "@/components/auth/protected-page";
+import { FadeOnChange } from "@/components/orders/fade-on-change";
 import { OrderFeedback } from "@/components/orders/order-feedback";
 import { OrderLiveStatus } from "@/components/orders/order-live-status";
 import { OrderSummary } from "@/components/orders/order-summary";
@@ -37,9 +38,10 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
         <h1 className="mt-1 font-heading text-5xl font-semibold tabular-nums sm:text-6xl">
           {order.order_no}
         </h1>
-        <p className="mt-4 inline-flex rounded-full bg-secondary px-4 py-1.5 font-medium">
+        {/* สถานะเปลี่ยนขณะเปิดหน้าค้างไว้ (อัปเดตสด) จะจางเข้า */}
+        <FadeOnChange value={order.status} className="mt-4 inline-flex rounded-full bg-secondary px-4 py-1.5 font-medium">
           {ORDER_STATUS_LABELS[order.status]}
-        </p>
+        </FadeOnChange>
         <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
           {ORDER_STATUS_HINTS[order.status]}
         </p>

@@ -75,7 +75,7 @@ export function BeanOrderSheet({ bean }: { bean: BeanOrderItem }) {
           </SheetHeader>
 
           {added ? (
-            <div className="space-y-4 px-4 pb-6">
+            <div className="space-y-4 px-4 pb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
               <FormMessage tone="success">
                 ใส่ “{bean.name}” {added.quantity} ถุงลงตะกร้าแล้ว
                 {added.capped ? ` (ในตะกร้ามีครบจำนวนที่เหลือในร้านแล้ว ${max} ถุง)` : ""}

@@ -64,6 +64,11 @@ export function HeroSection({ shop }: { shop: ShopInfo }) {
             ) : (
               <HeroScene className="daylight-art h-full w-full" />
             )}
+            {/* บานเฟี้ยมสองบานเปิดออกครั้งเดียวตอนโหลดหน้า (ของตกแต่ง กดทะลุได้) */}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex">
+              <span className="shutter-leaf-left h-full w-1/2 border-r border-border" />
+              <span className="shutter-leaf-right h-full w-1/2 border-l border-border" />
+            </div>
           </div>
         </div>
       </div>

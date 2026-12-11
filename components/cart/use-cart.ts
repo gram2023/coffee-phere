@@ -24,6 +24,9 @@ const listeners = new Set<() => void>();
 let cachedRaw: string | null | undefined;
 let cachedLines: CartLine[] = EMPTY;
 let memoryFallback: CartLine[] | null = null;
+/** เพิ่มทุกครั้งที่ลูกค้าใส่ของแล้วจำนวนเพิ่ม (โหลดหน้าใหม่เริ่มที่ 0 ตัวเลขตะกร้าจึงไม่เด้งเอง) */
+let addedTick = 0;
+const getAddedTick = () => addedTick;
 
 function readCart(): CartLine[] {
   if (memoryFallback) return memoryFallback;
@@ -72,14 +75,20 @@ function subscribe(listener: () => void) {
 export function useCart() {
   // ฝั่งเซิร์ฟเวอร์ไม่มีตะกร้า (ตะกร้าอยู่ในเบราว์เซอร์) จึงเริ่มจากว่าง แล้วค่อยแสดงหลังโหลดหน้าเสร็จ
   const lines = useSyncExternalStore(subscribe, readCart, () => EMPTY);
+  const tick = useSyncExternalStore(subscribe, getAddedTick, () => 0);
 
   return {
     lines,
+    /** ใช้เป็น key ให้ตัวเลขบนไอคอนตะกร้าเด้งใหม่ทุกครั้งที่ใส่ของ */
+    addedTick: tick,
     count: cartCount(lines),
     subtotal: cartSubtotal(lines),
     /** คืน true ถ้าจำนวนถูกจำกัด (เกินจำนวนสูงสุดหรือสต็อก) */
     add(line: NewCartLine): boolean {
-      const result = addCartLine(readCart(), line);
+      const before = readCart();
+      const result = addCartLine(before, line);
+      // เพิ่มก่อน writeCart เพื่อให้ผู้ฟังเห็นค่าใหม่พร้อมกับตะกร้า
+      if (cartCount(result.lines) > cartCount(before)) addedTick += 1;
       writeCart(result.lines);
       return result.capped;
     },

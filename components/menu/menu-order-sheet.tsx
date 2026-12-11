@@ -93,7 +93,7 @@ export function MenuOrderSheet({ item }: { item: MenuOrderItem }) {
           </SheetHeader>
 
           {added ? (
-            <div className="space-y-4 px-4 pb-6">
+            <div className="space-y-4 px-4 pb-6 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2 motion-safe:duration-300">
               <FormMessage tone="success">
                 ใส่ “{added.summary}” ลงตะกร้าแล้ว
                 {added.capped ? ` (สั่งได้สูงสุด ${MAX_QUANTITY} แก้วต่อรายการ)` : ""}
