@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+import { PendingSlipBadge } from "@/components/back-office/pending-slip-badge";
 import { isActivePath, type BackOfficeNavItem } from "@/lib/site-nav";
 import { cn } from "@/lib/utils";
 
@@ -21,13 +22,15 @@ export function BackOfficeTabs({ items }: { items: BackOfficeNavItem[] }) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex h-11 items-center px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-teak-gold/70",
+                  "relative flex h-11 items-center gap-2 px-3 text-sm outline-none transition-colors focus-visible:ring-3 focus-visible:ring-teak-gold/70",
                   active
                     ? "font-semibold text-teak-foreground after:absolute after:inset-x-3 after:bottom-0 after:h-0.5 after:rounded-full after:bg-teak-gold"
                     : "text-teak-foreground/75 hover:text-teak-foreground",
                 )}
               >
                 {item.label}
+                {/* แท็บจอออร์เดอร์: จำนวนสลิปที่รอตรวจ อัปเดตสด */}
+                {item.href === "/staff" ? <PendingSlipBadge /> : null}
               </Link>
             </li>
           );

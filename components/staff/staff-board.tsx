@@ -6,6 +6,7 @@ import { BellOff, BellRing, RefreshCw } from "lucide-react";
 
 import { FormMessage } from "@/components/auth/form-message";
 import { useChime } from "@/components/notify/use-chime";
+import { CountBadge } from "@/components/staff/count-badge";
 import { NewOrderStamp, type StampOrder } from "@/components/staff/new-order-stamp";
 import { StaffOrderCard } from "@/components/staff/staff-order-card";
 import { Button } from "@/components/ui/button";
@@ -186,7 +187,7 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
             className="flex min-h-14 flex-col items-center justify-center rounded-lg border bg-card px-2 py-2 text-center text-sm font-medium outline-none transition-colors focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground"
           >
             <span>{column.title}</span>
-            <span className="tabular-nums">({column.orders.length})</span>
+            <CountBadge count={column.orders.length} unit="รายการ" className="mt-1" />
           </button>
         ))}
       </div>
@@ -203,9 +204,7 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
               className="flex items-center justify-between gap-2 font-heading text-lg font-semibold"
             >
               {column.title}
-              <span className="rounded-full bg-secondary px-2.5 py-0.5 font-sans text-sm tabular-nums">
-                {column.orders.length}
-              </span>
+              <CountBadge count={column.orders.length} unit="รายการ" />
             </h2>
             {column.orders.length === 0 ? (
               <p className="rounded-xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground">
