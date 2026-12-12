@@ -77,7 +77,7 @@ export async function SiteFooter() {
           <p>© {shop.name} สงวนลิขสิทธิ์</p>
           <nav aria-label="ลิงก์ท้ายเว็บ">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
-              {mainNav.map((item) => (
+              {[...mainNav, { href: "/privacy", label: "นโยบายความเป็นส่วนตัว" }].map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
