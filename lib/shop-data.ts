@@ -37,6 +37,10 @@ export type ShopInfo = {
   mapUrl: string | null;
   /** รูปใหญ่หน้าแรก null = ใช้ภาพวาด */
   heroImageUrl: string | null;
+  /** โลโก้ร้าน null = ใช้วงกลมไอคอน */
+  logoUrl: string | null;
+  /** รูปบรรยากาศร้านเป็นพื้นหลังส่วนบนของหน้าแรก null = พื้นเข้ม */
+  heroBackgroundUrl: string | null;
 };
 
 export type GalleryPhoto = {
@@ -78,6 +82,8 @@ export const DEFAULT_SHOP_INFO: ShopInfo = {
   openHours: [],
   mapUrl: "",
   heroImageUrl: null,
+  logoUrl: null,
+  heroBackgroundUrl: null,
 };
 
 // ---------------------------------------------------------------------
@@ -135,6 +141,8 @@ export function shopInfoFromRow(row: ShopInfoRow): ShopInfo {
     openHours: parseOpenHours(row.open_hours),
     mapUrl: row.map_url,
     heroImageUrl: publicImageUrl("gallery", row.hero_image_path),
+    logoUrl: publicImageUrl("gallery", row.logo_image_path),
+    heroBackgroundUrl: publicImageUrl("gallery", row.hero_background_path),
   };
 }
 

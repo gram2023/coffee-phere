@@ -131,7 +131,9 @@ const NOT_INTERACTIVE = [
   /animate-pulse/,
   /aria-hidden/,
   /^\s*<[A-Z]\w* className="[^"]*\bsize-/,
-  /"grid size-9 place-items-center rounded-full"/,
+  // โลโก้ร้าน (วงกลมไอคอน หรือรูปโลโก้) เป็นของตกแต่งในลิงก์ที่สูง min-h-11
+  /"grid size-9 shrink-0 place-items-center rounded-full"/,
+  /"h-9 w-auto max-w-24 shrink-0 object-contain/,
   /size-10 shrink-0 place-items-center rounded-full bg-background/,
 ];
 
@@ -229,6 +231,21 @@ for (const [file, needles] of Object.entries({
   "app/(shop)/orders/[id]/page.tsx": ["FadeOnChange"],
 })) {
   for (const needle of needles) if (!read(file).includes(needle)) fail(`${file}: ต้องมี ${needle} (อนิเมชันสเปกข้อ 8)`);
+}
+
+// 19) รูปพื้นหลังส่วนบนของหน้าแรก: ชั้นไล่เฉดใต้ตัวหนังสือต้องมืดพอ แม้รูปจะเป็นสีขาวล้วน (กรณีแย่สุด)
+const heroSource = read("components/home/hero-section.tsx");
+const overlay = heroSource.match(/\bvia-background\/(\d+)\b/);
+if (!overlay) {
+  fail("components/home/hero-section.tsx: ต้องมีชั้นไล่เฉด via-background/NN ทับรูปพื้นหลัง");
+} else {
+  const alpha = Number(overlay[1]) / 100;
+  if (alpha < 0.85) fail(`hero-section: ความมืดใต้ตัวหนังสือ ${overlay[1]}% ต้อง ≥ 85%`);
+  const underText = mix(tokens.background, "#ffffff", alpha);
+  for (const fg of ["foreground", "muted-foreground", "gold-light"]) {
+    const ratio = contrast(tokens[fg], underText);
+    if (ratio < 4.5) fail(`hero-section: --${fg} บนพื้นหลังรูปขาว ${overlay[1]}% = ${ratio.toFixed(2)}:1 ต่ำกว่า 4.5:1`);
+  }
 }
 
 if (failures.length > 0) {

@@ -16,7 +16,7 @@ export async function SiteFooter() {
     <footer className="border-t border-border bg-teak text-teak-foreground">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
         <div>
-          <BrandLogo name={shop.name} />
+          <BrandLogo name={shop.name} logoUrl={shop.logoUrl} />
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-teak-foreground/80">
             {shop.tagline}
           </p>

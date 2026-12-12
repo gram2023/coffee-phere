@@ -84,6 +84,14 @@ function parseShopInfoForm(formData: FormData): {
   if (heroImagePath && !IMAGE_PATH_PATTERN.test(heroImagePath)) {
     errors.hero_image = "รูปไม่ถูกต้อง กรุณาอัปโหลดใหม่";
   }
+  const logoImagePath = readText(formData, "logo_image_path");
+  if (logoImagePath && !IMAGE_PATH_PATTERN.test(logoImagePath)) {
+    errors.logo_image = "รูปไม่ถูกต้อง กรุณาอัปโหลดใหม่";
+  }
+  const heroBackgroundPath = readText(formData, "hero_background_path");
+  if (heroBackgroundPath && !IMAGE_PATH_PATTERN.test(heroBackgroundPath)) {
+    errors.hero_background = "รูปไม่ถูกต้อง กรุณาอัปโหลดใหม่";
+  }
 
   // จุดเด่น: แถวที่ว่างทั้งแถวจะถูกข้าม
   const highlights: { icon: string; title: string; description: string }[] = [];
@@ -129,9 +137,17 @@ function parseShopInfoForm(formData: FormData): {
       open_hours: openHours,
       map_url: mapUrl || null,
       hero_image_path: heroImagePath || null,
+      logo_image_path: logoImagePath || null,
+      hero_background_path: heroBackgroundPath || null,
     },
     fieldErrors: {},
   };
+}
+
+/** รูปเดิมที่ไม่มีช่องไหนใช้แล้ว (ถูกเปลี่ยนหรือเอาออก) จึงลบได้ ไม่ลบรูปที่ยังใช้อยู่ */
+function staleImagePaths(before: (string | null | undefined)[], after: (string | null | undefined)[]): string[] {
+  const kept = new Set(after.filter(Boolean));
+  return [...new Set(before)].filter((path): path is string => Boolean(path) && !kept.has(path));
 }
 
 export async function saveShopInfo(
@@ -146,7 +162,7 @@ export async function saveShopInfo(
 
   const { data: existing, error: loadError } = await supabase
     .from("shop_info")
-    .select("hero_image_path")
+    .select("hero_image_path, logo_image_path, hero_background_path")
     .eq("id", 1)
     .maybeSingle();
   if (loadError) return dbErrorState("shop-load", loadError);
@@ -155,9 +171,11 @@ export async function saveShopInfo(
   const { error } = await supabase.from("shop_info").upsert(values, { onConflict: "id" });
   if (error) return dbErrorState("shop-save", error);
 
-  if (existing?.hero_image_path && existing.hero_image_path !== values.hero_image_path) {
-    await removeImages(supabase, "gallery", [existing.hero_image_path]);
-  }
+  const stale = staleImagePaths(
+    [existing?.hero_image_path, existing?.logo_image_path, existing?.hero_background_path],
+    [values.hero_image_path, values.logo_image_path, values.hero_background_path],
+  );
+  if (stale.length > 0) await removeImages(supabase, "gallery", stale);
   updateTag(SHOP_CACHE_TAGS.shopInfo);
   refresh();
   return { status: "success", message: "บันทึกข้อมูลร้านแล้ว หน้าแรกอัปเดตแล้ว" };

@@ -30,7 +30,7 @@ function canvasToBlob(canvas: HTMLCanvasElement, type: string, quality: number):
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
-/** ย่อรูปให้ด้านยาวไม่เกิน MAX_IMAGE_SIDE แล้วแปลงเป็น WebP (ถ้าเบราว์เซอร์ทำไม่ได้ใช้ JPEG) */
+/** ย่อรูปให้ด้านยาวไม่เกิน MAX_IMAGE_SIDE แล้วแปลงเป็น WebP เก็บพื้นใส (ถ้าเบราว์เซอร์ทำไม่ได้ใช้ JPEG พื้นสีอ่อน) */
 export async function prepareImage(file: File): Promise<{ blob: Blob; ext: "webp" | "jpg" }> {
   if (!file.type.startsWith("image/")) throw new Error("ไฟล์นี้ไม่ใช่รูปภาพ");
   if (file.size > MAX_INPUT_BYTES) throw new Error("ไฟล์ใหญ่เกิน 25 MB กรุณาเลือกรูปที่เล็กกว่านี้");
@@ -64,16 +64,17 @@ export async function prepareImage(file: File): Promise<{ blob: Blob; ext: "webp
   const context = canvas.getContext("2d");
   if (!context) throw new Error("เบราว์เซอร์นี้ย่อรูปไม่ได้");
   context.imageSmoothingQuality = "high";
-  // พื้นสีอ่อนกันส่วนโปร่งใสกลายเป็นสีดำเมื่อแปลงเป็น JPEG
-  context.fillStyle = "#fffdfb";
-  context.fillRect(0, 0, width, height);
+  // ไม่เติมพื้น: WebP เก็บส่วนโปร่งใสได้ (โลโก้ PNG พื้นใสต้องยังใสบนแถบเมนูสีเข้ม)
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
 
   // คุณภาพ 0.9: Next.js บีบอัดซ้ำอีกชั้นตอนแสดงผล ต้นฉบับจึงต้องเหลือรายละเอียดพอ
   const webp = await canvasToBlob(canvas, "image/webp", 0.9);
   if (webp && webp.type === "image/webp") return { blob: webp, ext: "webp" };
-  // Safari บางรุ่นแปลงเป็น WebP ไม่ได้
+  // Safari บางรุ่นแปลงเป็น WebP ไม่ได้ → JPEG ไม่มีส่วนโปร่งใส จึงเติมพื้นสีอ่อนไว้ด้านหลังรูป (ไม่งั้นกลายเป็นสีดำ)
+  context.globalCompositeOperation = "destination-over";
+  context.fillStyle = "#fffdfb";
+  context.fillRect(0, 0, width, height);
   const jpeg = await canvasToBlob(canvas, "image/jpeg", 0.9);
   if (!jpeg) throw new Error("แปลงรูปไม่สำเร็จ ลองใช้รูปอื่น");
   return { blob: jpeg, ext: "jpg" };

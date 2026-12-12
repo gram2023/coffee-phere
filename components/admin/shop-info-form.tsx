@@ -16,6 +16,8 @@ type ShopInfoFormProps = {
   shop: ShopInfo;
   /** path ของรูปใหญ่ที่บันทึกไว้ (null = ใช้ภาพวาด) */
   heroImagePath: string | null;
+  logoImagePath: string | null;
+  heroBackgroundPath: string | null;
 };
 
 const ICON_OPTIONS = HIGHLIGHT_ICON_OPTIONS.map((option) => ({ ...option }));
@@ -29,9 +31,11 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-export function ShopInfoForm({ shop, heroImagePath }: ShopInfoFormProps) {
+export function ShopInfoForm({ shop, heroImagePath, logoImagePath, heroBackgroundPath }: ShopInfoFormProps) {
   const { state, pending, formRef, onSubmit, errors } = useAdminForm(saveShopInfo);
-  const [uploading, setUploading] = useState(false);
+  // นับช่องรูปที่กำลังอัปโหลด (มีหลายช่อง ช่องหนึ่งเสร็จก่อนต้องยังห้ามบันทึก)
+  const [uploads, setUploads] = useState(0);
+  const trackUpload = (busy: boolean) => setUploads((count) => count + (busy ? 1 : -1));
 
   return (
     <form ref={formRef} noValidate onSubmit={onSubmit} className="page-shell max-w-2xl space-y-8 pb-16">
@@ -67,7 +71,27 @@ export function ShopInfoForm({ shop, heroImagePath }: ShopInfoFormProps) {
           initialPath={heroImagePath}
           initialUrl={shop.heroImageUrl}
           error={errors.hero_image}
-          onUploadingChange={setUploading}
+          onUploadingChange={trackUpload}
+        />
+        <ImageUploadField
+          key={heroBackgroundPath ?? "no-hero-background"}
+          bucket="gallery"
+          name="hero_background_path"
+          label="รูปพื้นหลังส่วนบน (ไม่บังคับ แนะนำรูปบรรยากาศร้านแนวนอน)"
+          initialPath={heroBackgroundPath}
+          initialUrl={shop.heroBackgroundUrl}
+          error={errors.hero_background}
+          onUploadingChange={trackUpload}
+        />
+        <ImageUploadField
+          key={logoImagePath ?? "no-logo"}
+          bucket="gallery"
+          name="logo_image_path"
+          label="โลโก้ร้าน (ไม่บังคับ แนะนำ PNG พื้นใส ถ้าไม่มีจะใช้ไอคอนแก้วกาแฟ)"
+          initialPath={logoImagePath}
+          initialUrl={shop.logoUrl}
+          error={errors.logo_image}
+          onUploadingChange={trackUpload}
         />
       </Section>
 
@@ -193,7 +217,7 @@ export function ShopInfoForm({ shop, heroImagePath }: ShopInfoFormProps) {
           <FormMessage tone="success">{state.message}</FormMessage>
         ) : null}
         <div className="flex justify-end">
-          <Button type="submit" className="h-11 px-6 text-base" disabled={pending || uploading}>
+          <Button type="submit" className="h-11 px-6 text-base" disabled={pending || uploads > 0}>
             {pending ? "กำลังบันทึก…" : "บันทึกข้อมูลร้าน"}
           </Button>
         </div>

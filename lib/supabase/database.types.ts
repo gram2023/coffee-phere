@@ -100,6 +100,9 @@ export type ShopInfoRow = {
   map_url: string | null;
   /** path ใน Storage bucket "gallery" */
   hero_image_path: string | null;
+  /** โลโก้ร้าน และรูปพื้นหลังส่วนบนของหน้าแรก (migrations/0007) */
+  logo_image_path: string | null;
+  hero_background_path: string | null;
   updated_at: string;
 };
 

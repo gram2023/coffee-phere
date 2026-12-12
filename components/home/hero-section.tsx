@@ -18,7 +18,29 @@ export function HeroSection({ shop }: { shop: ShopInfo }) {
   const { lead, accent } = splitTagline(shop.tagline);
 
   return (
-    <section aria-labelledby="hero-title" className="bg-background text-foreground">
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-background text-foreground">
+      {shop.heroBackgroundUrl ? (
+        <>
+          {/* รูปบรรยากาศร้านเต็มส่วนบน (ตกแต่ง) เป็นรูปใหญ่สุดของหน้า จึงโหลดก่อน */}
+          <Image
+            src={shop.heroBackgroundUrl}
+            alt=""
+            fill
+            sizes="100vw"
+            loading="eager"
+            fetchPriority="high"
+            className="-z-10 object-cover"
+          />
+          {/*
+            ไล่เฉดมืด: ใต้ตัวหนังสือมืด ≥ 85% (อ่านได้ 4.5:1 แม้รูปจะขาวล้วน ตรวจใน check-theme) ฝั่งกรอบซุ้มเห็นรูปร้าน
+            มือถือไล่จากบนลงล่าง (ตัวหนังสืออยู่บน) จอใหญ่ไล่จากซ้ายไปขวา
+          */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 -z-10 bg-linear-to-b from-background via-background/85 via-55% to-background/40 lg:bg-linear-to-r"
+          />
+        </>
+      ) : null}
       <div className="page-shell grid items-center gap-10 py-10 md:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-14 lg:py-20">
         <div>
           <h1 id="hero-title" className="text-[34px] font-bold leading-tight sm:text-5xl lg:text-[54px]">
@@ -59,7 +81,8 @@ export function HeroSection({ shop }: { shop: ShopInfo }) {
                 // กรอบแนวตั้ง 4:5 ครอปรูปแนวนอน: รูป 3:2 ต้องกว้างเกือบ 2 เท่าของกรอบถึงจะไม่ต้องขยาย (ไม่งั้นเบลอ)
                 sizes="(min-width: 1024px) 720px, 640px"
                 loading="eager"
-                fetchPriority="high"
+                // ถ้ามีรูปพื้นหลัง รูปพื้นหลังเป็นรูปใหญ่สุดที่ต้องโหลดก่อน
+                fetchPriority={shop.heroBackgroundUrl ? undefined : "high"}
                 className="object-cover"
               />
             ) : (

@@ -56,6 +56,8 @@ async function ShopInfoContent() {
       <ShopInfoForm
         shop={row ? shopInfoFromRow(row) : DEFAULT_SHOP_INFO}
         heroImagePath={row?.hero_image_path ?? null}
+        logoImagePath={row?.logo_image_path ?? null}
+        heroBackgroundPath={row?.hero_background_path ?? null}
       />
     </>
   );
