@@ -56,7 +56,7 @@ export async function GalleryAdmin() {
                   <li key={image.id} className="flex flex-col gap-4 p-4 sm:flex-row">
                     <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-md bg-muted sm:w-40">
                       {url ? (
-                        <Image src={url} alt={image.caption} fill sizes="(min-width: 640px) 160px, 100vw" className="object-cover" />
+                        <Image src={url} alt={image.caption} fill sizes="(min-width: 640px) 216px, 100vw" className="object-cover" />
                       ) : null}
                     </div>
                     <GalleryItemForm id={image.id} caption={image.caption} sortOrder={image.sort_order} />

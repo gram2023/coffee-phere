@@ -26,7 +26,8 @@ export function ProductCard({ imageUrl, kind, name, tag, children, price, action
         src={imageUrl}
         kind={kind}
         className={cn("aspect-4/3 size-auto w-full rounded-xl", dimmed && "opacity-60")}
-        sizes="(min-width: 1024px) 22vw, (min-width: 768px) 30vw, 46vw"
+        // กรอบ 4:3 ครอปรูปแนวนอนที่กว้างกว่า (เช่น 16:9) ต้องใช้รูปกว้างกว่ากรอบ ~1.35 เท่า ไม่งั้นเบลอ
+        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 62vw"
       />
       <h3 className="mt-3 text-base font-semibold leading-snug">
         {name}

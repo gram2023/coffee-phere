@@ -46,21 +46,35 @@ export async function prepareImage(file: File): Promise<{ blob: Blob; ext: "webp
   const width = Math.max(1, Math.round(bitmap.width * scale));
   const height = Math.max(1, Math.round(bitmap.height * scale));
 
+  // ย่อด้วยตัวย่อคุณภาพสูงของเบราว์เซอร์ (ค่าตั้งต้นของ canvas คือคุณภาพต่ำ ย่อรูปมือถือ 4000px ทีเดียวแล้วเบลอ)
+  // เบราว์เซอร์ที่ไม่รองรับตัวเลือกนี้จะได้รูปเดิม แล้วไปย่อที่ drawImage ด้านล่างแทน
+  if (scale < 1) {
+    try {
+      const resized = await createImageBitmap(bitmap, { resizeWidth: width, resizeHeight: height, resizeQuality: "high" });
+      bitmap.close();
+      bitmap = resized;
+    } catch {
+      // ใช้รูปเดิม ย่อด้วย canvas
+    }
+  }
+
   const canvas = document.createElement("canvas");
   canvas.width = width;
   canvas.height = height;
   const context = canvas.getContext("2d");
   if (!context) throw new Error("เบราว์เซอร์นี้ย่อรูปไม่ได้");
+  context.imageSmoothingQuality = "high";
   // พื้นสีอ่อนกันส่วนโปร่งใสกลายเป็นสีดำเมื่อแปลงเป็น JPEG
   context.fillStyle = "#fffdfb";
   context.fillRect(0, 0, width, height);
   context.drawImage(bitmap, 0, 0, width, height);
   bitmap.close();
 
-  const webp = await canvasToBlob(canvas, "image/webp", 0.82);
+  // คุณภาพ 0.9: Next.js บีบอัดซ้ำอีกชั้นตอนแสดงผล ต้นฉบับจึงต้องเหลือรายละเอียดพอ
+  const webp = await canvasToBlob(canvas, "image/webp", 0.9);
   if (webp && webp.type === "image/webp") return { blob: webp, ext: "webp" };
   // Safari บางรุ่นแปลงเป็น WebP ไม่ได้
-  const jpeg = await canvasToBlob(canvas, "image/jpeg", 0.85);
+  const jpeg = await canvasToBlob(canvas, "image/jpeg", 0.9);
   if (!jpeg) throw new Error("แปลงรูปไม่สำเร็จ ลองใช้รูปอื่น");
   return { blob: jpeg, ext: "jpg" };
 }

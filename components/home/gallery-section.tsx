@@ -45,7 +45,8 @@ export function GallerySection({ photos }: { photos: GalleryPhoto[] }) {
                     src={photo.url}
                     alt={photo.caption}
                     fill
-                    sizes={index === 0 ? "(min-width: 768px) 50vw, 80vw" : "(min-width: 768px) 25vw, 80vw"}
+                    // กรอบ 4:3 ครอปรูปแนวนอนที่กว้างกว่า ต้องใช้รูปกว้างกว่ากรอบ ~1.35 เท่า ไม่งั้นเบลอ
+                    sizes={index === 0 ? "(min-width: 768px) 67vw, 100vw" : "(min-width: 768px) 34vw, 100vw"}
                     className="object-cover"
                   />
                 </div>

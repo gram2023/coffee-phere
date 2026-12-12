@@ -56,7 +56,8 @@ export function HeroSection({ shop }: { shop: ShopInfo }) {
                 src={shop.heroImageUrl}
                 alt={`บรรยากาศร้าน ${shop.name}`}
                 fill
-                sizes="(min-width: 1024px) 360px, 320px"
+                // กรอบแนวตั้ง 4:5 ครอปรูปแนวนอน: รูป 3:2 ต้องกว้างเกือบ 2 เท่าของกรอบถึงจะไม่ต้องขยาย (ไม่งั้นเบลอ)
+                sizes="(min-width: 1024px) 720px, 640px"
                 loading="eager"
                 fetchPriority="high"
                 className="object-cover"
