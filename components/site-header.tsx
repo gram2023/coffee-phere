@@ -10,7 +10,7 @@ export async function SiteHeader() {
   const shop = await getShopInfo();
 
   return (
-    <header className="sticky top-0 z-40 bg-background/95 backdrop-blur-md">
+    <header className="dark-surface sticky top-0 z-40 bg-background/95 backdrop-blur-md">
       {/* แถบเต็มความกว้างจอ (ไม่จำกัดความกว้างแบบ page-shell) โลโก้ชิดซ้าย ปุ่มชิดขวา ขอบเท่า page-shell */}
       <div className="flex h-16 items-center gap-2 px-4 sm:px-6 lg:px-8">
         <BrandLogo name={shop.name} logoUrl={shop.logoUrl} />

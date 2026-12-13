@@ -32,7 +32,7 @@ async function BackOfficeHeader() {
   const home = user?.role === "admin" ? "/admin" : "/staff";
 
   return (
-    <header className="sticky top-0 z-40 bg-teak text-teak-foreground">
+    <header className="dark-surface sticky top-0 z-40 bg-teak text-teak-foreground">
       {/* เต็มความกว้างจอเหมือนแถบหน้าร้าน (ขอบเท่า page-shell) */}
       <div className="flex h-14 items-center gap-3 px-4 sm:px-6 lg:px-8">
         <Link

@@ -13,7 +13,7 @@ export async function SiteFooter() {
   const shop = await getShopInfo();
 
   return (
-    <footer className="border-t border-border bg-teak text-teak-foreground">
+    <footer className="dark-surface border-t border-border bg-teak text-teak-foreground">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
         <div>
           <BrandLogo name={shop.name} logoUrl={shop.logoUrl} />

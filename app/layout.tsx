@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anuphan, Pridi } from "next/font/google";
+import { Anuphan, Charm, Pridi } from "next/font/google";
 
 import { getShopInfo } from "@/lib/data/shop";
 import "./globals.css";
@@ -17,6 +17,13 @@ const pridi = Pridi({
   weight: ["500", "600"],
 });
 
+// ตัวเขียนลายมือภาษาไทย: คำแรกของสโลแกนบนส่วนบนของหน้าแรกเท่านั้น
+const charm = Charm({
+  variable: "--font-charm",
+  subsets: ["thai", "latin"],
+  weight: "700",
+});
+
 // ชื่อร้านและสโลแกนมาจากฐานข้อมูล (ผ่านฟังก์ชันที่เก็บผลไว้ใช้ซ้ำ หน้าจึงยังสร้างล่วงหน้าได้)
 export async function generateMetadata(): Promise<Metadata> {
   const shop = await getShopInfo();
@@ -31,14 +38,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#1a120d",
+  themeColor: "#2b1d14",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${anuphan.variable} ${pridi.variable} h-full antialiased`}
+      className={`${anuphan.variable} ${pridi.variable} ${charm.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a

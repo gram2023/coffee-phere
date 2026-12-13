@@ -1,12 +1,8 @@
-import { Ban } from "lucide-react";
-
 import { CatalogHeader, CatalogMessage } from "@/components/catalog/catalog-states";
 import { CategoryNav } from "@/components/catalog/category-nav";
-import { ProductCard } from "@/components/catalog/product-card";
-import { MenuOrderSheet } from "@/components/menu/menu-order-sheet";
-import { groupMenuByCategory, menuPriceOptions, priceRangeLabel } from "@/lib/catalog";
+import { MenuProductCard } from "@/components/menu/menu-product-card";
+import { groupMenuByCategory } from "@/lib/catalog";
 import { getMenuItems } from "@/lib/data/catalog";
-import { publicImageUrl } from "@/lib/storage";
 import type { MenuItemRow } from "@/lib/supabase/database.types";
 
 const HEADER = {
@@ -58,7 +54,7 @@ export async function MenuCatalog() {
                 </h2>
                 <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
                   {group.items.map((item) => (
-                    <MenuRow key={item.id} item={item} />
+                    <MenuProductCard key={item.id} item={item} />
                   ))}
                 </ul>
               </section>
@@ -67,43 +63,5 @@ export async function MenuCatalog() {
         </>
       )}
     </>
-  );
-}
-
-function MenuRow({ item }: { item: MenuItemRow }) {
-  const options = menuPriceOptions(item);
-  const soldOut = !item.is_available;
-  const imageUrl = publicImageUrl("menu", item.image_path);
-
-  return (
-    <ProductCard
-      imageUrl={imageUrl}
-      kind="drink"
-      name={item.name}
-      price={priceRangeLabel(options)}
-      dimmed={soldOut}
-      action={
-        soldOut ? (
-          <p className="flex h-11 items-center justify-center gap-1.5 text-sm font-medium text-muted-foreground">
-            <Ban className="size-4" aria-hidden="true" />
-            หมดชั่วคราว
-          </p>
-        ) : (
-          <MenuOrderSheet
-            item={{
-              id: item.id,
-              name: item.name,
-              description: item.description,
-              sweetnessEnabled: item.sweetness_enabled,
-              options,
-              imageUrl,
-            }}
-          />
-        )
-      }
-    >
-      {item.description ? <p className="line-clamp-2 leading-relaxed">{item.description}</p> : null}
-      <p className="tabular-nums">{options.map((option) => `${option.label} ${option.price}`).join(" / ")}</p>
-    </ProductCard>
   );
 }

@@ -13,7 +13,7 @@
 ## เทคโนโลยี
 
 - Next.js 16 (App Router) + React 19, TypeScript
-- Tailwind CSS v4 + ชิ้นส่วน shadcn/ui ธีม "สักทองยามค่ำ" (พื้นไม้สักเข้ม ทองใช้กับปุ่มเท่านั้น)
+- Tailwind CSS v4 + ชิ้นส่วน shadcn/ui ธีม "ครีมคาราเมล" (พื้นครีมสลับแถบน้ำตาลเข้ม คาราเมลใช้กับปุ่มเท่านั้น)
 - Supabase: ฐานข้อมูล Postgres พร้อม RLS, ระบบสมาชิก (อีเมลและ Google), ที่เก็บรูป และ Realtime
 - Deploy บน Vercel
 

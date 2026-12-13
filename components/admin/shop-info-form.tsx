@@ -67,7 +67,7 @@ export function ShopInfoForm({ shop, heroImagePath, logoImagePath, heroBackgroun
           key={heroImagePath ?? "no-hero-image"}
           bucket="gallery"
           name="hero_image_path"
-          label="รูปใหญ่ส่วนบน (ไม่บังคับ ถ้าไม่มีจะใช้ภาพวาด)"
+          label="รูปร้าน (ไม่บังคับ แสดงในส่วน “เกี่ยวกับร้าน”)"
           initialPath={heroImagePath}
           initialUrl={shop.heroImageUrl}
           error={errors.hero_image}
@@ -77,7 +77,7 @@ export function ShopInfoForm({ shop, heroImagePath, logoImagePath, heroBackgroun
           key={heroBackgroundPath ?? "no-hero-background"}
           bucket="gallery"
           name="hero_background_path"
-          label="รูปพื้นหลังส่วนบน (ไม่บังคับ แนะนำรูปบรรยากาศร้านแนวนอน)"
+          label="รูปพื้นหลังส่วนบน (ไม่บังคับ รูปบรรยากาศร้านแนวนอน แสดงเต็มจอ)"
           initialPath={heroBackgroundPath}
           initialUrl={shop.heroBackgroundUrl}
           error={errors.hero_background}
