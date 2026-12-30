@@ -28,7 +28,7 @@ export async function AdminDashboard() {
 
   return (
     <section aria-labelledby="dashboard-title" className="space-y-4">
-      <h2 id="dashboard-title" className="font-heading text-xl font-semibold">
+      <h2 id="dashboard-title" className="font-heading text-xl font-extrabold">
         สรุป{data.todayLabel}
       </h2>
 
@@ -59,7 +59,7 @@ export async function AdminDashboard() {
           </p>
           <Link
             href="/admin/ratings"
-            className="mt-3 inline-block rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="mt-3 inline-block rounded-sm text-sm font-medium text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             อ่านคะแนนและความคิดเห็นทั้งหมด
           </Link>

@@ -38,7 +38,7 @@ export function MyOrderList({ orders }: { orders: MyOrderListItem[] }) {
           >
             <div className="min-w-0 flex-1 space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-heading text-xl font-semibold tabular-nums">{order.order_no}</span>
+                <span className="font-heading text-2xl font-extrabold tabular-nums">{order.order_no}</span>
                 <span className="flex flex-wrap items-center gap-1.5">
                   {order.needsRating ? (
                     <span className="inline-flex items-center gap-1 rounded-full bg-rose px-3 py-0.5 text-sm font-medium text-rose-foreground">

@@ -55,12 +55,11 @@ export function NewOrderStamp({ order, onDone, onOpen }: NewOrderStampProps) {
       )}
     >
       <div className="stamp-ticket w-full max-w-sm">
-        {/* daylight-art: ตั๋วกระดาษสีครีม ตัวหนังสือเข้ม เด่นบนพื้นเข้ม */}
-        <div className="daylight-art stamp-shudder overflow-hidden rounded-xl bg-card text-card-foreground shadow-2xl">
-          {/* ลายไม้ฉลุประจำร้าน เป็นหัวตั๋ว */}
-          <div aria-hidden="true" className="fretwork" />
+        <div className="stamp-shudder overflow-hidden rounded-xl bg-card text-card-foreground shadow-2xl">
+          {/* แถบส้มหัวตั๋ว */}
+          <div aria-hidden="true" className="h-3 bg-tomato" />
           <div className="px-6 pt-6 pb-7 text-center">
-            <p className="font-heading text-5xl font-semibold tabular-nums sm:text-6xl">{order.orderNo}</p>
+            <p className="font-heading text-5xl font-extrabold tabular-nums sm:text-6xl">{order.orderNo}</p>
 
             <div className="relative mt-5 inline-block">
               <span
@@ -68,7 +67,7 @@ export function NewOrderStamp({ order, onDone, onOpen }: NewOrderStampProps) {
                 className="stamp-ink pointer-events-none absolute inset-0 rounded-md border-[3px] border-shutter"
               />
               {/* ตรายางกรอบเส้นคู่ */}
-              <span className="stamp-mark block rounded-md border-[3px] border-shutter px-5 py-1 font-heading text-3xl font-semibold text-shutter shadow-[inset_0_0_0_3px_var(--card),inset_0_0_0_5px_var(--shutter)]">
+              <span className="stamp-mark block rounded-md border-[3px] border-shutter px-5 py-1 font-heading text-3xl font-extrabold text-shutter shadow-[inset_0_0_0_3px_var(--card),inset_0_0_0_5px_var(--shutter)]">
                 สลิปใหม่
               </span>
             </div>

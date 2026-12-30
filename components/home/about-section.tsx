@@ -1,36 +1,56 @@
 import Image from "next/image";
 
 import { SectionHeading } from "@/components/home/section-heading";
-import type { ShopInfo } from "@/lib/shop-data";
+import type { GalleryPhoto, ShopInfo } from "@/lib/shop-data";
+import { cn } from "@/lib/utils";
 
-/** เกี่ยวกับร้าน: ข้อความแนะนำร้านซ้าย รูปร้านขวา (จุดเด่นแยกไปอยู่ใน WhyUsSection) */
-export function AboutSection({ shop }: { shop: ShopInfo }) {
-  if (shop.intro.length === 0 && !shop.heroImageUrl) return null;
+/** สัดส่วนของรูปแต่ละช่อง (จอใหญ่เรียงแถวเดียวคละขนาด มือถือเป็นสองคอลัมน์) */
+const PHOTO_SHAPES = [
+  "aspect-4/3 md:flex-5",
+  "aspect-3/4 md:flex-3",
+  "aspect-square md:mt-16 md:flex-4",
+  "aspect-3/4 md:flex-3",
+];
+
+/** เกี่ยวกับร้าน: หัวข้อและข้อความกลาง ตามด้วยรูปร้านกับรูปแกลเลอรี รวมไม่เกิน 4 รูป (ไม่มีรูป = ข้อความอย่างเดียว) */
+export function AboutSection({ shop, photos }: { shop: ShopInfo; photos: GalleryPhoto[] }) {
+  const pictures = [
+    ...(shop.heroImageUrl ? [{ id: "shop", url: shop.heroImageUrl, caption: `บรรยากาศร้าน ${shop.name}` }] : []),
+    ...photos,
+  ].slice(0, PHOTO_SHAPES.length);
+  if (shop.intro.length === 0 && pictures.length === 0) return null;
+  const single = pictures.length === 1;
 
   return (
-    <section aria-labelledby="about-title" className="relative overflow-hidden bg-card py-16 md:py-24">
-      {/* เมล็ดกาแฟตกแต่ง (ไม่ขยับ) */}
-      <span aria-hidden="true" className="coffee-bean top-6 right-[5%] [--bean-rotate:40deg]" />
-      <div className="page-shell grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
-        <div>
-          <SectionHeading id="about-title" title="คั่วเอง ชงเอง ใส่ใจทุกแก้ว" />
-          <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground">
-            {shop.intro.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
-          </div>
+    <section aria-labelledby="about-title" className="pt-16 pb-10 md:pt-20">
+      <div className="page-shell">
+        <SectionHeading id="about-title" title="คั่วเอง ชงเอง ใส่ใจทุกแก้ว" className="mx-auto text-center" />
+        <div className="mx-auto mt-5 max-w-2xl space-y-3 text-center text-base leading-relaxed text-muted-foreground">
+          {shop.intro.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
         </div>
-        {shop.heroImageUrl ? (
-          <div className="relative aspect-4/3 overflow-hidden rounded-2xl">
-            {/* กรอบ 4:3 ครอปรูปแนวนอนที่กว้างกว่า ต้องใช้รูปกว้างกว่ากรอบ ~1.35 เท่า ไม่งั้นเบลอ */}
-            <Image
-              src={shop.heroImageUrl}
-              alt={`บรรยากาศร้าน ${shop.name}`}
-              fill
-              sizes="(min-width: 768px) 60vw, 100vw"
-              className="object-cover"
-            />
-          </div>
+        {pictures.length > 0 ? (
+          <ul
+            className={cn(
+              "mx-auto mt-10 gap-3 md:flex md:items-start md:gap-4",
+              single ? "max-w-4xl" : "columns-2",
+              pictures.length === 2 && "max-w-5xl",
+            )}
+          >
+            {pictures.map((photo, index) => (
+              <li
+                key={photo.id}
+                className={cn(
+                  "relative mb-3 break-inside-avoid overflow-hidden rounded-xl md:mb-0",
+                  single ? "aspect-video w-full" : PHOTO_SHAPES[index],
+                )}
+              >
+                {/* กรอบแนวตั้งครอปรูปแนวนอน ต้องใช้รูปกว้างกว่ากรอบ ไม่งั้นเบลอ */}
+                <Image src={photo.url} alt={photo.caption} fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
+              </li>
+            ))}
+          </ul>
         ) : null}
       </div>
     </section>

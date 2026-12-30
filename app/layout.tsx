@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anuphan, Charm, Pridi } from "next/font/google";
+import { Anuphan, Noto_Sans_Thai } from "next/font/google";
 
 import { getShopInfo } from "@/lib/data/shop";
 import "./globals.css";
@@ -10,18 +10,11 @@ const anuphan = Anuphan({
   subsets: ["thai", "latin"],
 });
 
-// ฟอนต์หัวข้อ: Pridi ตัวมีเชิงแบบงานพิมพ์ไทยเก่า (ไม่ใช่ variable font จึงต้องระบุน้ำหนัก)
-const pridi = Pridi({
-  variable: "--font-pridi",
+// ฟอนต์หัวข้อ: Noto Sans Thai ใช้แกน wdth บีบให้แคบ (ตั้งค่า 62.5% ใน globals.css)
+const notoThai = Noto_Sans_Thai({
+  variable: "--font-noto-thai",
   subsets: ["thai", "latin"],
-  weight: ["500", "600"],
-});
-
-// ตัวเขียนลายมือภาษาไทย: คำแรกของสโลแกนบนส่วนบนของหน้าแรกเท่านั้น
-const charm = Charm({
-  variable: "--font-charm",
-  subsets: ["thai", "latin"],
-  weight: "700",
+  axes: ["wdth"],
 });
 
 // ชื่อร้านและสโลแกนมาจากฐานข้อมูล (ผ่านฟังก์ชันที่เก็บผลไว้ใช้ซ้ำ หน้าจึงยังสร้างล่วงหน้าได้)
@@ -38,14 +31,14 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#2b1d14",
+  themeColor: "#f05a2a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="th"
-      className={`${anuphan.variable} ${pridi.variable} ${charm.variable} h-full antialiased`}
+      className={`${anuphan.variable} ${notoThai.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <a

@@ -25,7 +25,7 @@ export function GalleryAddForm() {
 
   return (
     <section aria-labelledby="gallery-add-title" className="rounded-2xl border bg-card p-4 sm:p-6">
-      <h2 id="gallery-add-title" className="font-heading text-xl font-semibold">
+      <h2 id="gallery-add-title" className="font-heading text-xl font-extrabold">
         เพิ่มรูป
       </h2>
       <form key={formKey} ref={formRef} noValidate onSubmit={onSubmit} className="mt-4 space-y-5">

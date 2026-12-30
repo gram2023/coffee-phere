@@ -36,13 +36,13 @@ export function BrandLogo({ name, logoUrl, className }: BrandLogoProps) {
           aria-hidden="true"
           className={cn(
             "grid size-9 shrink-0 place-items-center rounded-full",
-            "bg-rose text-teak", // วงกลมสีอ่อน เห็นชัดบนพื้นเข้มทั้งแถบเมนูและ footer
+            "bg-rose text-teak", // วงกลมสีอ่อน เห็นชัดบนพื้นส้มทั้งแถบเมนูและ footer
           )}
         >
           <Coffee className="size-5" />
         </span>
       )}
-      <span className="truncate font-heading text-base font-semibold leading-none sm:text-lg">{name}</span>
+      <span className="truncate font-heading text-base font-extrabold leading-none sm:text-lg">{name}</span>
     </Link>
   );
 }

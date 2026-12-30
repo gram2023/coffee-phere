@@ -44,7 +44,7 @@ export function OrderSummary({
         </div>
         <div className="flex items-baseline justify-between border-t pt-2">
           <dt className="font-semibold">{totalLabel}</dt>
-          <dd className="font-heading text-2xl font-semibold tabular-nums">{formatBaht(order.total)}</dd>
+          <dd className="font-heading text-2xl font-extrabold tabular-nums">{formatBaht(order.total)}</dd>
         </div>
       </dl>
 

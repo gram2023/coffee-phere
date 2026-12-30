@@ -5,8 +5,8 @@ import { CircleAlert } from "lucide-react";
 export function CatalogHeader({ title, description }: { title: string; description: string }) {
   return (
     <div className="page-shell pt-10 pb-6 md:pt-14">
-      <h1 className="font-heading text-3xl font-semibold leading-snug md:text-4xl">{title}</h1>
-      <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground">{description}</p>
+      <h1 className="font-heading text-[clamp(2.75rem,12vw,5rem)] font-extrabold leading-[1.2]">{title}</h1>
+      <p className="mt-2 max-w-2xl leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
     </div>
   );
 }

@@ -40,12 +40,12 @@ function InfoRow({
 
 export function VisitSection({ shop }: { shop: ShopInfo }) {
   return (
-    <section aria-labelledby="visit-title" className="bg-secondary/60 py-16 md:py-24">
+    <section aria-labelledby="visit-title" className="bg-linear-to-b from-background to-rose py-12 md:py-16">
       <div className="page-shell grid gap-10 md:grid-cols-2 md:items-center md:gap-16">
         <div>
           <SectionHeading
             id="visit-title"
-            title={["แวะมานั่งที่ร้าน", "ได้ทุกวัน"]}
+            title={["แวะมานั่ง", "ที่ร้าน", "ได้ทุกวัน"]}
           />
 
           <dl className="mt-8 space-y-5">
@@ -104,7 +104,7 @@ export function VisitSection({ shop }: { shop: ShopInfo }) {
         </div>
 
         <div className="overflow-hidden rounded-2xl border bg-card">
-          <MapSketch className="daylight-art aspect-4/3 w-full" />
+          <MapSketch className="aspect-4/3 w-full" />
         </div>
       </div>
     </section>

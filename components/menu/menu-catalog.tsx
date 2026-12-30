@@ -49,7 +49,7 @@ export async function MenuCatalog() {
                 // เว้นที่ให้แถบเมนูบน + แถบหมวด ไม่ให้หัวข้อถูกบังตอนกดหมวด
                 className="scroll-mt-36"
               >
-                <h2 id={`cat-${index}-title`} className="font-heading text-2xl font-semibold">
+                <h2 id={`cat-${index}-title`} className="font-heading text-3xl font-extrabold md:text-4xl">
                   {group.category}
                 </h2>
                 <ul className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">

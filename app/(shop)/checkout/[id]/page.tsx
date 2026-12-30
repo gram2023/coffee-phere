@@ -44,7 +44,7 @@ async function CheckoutContent({
     <div className="page-shell max-w-2xl space-y-8 pt-10 pb-16 md:pt-14">
       <header>
         <p className="text-sm text-muted-foreground">เลขออร์เดอร์</p>
-        <h1 className="font-heading text-4xl font-semibold tabular-nums">{order.order_no}</h1>
+        <h1 className="font-heading text-4xl font-extrabold tabular-nums">{order.order_no}</h1>
         <p className="mt-1 font-medium">{ORDER_STATUS_LABELS[order.status]}</p>
       </header>
 
@@ -73,7 +73,7 @@ async function CheckoutContent({
       )}
 
       <section aria-labelledby="order-items-title" className="space-y-3">
-        <h2 id="order-items-title" className="font-heading text-xl font-semibold">
+        <h2 id="order-items-title" className="font-heading text-2xl font-extrabold">
           รายการที่สั่ง
         </h2>
         <OrderSummary order={order} items={items} />

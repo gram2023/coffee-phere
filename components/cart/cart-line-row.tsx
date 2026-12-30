@@ -23,7 +23,7 @@ export function CartLineRow({ line, onQuantityChange, onRemove }: CartLineRowPro
       <div className="min-w-0 flex-1 space-y-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="font-heading text-lg font-semibold leading-snug">{line.name}</p>
+            <p className="font-heading text-lg font-extrabold leading-snug">{line.name}</p>
             <p className="text-sm text-muted-foreground">
               {options ? `${options} ` : ""}
               {formatBaht(line.unitPrice)} ต่อ{line.type === "bean" ? "ถุง" : "แก้ว"}

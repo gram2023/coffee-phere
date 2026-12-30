@@ -11,7 +11,7 @@ const UPDATED_ON = "12 ธันวาคม 2569";
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="space-y-3">
-      <h2 className="font-heading text-xl font-semibold">{title}</h2>
+      <h2 className="font-heading text-2xl font-extrabold">{title}</h2>
       <div className="space-y-2 leading-relaxed text-muted-foreground">{children}</div>
     </section>
   );
@@ -29,7 +29,7 @@ export default async function PrivacyPage() {
   return (
     <article className="page-shell max-w-3xl space-y-10 pt-10 pb-16 md:pt-14">
       <header className="space-y-2">
-        <h1 className="font-heading text-3xl font-semibold leading-snug md:text-4xl">นโยบายความเป็นส่วนตัว</h1>
+        <h1 className="font-heading text-[clamp(2rem,9vw,4.5rem)] font-extrabold leading-[1.2]">นโยบายความเป็นส่วนตัว</h1>
         <p className="text-sm text-muted-foreground">ปรับปรุงล่าสุด {UPDATED_ON}</p>
         <p className="leading-relaxed text-muted-foreground">
           {shop.name} (“ร้าน”) ให้บริการสั่งเครื่องดื่มและเมล็ดกาแฟผ่านเว็บไซต์นี้ หน้านี้อธิบายว่าร้านเก็บข้อมูลอะไร

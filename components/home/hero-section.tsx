@@ -1,79 +1,76 @@
 import Image from "next/image";
 import Link from "next/link";
 
+import { CupLineArt } from "@/components/illustrations/cup-line-art";
 import { PhraseText } from "@/components/phrase-text";
 import { Button } from "@/components/ui/button";
 import type { ShopInfo } from "@/lib/shop-data";
 
-/** สโลแกนเป็นสองบรรทัด: วลีหลังช่องว่างสุดท้ายเป็นคำเน้น (ไม่มีช่องว่าง = ไม่มีคำเน้น) */
-export function splitTagline(tagline: string): { lead: string; accent: string | null } {
-  const text = tagline.trim();
-  const at = text.lastIndexOf(" ");
-  if (at === -1) return { lead: text, accent: null };
-  return { lead: text.slice(0, at).trimEnd(), accent: text.slice(at + 1) };
-}
-
 /**
- * ส่วนบนของหน้าแรกตามรูปตัวอย่าง: รูปบรรยากาศร้านเต็มจอ คำแรกของสโลแกนเป็นตัวเขียนลายมือขนาดใหญ่
- * แถบเข้ม (dark-surface) ต่อเนื่องกับแถบเมนู ไม่มีรูปพื้นหลัง = พื้นน้ำตาลเข้มกับเมล็ดกาแฟตกแต่ง
+ * ส่วนบนของหน้าแรก: พื้นส้มไล่พีช สโลแกนตัวใหญ่ รูปร้านอยู่ขวา (มือถืออยู่ใต้ข้อความ)
+ * ไม่วางตัวหนังสือทับรูป จึงอ่านออกกับทุกรูป · ยังไม่มีรูป = ภาพลายเส้นแก้วกาแฟ
  */
 export function HeroSection({ shop }: { shop: ShopInfo }) {
-  const { lead, accent } = splitTagline(shop.tagline);
-
   return (
-    <section aria-labelledby="hero-title" className="dark-surface relative isolate overflow-hidden">
-      {shop.heroBackgroundUrl ? (
-        <>
-          {/* รูปใหญ่สุดของหน้า (ตกแต่ง) จึงโหลดก่อน */}
-          <Image
-            src={shop.heroBackgroundUrl}
-            alt=""
-            fill
-            sizes="100vw"
-            loading="eager"
-            fetchPriority="high"
-            className="-z-10 object-cover"
-          />
-          {/*
-            ไล่เฉดน้ำตาลเข้ม: ใต้ตัวหนังสือทึบ ≥ 85% (อ่านได้ 4.5:1 แม้รูปจะขาวล้วน ตรวจใน check-theme ข้อ 19)
-            มือถือไล่จากบนลงล่าง (ตัวหนังสืออยู่บน) จอใหญ่ไล่จากซ้ายไปขวา ฝั่งขวาเห็นรูปร้าน
-          */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 -z-10 bg-linear-to-b from-teak via-teak/85 via-55% to-teak/30 lg:bg-linear-to-r"
-          />
-        </>
-      ) : null}
-      {/* เมล็ดกาแฟตกแต่ง (ไม่ขยับ) */}
-      <span aria-hidden="true" className="coffee-bean right-[12%] bottom-10 [--bean-rotate:35deg]" />
-      <span aria-hidden="true" className="coffee-bean right-[6%] bottom-24 [--bean-rotate:-20deg]" />
-
-      <div className="page-shell py-20 md:py-28 lg:py-36">
-        <div className="max-w-xl">
-          <h1 id="hero-title">
-            {/* ตัวเขียนลายมือ: ขนาดตามความกว้างจอ คำไทยไม่มีช่องว่างจึงต้องไม่ล้นจอ 360px */}
-            <span className="block font-script text-[clamp(2.75rem,12vw,6.5rem)] leading-none text-gold-light">
-              <PhraseText text={lead} />
-            </span>
-            {accent ? (
-              <span className="mt-3 block text-2xl font-bold sm:text-3xl">
-                <PhraseText text={accent} />
-              </span>
-            ) : null}
+    <section
+      aria-labelledby="hero-title"
+      className="tomato-surface relative overflow-hidden bg-linear-to-b from-tomato to-rose"
+    >
+      <div className="page-shell pt-12 pb-10 md:pt-16 lg:flex lg:min-h-[min(44rem,calc(100svh-var(--header-height)))] lg:items-center lg:py-16">
+        <div className="lg:w-1/2 lg:pr-8">
+          <h1
+            id="hero-title"
+            className="font-heading text-[clamp(3rem,15vw,7.5rem)] font-extrabold leading-[1.15] lg:text-[clamp(5rem,8.5vw,8rem)]"
+          >
+            <PhraseText text={shop.tagline} />
           </h1>
           {shop.heroText ? (
-            <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">{shop.heroText}</p>
+            <p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg">{shop.heroText}</p>
           ) : null}
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link href="/menu">ดูเมนูกาแฟ</Link>
             </Button>
-            <Button asChild size="lg" variant="outline">
+            <Button asChild size="lg" variant="outline" className="bg-transparent">
               <Link href="/beans">เลือกซื้อเมล็ดกาแฟ</Link>
             </Button>
           </div>
         </div>
+      </div>
+
+      <div className="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-1/2">
+        {shop.heroBackgroundUrl ? (
+          // ขอบรูปไล่จางเข้าหาสีพื้น: มือถือจางด้านบน จอใหญ่จางด้านซ้าย
+          <div className="relative aspect-4/3 mask-t-from-75% lg:aspect-auto lg:h-full lg:mask-t-from-100% lg:mask-l-from-60%">
+            {/* รูปใหญ่สุดของหน้า (ตกแต่ง) จึงโหลดก่อน */}
+            <Image
+              src={shop.heroBackgroundUrl}
+              alt=""
+              fill
+              // จอใหญ่กรอบเกือบจัตุรัสครอปรูปแนวนอน ต้องใช้รูปกว้างกว่ากรอบ ไม่งั้นเบลอ
+              sizes="(min-width: 1024px) 80vw, 100vw"
+              loading="eager"
+              fetchPriority="high"
+              className="object-cover"
+            />
+          </div>
+        ) : (
+          <div className="grid h-full place-items-center pb-10 lg:py-16">
+            <CupLineArt className="h-72 w-auto sm:h-96 lg:h-full lg:max-h-[32rem]" />
+          </div>
+        )}
+        {/* ตรากลม (ตกแต่ง ข้อมูลเดียวกับข้อความแนะนำร้าน) */}
+        <p
+          aria-hidden="true"
+          className="absolute bottom-6 left-6 grid size-28 rotate-12 place-items-center rounded-full bg-stamp text-center font-heading text-2xl font-extrabold leading-tight sm:size-36 sm:text-3xl lg:bottom-12 lg:left-[8%]"
+        >
+          <span>
+            คั่วเอง
+            <br />
+            ชงสด
+          </span>
+        </p>
       </div>
     </section>
   );

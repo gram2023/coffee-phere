@@ -41,7 +41,7 @@ export async function GalleryAdmin() {
         <GalleryAddForm />
 
         <section aria-labelledby="gallery-list-title">
-          <h2 id="gallery-list-title" className="font-heading text-xl font-semibold">
+          <h2 id="gallery-list-title" className="font-heading text-xl font-extrabold">
             รูปที่มีอยู่ ({images.length})
           </h2>
           {images.length === 0 ? (

@@ -74,7 +74,7 @@ export function AdminHome({ user }: { user: CurrentUser }) {
         </Suspense>
 
         <section aria-labelledby="admin-sections-title" className="space-y-3">
-          <h2 id="admin-sections-title" className="font-heading text-xl font-semibold">
+          <h2 id="admin-sections-title" className="font-heading text-xl font-extrabold">
             จัดการร้าน
           </h2>
           <ul className="divide-y rounded-2xl border bg-card">

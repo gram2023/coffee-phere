@@ -13,11 +13,11 @@ export async function SiteFooter() {
   const shop = await getShopInfo();
 
   return (
-    <footer className="dark-surface border-t border-border bg-teak text-teak-foreground">
+    <footer className="tomato-surface overflow-hidden bg-linear-to-b from-rose to-tomato">
       <div className="page-shell grid gap-10 py-12 md:grid-cols-[1.3fr_1fr_1fr] md:py-16">
         <div>
           <BrandLogo name={shop.name} logoUrl={shop.logoUrl} />
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-teak-foreground/80">
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground">
             {shop.tagline}
           </p>
         </div>
@@ -25,20 +25,20 @@ export async function SiteFooter() {
         {/* หน้าแรกมีส่วน "แวะมานั่งที่ร้าน" แสดงข้อมูลชุดนี้แล้ว จึงซ่อนใน footer ไม่ให้ซ้ำกันติด ๆ */}
         {shop.address || shop.phone || shop.lineId ? (
           <div className={HIDE_ON_HOME}>
-            <h2 className="font-heading text-base font-semibold text-rose">ติดต่อเรา</h2>
+            <h2 className="font-heading text-base font-extrabold text-foreground">ติดต่อเรา</h2>
             <ul className="mt-4 space-y-3 text-sm">
               {shop.address ? (
                 <li className="flex gap-3">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
                   <span className="leading-relaxed">{shop.address}</span>
                 </li>
               ) : null}
               {shop.phone ? (
                 <li className="flex gap-3">
-                  <Phone className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <Phone className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
                   <a
                     href={phoneHref(shop.phone)}
-                    className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
+                    className="rounded-sm underline-offset-4 outline-none hover:underline"
                   >
                     {shop.phone}
                   </a>
@@ -46,7 +46,7 @@ export async function SiteFooter() {
               ) : null}
               {shop.lineId ? (
                 <li className="flex gap-3">
-                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <MessageCircle className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
                   <span>LINE: {shop.lineId}</span>
                 </li>
               ) : null}
@@ -56,13 +56,13 @@ export async function SiteFooter() {
 
         {shop.openHours.length > 0 ? (
           <div className={HIDE_ON_HOME}>
-            <h2 className="font-heading text-base font-semibold text-rose">เวลาเปิดร้าน</h2>
+            <h2 className="font-heading text-base font-extrabold text-foreground">เวลาเปิดร้าน</h2>
             <dl className="mt-4 space-y-3 text-sm">
               {shop.openHours.map((row) => (
                 <div key={row.days} className="flex gap-3">
-                  <Clock className="mt-0.5 size-4 shrink-0 text-rose" aria-hidden="true" />
+                  <Clock className="mt-0.5 size-4 shrink-0 text-foreground" aria-hidden="true" />
                   <div>
-                    <dt className="text-teak-foreground/80">{row.days}</dt>
+                    <dt className="text-foreground">{row.days}</dt>
                     <dd className="font-medium">{row.time}</dd>
                   </div>
                 </div>
@@ -72,8 +72,8 @@ export async function SiteFooter() {
         ) : null}
       </div>
 
-      <div className="border-t border-teak-foreground/15">
-        <div className="page-shell flex flex-col gap-3 py-5 text-sm text-teak-foreground/80 sm:flex-row sm:items-center sm:justify-between">
+      <div className="border-t border-foreground/20">
+        <div className="page-shell flex flex-col gap-3 py-5 text-sm text-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {shop.name} สงวนลิขสิทธิ์</p>
           <nav aria-label="ลิงก์ท้ายเว็บ">
             <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -81,7 +81,7 @@ export async function SiteFooter() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="rounded-sm underline-offset-4 outline-none hover:text-teak-foreground hover:underline focus-visible:ring-3 focus-visible:ring-rose/50"
+                    className="rounded-sm underline-offset-4 outline-none hover:underline"
                   >
                     {item.label}
                   </Link>
@@ -91,6 +91,15 @@ export async function SiteFooter() {
           </nav>
         </div>
       </div>
+
+      {/* ชื่อร้านตัวยักษ์ปิดท้าย (ตกแต่ง ชื่อจริงอยู่ในโลโก้ด้านบน) ขนาดคิดจากจำนวนตัวอักษร ชื่อยาวจึงไม่ล้นจอ */}
+      <p
+        aria-hidden="true"
+        className="px-4 text-center font-heading font-extrabold leading-[1.3] whitespace-nowrap text-rose select-none"
+        style={{ fontSize: `min(${(185 / Math.max(shop.name.length, 1)).toFixed(2)}vw, 20rem)` }}
+      >
+        {shop.name}
+      </p>
     </footer>
   );
 }

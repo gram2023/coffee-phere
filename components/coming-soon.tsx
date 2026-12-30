@@ -26,7 +26,7 @@ export function ComingSoon({ title, phase, description, audience, user }: Coming
           <Hammer className="size-6" />
         </span>
         <p className="mt-4 text-sm font-medium text-shutter">กำลังสร้างใน {phase}</p>
-        <h1 className="mt-1 font-heading text-3xl font-semibold leading-snug">{title}</h1>
+        <h1 className="mt-1 font-heading text-3xl font-extrabold leading-snug">{title}</h1>
         <p className="mt-3 leading-relaxed text-muted-foreground">{description}</p>
 
         <dl className="mt-6 grid gap-2 rounded-lg bg-secondary/60 p-4 text-left text-sm sm:grid-cols-[auto_1fr] sm:gap-x-4">

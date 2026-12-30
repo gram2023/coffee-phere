@@ -10,11 +10,9 @@ export async function SiteHeader() {
   const shop = await getShopInfo();
 
   return (
-    <header className="dark-surface sticky top-0 z-40 bg-background/95 backdrop-blur-md">
-      {/* แถบเต็มความกว้างจอ (ไม่จำกัดความกว้างแบบ page-shell) โลโก้ชิดซ้าย ปุ่มชิดขวา ขอบเท่า page-shell */}
-      <div className="flex h-16 items-center gap-2 px-4 sm:px-6 lg:px-8">
-        <BrandLogo name={shop.name} logoUrl={shop.logoUrl} />
-
+    <header className="tomato-surface sticky top-0 z-40">
+      {/* แถบเต็มความกว้างจอ ขอบเท่า page-shell · มือถือ: โลโก้ซ้าย ปุ่มขวา · จอใหญ่: ลิงก์ซ้าย โลโก้กลาง ปุ่มขวา */}
+      <div className="flex h-16 items-center gap-2 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr] lg:px-8">
         {/*
           usePathname ต้องอยู่ใน Suspense เพราะเปิด cacheComponents ไว้
           (หน้าที่มี [id] เช่น /orders/[id] จะรู้ URL ตอนเปิดหน้าเท่านั้น)
@@ -22,6 +20,8 @@ export async function SiteHeader() {
         <Suspense fallback={<DesktopNav pathname={null} />}>
           <ActiveDesktopNav />
         </Suspense>
+
+        <BrandLogo name={shop.name} logoUrl={shop.logoUrl} />
 
         <div className="ml-auto flex items-center gap-1 md:gap-2">
           <CartNavLink />
@@ -31,8 +31,6 @@ export async function SiteHeader() {
           </Suspense>
         </div>
       </div>
-      {/* ลายไม้ฉลุใต้ชายคาแบบบ้านวงศ์บุรี ลายประจำร้าน */}
-      <div aria-hidden="true" className="fretwork" />
     </header>
   );
 }

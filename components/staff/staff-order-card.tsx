@@ -45,7 +45,7 @@ export function StaffOrderCard({ order, flashing, onSeen }: StaffOrderCardProps)
 
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h3 id={titleId} className="flex items-center gap-2 font-heading text-2xl font-semibold tabular-nums">
+          <h3 id={titleId} className="flex items-center gap-2 font-heading text-2xl font-extrabold tabular-nums">
             {order.order_no}
             {flashing ? (
               <span className="rounded-full bg-rose px-2 py-0.5 font-sans text-xs font-semibold text-rose-foreground">
@@ -96,7 +96,7 @@ export function StaffOrderCard({ order, flashing, onSeen }: StaffOrderCardProps)
         {order.phone ? (
           <a
             href={`tel:${order.phone.replace(/[^0-9+]/g, "")}`}
-            className="inline-flex items-center gap-1.5 rounded-sm text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="inline-flex items-center gap-1.5 rounded-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             <Phone className="size-4" aria-hidden="true" />
             {order.phone}
@@ -123,7 +123,7 @@ export function StaffOrderCard({ order, flashing, onSeen }: StaffOrderCardProps)
           href={order.slipUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-block rounded-sm text-sm text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="inline-block rounded-sm text-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           ดูสลิป
         </a>

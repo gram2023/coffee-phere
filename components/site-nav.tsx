@@ -33,7 +33,7 @@ type MobileNavProps = NavProps & {
 /** เมนูแนวนอนสำหรับจอตั้งแต่แท็บเล็ตขึ้นไป */
 export function DesktopNav({ pathname }: NavProps) {
   return (
-    <nav aria-label="เมนูหลัก" className="ml-6 hidden md:block">
+    <nav aria-label="เมนูหลัก" className="-ml-3 hidden md:block">
       <ul className="flex items-center gap-1">
         {mainNav.map((item) => {
           const active = isActivePath(item.href, pathname);
@@ -85,7 +85,7 @@ export function MobileNav({ pathname, user }: MobileNavProps) {
       </SheetTrigger>
       <SheetContent side="right" className="w-[85%] max-w-xs bg-background">
         <SheetHeader className="border-b">
-          <SheetTitle className="text-lg font-semibold">เมนู</SheetTitle>
+          <SheetTitle>เมนู</SheetTitle>
           <SheetDescription className="sr-only">
             ลิงก์ไปยังหน้าต่าง ๆ ของร้าน
           </SheetDescription>

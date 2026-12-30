@@ -44,14 +44,14 @@ export function MapSketch({ className }: { className?: string }) {
           width={w}
           height={h}
           rx="4"
-          className="fill-secondary"
+          className="fill-rose/60"
         />
       ))}
       {/* หมุดตำแหน่งร้าน */}
       <ellipse cx="250" cy="176" rx="16" ry="5" className="fill-teak/25" />
       <path
         d="M250 174c-18-22-28-36-28-50a28 28 0 0 1 56 0c0 14-10 28-28 50z"
-        className="fill-primary"
+        className="fill-tomato"
       />
       <circle cx="250" cy="124" r="10" className="fill-card" />
     </svg>

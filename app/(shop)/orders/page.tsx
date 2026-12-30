@@ -51,7 +51,7 @@ async function OrdersContent() {
       <div className="page-shell max-w-2xl pb-16">
         <div className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
           <ReceiptText className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
-          <p className="mt-4 font-heading text-xl font-semibold">ยังไม่มีออร์เดอร์</p>
+          <p className="mt-4 font-heading text-2xl font-extrabold">ยังไม่มีออร์เดอร์</p>
           <p className="mt-1 text-muted-foreground">สั่งเครื่องดื่มหรือเมล็ดกาแฟ แล้วติดตามสถานะได้ที่หน้านี้</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild className="h-11 px-6 text-base">
@@ -73,7 +73,7 @@ async function OrdersContent() {
     <div className="page-shell max-w-2xl space-y-10 pb-16">
       {active.length > 0 ? (
         <section aria-labelledby="orders-active-title" className="space-y-3">
-          <h2 id="orders-active-title" className="font-heading text-xl font-semibold">
+          <h2 id="orders-active-title" className="font-heading text-2xl font-extrabold">
             ยังไม่เสร็จ ({active.length})
           </h2>
           <MyOrderList orders={active} />
@@ -81,7 +81,7 @@ async function OrdersContent() {
       ) : null}
       {finished.length > 0 ? (
         <section aria-labelledby="orders-finished-title" className="space-y-3">
-          <h2 id="orders-finished-title" className="font-heading text-xl font-semibold">
+          <h2 id="orders-finished-title" className="font-heading text-2xl font-extrabold">
             ประวัติการสั่งซื้อ
           </h2>
           <MyOrderList orders={finished} />

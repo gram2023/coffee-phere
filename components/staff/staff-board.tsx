@@ -145,7 +145,7 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
 
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="font-heading text-3xl font-semibold">จอออร์เดอร์</h1>
+          <h1 className="font-heading text-3xl font-extrabold">จอออร์เดอร์</h1>
           <ConnectionStatus connection={connection} onRefresh={() => router.refresh()} />
         </div>
         {soundOn ? (
@@ -201,7 +201,7 @@ export function StaffBoard({ orders }: { orders: StaffOrder[] }) {
           >
             <h2
               id={`staff-column-${column.id}`}
-              className="flex items-center justify-between gap-2 font-heading text-lg font-semibold"
+              className="flex items-center justify-between gap-2 font-heading text-lg font-extrabold"
             >
               {column.title}
               <CountBadge count={column.orders.length} unit="รายการ" />

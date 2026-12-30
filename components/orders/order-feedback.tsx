@@ -71,7 +71,7 @@ export function OrderFeedback({ orderId, orderNo, status, rating }: OrderFeedbac
 
       {needsRating && !sheetOpen ? (
         <section aria-labelledby={`rate-${orderId}`} className="mt-6 border-t pt-6">
-          <h2 id={`rate-${orderId}`} className="font-heading text-xl font-semibold">
+          <h2 id={`rate-${orderId}`} className="font-heading text-2xl font-extrabold">
             ให้คะแนนออร์เดอร์นี้
           </h2>
           <p className="mt-1 mb-5 text-sm text-muted-foreground">ร้านอ่านทุกความเห็น เพื่อทำให้แก้วต่อไปดีขึ้น</p>
@@ -97,7 +97,7 @@ export function OrderFeedback({ orderId, orderNo, status, rating }: OrderFeedbac
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
         <SheetContent side="bottom" className="mx-auto max-h-[90dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl">
           <SheetHeader>
-            <SheetTitle className="font-heading text-xl">ได้รับ {orderNo} แล้ว</SheetTitle>
+            <SheetTitle className="font-heading text-2xl font-extrabold">ได้รับ {orderNo} แล้ว</SheetTitle>
             <SheetDescription>ให้คะแนนร้านหน่อยนะ ใช้เวลาไม่ถึงนาที</SheetDescription>
           </SheetHeader>
           <div className="px-4 pb-6">

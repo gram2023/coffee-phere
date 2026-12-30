@@ -16,7 +16,7 @@ export default function NoAccessPage() {
         >
           <ShieldAlert className="size-6" />
         </span>
-        <h1 className="mt-4 font-heading text-2xl font-semibold leading-snug">
+        <h1 className="mt-4 font-heading text-2xl font-extrabold leading-snug">
           ไม่มีสิทธิ์เข้าหน้านี้
         </h1>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">

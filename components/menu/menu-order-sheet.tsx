@@ -90,7 +90,7 @@ export function MenuOrderSheet({ item }: { item: MenuOrderItem }) {
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto bg-background">
         <div className="mx-auto w-full max-w-lg">
           <SheetHeader className="pr-12">
-            <SheetTitle className="font-heading text-xl font-semibold">{item.name}</SheetTitle>
+            <SheetTitle className="font-heading text-2xl font-extrabold">{item.name}</SheetTitle>
             <SheetDescription>{item.description ?? "เลือกแบบและความหวานที่ชอบ"}</SheetDescription>
           </SheetHeader>
 
@@ -143,7 +143,7 @@ export function MenuOrderSheet({ item }: { item: MenuOrderItem }) {
               <SheetFooter className="mt-2 border-t">
                 <p className="flex items-baseline justify-between">
                   <span className="text-muted-foreground">รวม</span>
-                  <span className="font-heading text-2xl font-semibold tabular-nums">
+                  <span className="font-heading text-2xl font-extrabold tabular-nums">
                     {formatBaht(total)}
                   </span>
                 </p>

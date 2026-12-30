@@ -44,7 +44,7 @@ export function LoginForm({ next }: { next: string }) {
       <div className="flex justify-end">
         <Link
           href="/reset-password"
-          className="rounded-sm text-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+          className="rounded-sm text-sm font-medium text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
         >
           ลืมรหัสผ่าน?
         </Link>

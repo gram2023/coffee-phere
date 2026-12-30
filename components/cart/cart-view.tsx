@@ -93,7 +93,7 @@ export function CartView({ settings, contact }: CartViewProps) {
       <div className="page-shell pb-16">
         <div className="rounded-2xl border border-dashed bg-card px-6 py-12 text-center">
           <ShoppingBag className="mx-auto size-10 text-muted-foreground" aria-hidden="true" />
-          <p className="mt-4 font-heading text-xl font-semibold">ตะกร้ายังว่าง</p>
+          <p className="mt-4 font-heading text-2xl font-extrabold">ตะกร้ายังว่าง</p>
           <p className="mt-1 text-muted-foreground">เลือกเครื่องดื่มหรือเมล็ดกาแฟ แล้วกด “ใส่ตะกร้า”</p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild className="h-11 px-6 text-base">
@@ -126,7 +126,7 @@ export function CartView({ settings, contact }: CartViewProps) {
   return (
     <div className="page-shell grid gap-10 pb-16 lg:grid-cols-[1fr_24rem] lg:items-start lg:gap-12">
       <section aria-labelledby="cart-items-title">
-        <h2 id="cart-items-title" className="font-heading text-xl font-semibold">
+        <h2 id="cart-items-title" className="font-heading text-2xl font-extrabold">
           รายการในตะกร้า ({cart.count.toLocaleString("th-TH")} ชิ้น)
         </h2>
         <ul className="mt-2 divide-y border-y">
@@ -142,7 +142,7 @@ export function CartView({ settings, contact }: CartViewProps) {
         <p className="mt-4 text-sm">
           <Link
             href="/menu"
-            className="rounded-sm font-medium text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+            className="rounded-sm font-medium text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             เลือกสินค้าเพิ่ม
           </Link>
@@ -156,7 +156,7 @@ export function CartView({ settings, contact }: CartViewProps) {
         aria-labelledby="checkout-title"
         className="space-y-6 rounded-2xl border bg-card p-5 sm:p-6 lg:sticky lg:top-[calc(var(--header-height)+1.5rem)]"
       >
-        <h2 id="checkout-title" className="font-heading text-xl font-semibold">
+        <h2 id="checkout-title" className="font-heading text-2xl font-extrabold">
           สั่งซื้อ
         </h2>
         <input type="hidden" name="items" value={JSON.stringify(cartToOrderItems(cart.lines))} />
@@ -243,7 +243,7 @@ export function CartView({ settings, contact }: CartViewProps) {
           </div>
           <div className="flex items-baseline justify-between border-t pt-3">
             <dt className="font-semibold">รวมทั้งหมด</dt>
-            <dd className="font-heading text-2xl font-semibold tabular-nums">
+            <dd className="font-heading text-2xl font-extrabold tabular-nums">
               {formatBaht(cart.subtotal + deliveryFee)}
             </dd>
           </div>

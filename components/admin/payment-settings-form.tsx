@@ -19,7 +19,7 @@ export function PaymentSettingsForm({ settings }: { settings: ShopSettingsRow })
       ) : null}
 
       <fieldset className="space-y-4">
-        <legend className="font-heading text-xl font-semibold">พร้อมเพย์</legend>
+        <legend className="font-heading text-xl font-extrabold">พร้อมเพย์</legend>
         <FormField
           id="settings-promptpay"
           name="promptpay_id"
@@ -34,7 +34,7 @@ export function PaymentSettingsForm({ settings }: { settings: ShopSettingsRow })
       </fieldset>
 
       <fieldset className="space-y-4 border-t pt-6">
-        <legend className="float-left mb-1 w-full font-heading text-xl font-semibold">การจัดส่ง</legend>
+        <legend className="float-left mb-1 w-full font-heading text-xl font-extrabold">การจัดส่ง</legend>
         <div className="clear-both space-y-4">
           <CheckboxField
             id="settings-delivery"

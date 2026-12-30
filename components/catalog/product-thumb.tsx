@@ -24,7 +24,7 @@ export function ProductThumb({ src, kind, className, sizes = "128px" }: ProductT
         <Image src={src} alt="" fill sizes={sizes} className="object-cover" />
       ) : (
         <span aria-hidden="true" className="grid size-full place-items-center text-muted-foreground">
-          <Icon className="size-7" />
+          <Icon className="size-[44%]" strokeWidth={1.5} />
         </span>
       )}
     </div>

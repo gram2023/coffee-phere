@@ -25,7 +25,7 @@ const ICON_OPTIONS = HIGHLIGHT_ICON_OPTIONS.map((option) => ({ ...option }));
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <fieldset className="space-y-5 border-t pt-6">
-      <legend className="float-left mb-1 w-full font-heading text-xl font-semibold">{title}</legend>
+      <legend className="float-left mb-1 w-full font-heading text-xl font-extrabold">{title}</legend>
       <div className="clear-both space-y-5">{children}</div>
     </fieldset>
   );
@@ -77,7 +77,7 @@ export function ShopInfoForm({ shop, heroImagePath, logoImagePath, heroBackgroun
           key={heroBackgroundPath ?? "no-hero-background"}
           bucket="gallery"
           name="hero_background_path"
-          label="รูปพื้นหลังส่วนบน (ไม่บังคับ รูปบรรยากาศร้านแนวนอน แสดงเต็มจอ)"
+          label="รูปพื้นหลังส่วนบน (ไม่บังคับ คอมแสดงครึ่งขวา มือถือแสดงใต้ข้อความ)"
           initialPath={heroBackgroundPath}
           initialUrl={shop.heroBackgroundUrl}
           error={errors.hero_background}

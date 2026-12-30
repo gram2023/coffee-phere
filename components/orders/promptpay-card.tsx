@@ -17,13 +17,13 @@ type PromptPayCardProps = {
 export function PromptPayCard({ qrDataUrl, promptPayId, amount, orderNo }: PromptPayCardProps) {
   return (
     <section aria-labelledby="promptpay-title" className="space-y-5 rounded-2xl border bg-card p-5 sm:p-6">
-      <h2 id="promptpay-title" className="font-heading text-xl font-semibold">
+      <h2 id="promptpay-title" className="font-heading text-2xl font-extrabold">
         1. สแกนจ่ายด้วยพร้อมเพย์
       </h2>
 
       <div className="text-center">
         <p className="text-sm text-muted-foreground">ยอดที่ต้องโอน</p>
-        <p className="font-heading text-4xl font-semibold tabular-nums">{formatBaht(amount)}</p>
+        <p className="font-heading text-4xl font-extrabold tabular-nums">{formatBaht(amount)}</p>
       </div>
 
       {/* พื้นขาวเสมอ แอปธนาคารอ่าน QR บนพื้นสีเข้มไม่ค่อยได้ */}

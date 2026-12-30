@@ -19,7 +19,7 @@ export function RatingList({ ratings }: { ratings: RatingListItem[] }) {
 
           <div className="min-w-0 flex-1">
             <p className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="font-heading font-semibold tabular-nums">{rating.orderNo ?? "ออร์เดอร์ที่ถูกลบ"}</span>
+              <span className="font-heading font-extrabold tabular-nums">{rating.orderNo ?? "ออร์เดอร์ที่ถูกลบ"}</span>
               {rating.customerName ? <span className="text-muted-foreground">{rating.customerName}</span> : null}
               {rating.score <= LOW_SCORE ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-destructive/10 px-2 py-0.5 text-xs font-medium text-destructive">

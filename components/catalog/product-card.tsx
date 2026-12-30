@@ -18,16 +18,16 @@ type ProductCardProps = {
   dimmed?: boolean;
 };
 
-/** การ์ดสินค้าในตารางหน้าเมนูและหน้าเมล็ดกาแฟ ราคาและปุ่มอยู่ล่างสุดเสมอ การ์ดในแถวเดียวกันจึงตรงกัน */
+/** การ์ดสินค้าในหน้าแรก หน้าเมนู และหน้าเมล็ดกาแฟ ราคาและปุ่มอยู่ล่างสุดเสมอ การ์ดในแถวเดียวกันจึงตรงกัน */
 export function ProductCard({ imageUrl, kind, name, tag, children, price, action, dimmed }: ProductCardProps) {
   return (
     <li className="flex flex-col rounded-2xl border border-border bg-card p-3">
       <ProductThumb
         src={imageUrl}
         kind={kind}
-        className={cn("aspect-4/3 size-auto w-full rounded-xl", dimmed && "opacity-60")}
-        // กรอบ 4:3 ครอปรูปแนวนอนที่กว้างกว่า (เช่น 16:9) ต้องใช้รูปกว้างกว่ากรอบ ~1.35 เท่า ไม่งั้นเบลอ
-        sizes="(min-width: 1024px) 30vw, (min-width: 768px) 40vw, 62vw"
+        className={cn("aspect-3/4 size-auto w-full rounded-xl", dimmed && "opacity-60")}
+        // กรอบ 3:4 ครอปรูปแนวนอน (เช่น 16:9) ต้องใช้รูปกว้างกว่ากรอบ ~2.4 เท่า ไม่งั้นเบลอ
+        sizes="(min-width: 1024px) 54vw, (min-width: 768px) 75vw, 100vw"
       />
       <h3 className="mt-3 text-base font-semibold leading-snug">
         {name}

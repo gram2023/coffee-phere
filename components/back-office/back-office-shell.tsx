@@ -9,7 +9,7 @@ import { getShopInfo } from "@/lib/data/shop";
 import { backOfficeNav } from "@/lib/site-nav";
 
 /**
- * โครงหน้าหลังร้าน (/admin, /staff): แถบสีไม้สักเข้มของตัวเอง แยกจากหน้าร้านชัดเจน
+ * โครงหน้าหลังร้าน (/admin, /staff): แถบสีเข้มของตัวเอง แยกจากหน้าร้านชัดเจน
  * ไม่มีเมนูกาแฟ/ตะกร้าของลูกค้า มีปุ่ม "ไปหน้าร้าน" แทน
  */
 export function BackOfficeShell({ children }: { children: ReactNode }) {
@@ -42,7 +42,7 @@ async function BackOfficeHeader() {
           <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-rose text-teak">
             <Coffee className="size-4" />
           </span>
-          <span className="font-heading text-lg font-semibold">หลังร้าน</span>
+          <span className="font-heading text-lg font-extrabold">หลังร้าน</span>
           <span className="hidden truncate text-sm text-teak-foreground/70 sm:inline">{shop.name}</span>
         </Link>
 
@@ -71,8 +71,6 @@ async function BackOfficeHeader() {
       </div>
       {/* พนักงานมีหน้าเดียว ไม่ต้องมีแถบแท็บ */}
       {tabs.length > 1 ? <BackOfficeTabs items={tabs} /> : null}
-      {/* ลายไม้ฉลุทองแบบเดียวกับแถบหน้าร้าน แยกแถบออกจากพื้นหลังสีเข้ม */}
-      <div aria-hidden="true" className="fretwork" />
     </header>
   );
 }

@@ -11,7 +11,7 @@ export function AuthCard({ title, description, children }: AuthCardProps) {
   return (
     <div className="page-shell flex justify-center py-10 md:py-16">
       <div className="w-full max-w-md rounded-2xl border bg-card p-6 sm:p-8">
-        <h1 className="font-heading text-2xl font-semibold leading-snug sm:text-3xl">
+        <h1 className="font-heading text-4xl font-extrabold leading-tight sm:text-5xl">
           {title}
         </h1>
         {description ? (

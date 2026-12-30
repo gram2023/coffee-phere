@@ -35,7 +35,7 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
     <div className="page-shell max-w-2xl space-y-8 pt-10 pb-16 md:pt-14">
       <header className="rounded-2xl border bg-card px-5 py-8 text-center sm:px-8">
         <p className="text-sm text-muted-foreground">เลขออร์เดอร์</p>
-        <h1 className="mt-1 font-heading text-5xl font-semibold tabular-nums sm:text-6xl">
+        <h1 className="mt-1 font-heading text-5xl font-extrabold tabular-nums sm:text-6xl">
           {order.order_no}
         </h1>
         {/* สถานะเปลี่ยนขณะเปิดหน้าค้างไว้ (อัปเดตสด) จะจางเข้า */}
@@ -64,7 +64,7 @@ async function OrderContent({ params }: { params: PageProps<"/orders/[id]">["par
       </header>
 
       <section aria-labelledby="order-items-title" className="space-y-3">
-        <h2 id="order-items-title" className="font-heading text-xl font-semibold">
+        <h2 id="order-items-title" className="font-heading text-2xl font-extrabold">
           รายการที่สั่ง
         </h2>
         <OrderSummary order={order} items={items} totalLabel="ยอดรวม" />

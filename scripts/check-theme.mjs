@@ -1,4 +1,4 @@
-// ตรวจธีม "สักทองยามค่ำ" (docs/superpowers/specs/2026-12-01-dark-teak-redesign-design.md)
+// ตรวจธีม "ส้มมะเขือเทศ + พีช" (docs/superpowers/specs/2026-12-30-tomato-peach-redesign-design.md)
 // รัน: node scripts/check-theme.mjs   ผ่าน = พิมพ์ "theme ok" / ไม่ผ่าน = พิมพ์ทุกข้อแล้วจบด้วย exit 1
 import { readFileSync, readdirSync } from "node:fs";
 import { join, relative, sep } from "node:path";
@@ -9,38 +9,39 @@ const fail = (message) => failures.push(message);
 
 // 1) ค่าตัวแปรใน :root ต้องตรงกับเอกสารออกแบบ
 const EXPECTED_TOKENS = {
-  // "ครีมคาราเมล" (docs/superpowers/specs/2026-12-13-coffee-cream-redesign-design.md ข้อ 3)
-  background: "#faf5ee",
-  foreground: "#2b1d14",
+  // สเปก 2026-12-30 ข้อ 4
+  background: "#f6efdf",
+  foreground: "#241812",
   card: "#ffffff",
-  "card-foreground": "#2b1d14",
+  "card-foreground": "#241812",
   popover: "#ffffff",
-  "popover-foreground": "#2b1d14",
-  primary: "#c08a4e",
-  "primary-foreground": "#2b1d14",
-  secondary: "#f3e6d6",
-  "secondary-foreground": "#2b1d14",
-  muted: "#f3e6d6",
-  "muted-foreground": "#6f5848",
-  accent: "#f3e6d6",
-  "accent-foreground": "#2b1d14",
+  "popover-foreground": "#241812",
+  primary: "#241812",
+  "primary-foreground": "#f6efdf",
+  secondary: "#f0e6d2",
+  "secondary-foreground": "#241812",
+  muted: "#f0e6d2",
+  "muted-foreground": "#66503f",
+  accent: "#f0e6d2",
+  "accent-foreground": "#241812",
   destructive: "#9f1c1c",
-  border: "#ead9c6",
-  input: "#9a7b5f",
+  border: "#e0d2b8",
+  input: "#8f745a",
   // น้ำตาลเข้ม: วงโฟกัสโปร่ง 50% บนพื้นสว่างต้องได้ 3:1 (ข้อ 2b)
-  ring: "#2b1d14",
-  teak: "#2b1d14",
-  "teak-foreground": "#f6ece0",
-  "teak-gold": "#c08a4e",
-  rose: "#f6d9c4",
-  "rose-foreground": "#2b1d14",
-  shutter: "#2c6649",
-  "shutter-foreground": "#ffffff",
-  star: "#b7791f",
-  "gold-light": "#e3b778",
-  indigo: "#6b4226",
-  "indigo-foreground": "#ffffff",
-  placeholder: "#765c47",
+  ring: "#241812",
+  teak: "#241812",
+  "teak-foreground": "#f6efdf",
+  "teak-gold": "#f05a2a",
+  rose: "#ffc9a3",
+  "rose-foreground": "#241812",
+  shutter: "#4a5a2b",
+  "shutter-foreground": "#f6efdf",
+  star: "#b7600f",
+  indigo: "#4a5a2b",
+  "indigo-foreground": "#f6efdf",
+  placeholder: "#6f5a48",
+  tomato: "#f05a2a",
+  stamp: "#ffd84a",
 };
 
 const css = readFileSync(join(ROOT, "app/globals.css"), "utf8");
@@ -80,8 +81,8 @@ const CONTRAST_RULES = [
   ["rose-foreground", "rose", 4.5],
   ["teak-foreground", "teak", 4.5],
   ["star", "card", 3],
-  // คำตัวเขียนบนพื้นเข้ม (ส่วนบนของหน้าแรก)
-  ["gold-light", "teak", 4.5],
+  // ตรากลมบนส่วนบนของหน้าแรก
+  ["foreground", "stamp", 4.5],
 ];
 
 const isHex = (value) => /^#[0-9a-f]{6}$/.test(value ?? "");
@@ -111,22 +112,25 @@ for (const [token, alpha] of [["destructive", 0.2], ["shutter", 0.1]]) {
 
 // 2d) แถบเข้ม (@utility dark-surface): ชิ้นส่วนข้างในใช้ตัวแปรเดิม จึงต้องตรวจค่าในบล็อกนี้ด้วย
 const DARK_SURFACE = {
-  background: "#2b1d14",
-  card: "#3a2a1f",
-  popover: "#3a2a1f",
-  secondary: "#3a2a1f",
-  muted: "#3a2a1f",
-  accent: "#3a2a1f",
-  foreground: "#f6ece0",
-  "card-foreground": "#f6ece0",
-  "popover-foreground": "#f6ece0",
-  "secondary-foreground": "#f6ece0",
-  "accent-foreground": "#f6ece0",
-  "muted-foreground": "#d6c2ad",
-  border: "#4a372a",
-  input: "#a88a6e",
-  ring: "#f6ece0",
-  placeholder: "#b59c86",
+  // ปุ่มหลักสลับเป็นครีม ไม่งั้นปุ่มเข้มจมกับพื้นเข้ม
+  primary: "#f6efdf",
+  "primary-foreground": "#241812",
+  background: "#241812",
+  card: "#35261d",
+  popover: "#35261d",
+  secondary: "#35261d",
+  muted: "#35261d",
+  accent: "#35261d",
+  foreground: "#f6efdf",
+  "card-foreground": "#f6efdf",
+  "popover-foreground": "#f6efdf",
+  "secondary-foreground": "#f6efdf",
+  "accent-foreground": "#f6efdf",
+  "muted-foreground": "#d3c3ad",
+  border: "#46352a",
+  input: "#a48b74",
+  ring: "#f6efdf",
+  placeholder: "#b39f8a",
 };
 const darkBlock = css.match(/@utility dark-surface\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
 const dark = Object.fromEntries([...darkBlock.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, n, v]) => [n, v.trim().toLowerCase()]));
@@ -139,9 +143,21 @@ if (isHex(dark.background) && isHex(dark.card)) {
       if (isHex(dark[fg]) && contrast(dark[fg], dark[bg]) < minimum) fail(`dark-surface: --${fg} บน --${bg} ต่ำกว่า ${minimum}:1`);
     }
     if (isHex(dark.ring) && contrast(mix(dark.ring, dark[bg], 0.5), dark[bg]) < 3) fail(`dark-surface: วงโฟกัส 50% บน --${bg} ต่ำกว่า 3:1`);
-    if (contrast(tokens["gold-light"], dark[bg]) < 4.5) fail(`dark-surface: --gold-light บน --${bg} ต่ำกว่า 4.5:1`);
   }
 }
+
+// 2e) พื้นส้ม (@utility tomato-surface): แถบเมนู ส่วนบน ท้ายเว็บ ไล่สีระหว่าง --tomato กับ --rose ตัวหนังสือต้องอ่านได้ทั้งสองปลาย
+const tomatoBlock = css.match(/@utility tomato-surface\s*\{([\s\S]*?)\n\}/)?.[1] ?? "";
+const tomato = Object.fromEntries([...tomatoBlock.matchAll(/--([\w-]+):\s*([^;]+);/g)].map(([, n, v]) => [n, v.trim().toLowerCase()]));
+if (tomato.background !== tokens.tomato) fail("tomato-surface: --background ต้องเท่ากับ --tomato");
+for (const [name, minimum] of [["foreground", 4.5], ["muted-foreground", 4.5], ["accent-foreground", 4.5], ["input", 3], ["ring", 3]]) {
+  for (const bg of ["tomato", "rose"]) {
+    if (!isHex(tomato[name]) || !isHex(tokens[bg])) fail(`tomato-surface: --${name} หรือ --${bg} ต้องเป็นค่า hex 6 หลัก`);
+    else if (contrast(tomato[name], tokens[bg]) < minimum) fail(`tomato-surface: --${name} บน --${bg} ต่ำกว่า ${minimum}:1`);
+  }
+}
+// วงโฟกัสโปร่ง 50% ของ shadcn บนส้มได้ไม่ถึง 3:1 จึงต้องมีเส้นทึบ
+if (!/:focus-visible\s*\{\s*outline: 2px solid var\(--ring\)/.test(tomatoBlock)) fail("tomato-surface: ต้องมีเส้นโฟกัสทึบ");
 
 for (const bg of ["background", "card", "popover"]) {
   if (!isHex(tokens.ring) || !isHex(tokens[bg])) continue;
@@ -151,7 +167,7 @@ for (const bg of ["background", "card", "popover"]) {
 
 // 3) สีแถบเบราว์เซอร์บนมือถือ
 const layout = readFileSync(join(ROOT, "app/layout.tsx"), "utf8");
-if (!layout.includes('themeColor: "#2b1d14"')) fail('app/layout.tsx: themeColor ต้องเป็น "#2b1d14" (แถบเมนูเข้ม)');
+if (!layout.includes('themeColor: "#f05a2a"')) fail('app/layout.tsx: themeColor ต้องเป็น "#f05a2a" (แถบเมนูส้ม)');
 
 // ไฟล์ .tsx ทั้งหมดใต้ components/ และ app/
 function tsxFiles(dir) {
@@ -165,7 +181,7 @@ function tsxFiles(dir) {
 const files = [...tsxFiles("components"), ...tsxFiles("app")].map((path) => relative(ROOT, join(ROOT, path)).split(sep).join("/"));
 const inFolder = (file, folder) => file.startsWith(`${folder}/`);
 
-// 4) ทองใช้กับการกระทำเท่านั้น ห้ามใช้เป็นสีไอคอน/ตัวหนังสือตกแต่ง
+// 4) ส้มเป็นสีพื้น ห้ามใช้เป็นสีไอคอน/ตัวหนังสือ และลิงก์ต้องขีดเส้นใต้
 // 5) สิ่งที่กดได้ต้องสูงอย่างน้อย 44px (h-11) บรรทัดที่เตี้ยกว่าต้องเป็นของตกแต่งหรือโครงระหว่างโหลด
 const SMALL = /\b(h|size)-(7|8|9|10)\b/;
 const NOT_INTERACTIVE = [
@@ -183,7 +199,9 @@ for (const file of files) {
   const lines = readFileSync(join(ROOT, file), "utf8").split("\n");
   lines.forEach((line, index) => {
     const where = `${file}:${index + 1}`;
-    if (line.includes("text-teak-gold")) fail(`${where}: ห้ามใช้ text-teak-gold (ทองใช้กับการกระทำเท่านั้น)`);
+    if (/\btext-(teak-gold|tomato)\b/.test(line)) fail(`${where}: ห้ามใช้ส้มเป็นสีตัวหนังสือ (อ่านไม่ชัดบนครีม)`);
+    // ลิงก์สีเดียวกับตัวหนังสือ ต้องขีดเส้นใต้ตลอดจึงรู้ว่ากดได้
+    if (/\btext-primary\b(?!-)/.test(line) && !inFolder(file, "components/ui") && !/(^|[\s"])underline\b(?!-)/.test(line)) fail(`${where}: ลิงก์ text-primary ต้องมี underline`);
     if (!inFolder(file, "components/ui") && SMALL.test(line) && !NOT_INTERACTIVE.some((pattern) => pattern.test(line))) {
       fail(`${where}: สูงไม่ถึง 44px (${line.match(SMALL)[0]})`);
     }
@@ -229,20 +247,10 @@ for (const file of files) {
   });
 }
 
-// 13) ลายไม้ฉลุใต้แถบหลังร้าน
-if (!read("components/back-office/back-office-shell.tsx").includes('className="fretwork"')) {
-  fail("components/back-office/back-office-shell.tsx: ต้องมีลายไม้ฉลุ (className=\"fretwork\") ใต้แถบหลังร้าน");
-}
-
-// 14) ตั๋วตราปั๊มเป็นกระดาษครีม (ชุดสีกลางวัน) ฉากหลังมืด ปุ่มมุม 10px
+// 14) ตั๋วตราปั๊ม: ฉากหลังมืด ปุ่มมุม 10px
 const stamp = read("components/staff/new-order-stamp.tsx");
-if (!stamp.includes("daylight-art")) fail("components/staff/new-order-stamp.tsx: ตั๋วต้องใช้ daylight-art (กระดาษครีม)");
 if (!stamp.includes("bg-black/60")) fail("components/staff/new-order-stamp.tsx: ฉากหลังต้องเป็น bg-black/60");
 if (/\brounded-full\b/.test(stamp)) fail("components/staff/new-order-stamp.tsx: ห้ามใช้ rounded-full (ปุ่มมุม 10px)");
-const daylight = css.match(/@utility daylight-art\s*\{([\s\S]*?)\}/)?.[1] ?? "";
-for (const name of ["foreground", "card-foreground"]) {
-  if (!new RegExp(`--${name}:\\s*#3b2418;`).test(daylight)) fail(`daylight-art: --${name} ควรเป็น #3b2418 (ตัวหนังสือเข้มบนกระดาษครีม)`);
-}
 
 // 15) keyframes ขยับได้แค่ transform/opacity (สเปกข้อ 8)
 for (const [, name, body] of css.matchAll(/@keyframes ([\w-]+)\s*\{([\s\S]*?)\n\}/g)) {
@@ -267,28 +275,24 @@ for (const file of files) {
   });
 }
 for (const [file, needles] of Object.entries({
-  // ส่วนบนตามรูปตัวอย่าง: ตัวเขียนลายมือ เมล็ดกาแฟตกแต่ง และแถบเข้ม (ไม่มีบานเฟี้ยมแล้ว)
-  "components/home/hero-section.tsx": ["font-script", "coffee-bean", "dark-surface"],
+  "components/home/hero-section.tsx": ["tomato-surface", "CupLineArt"],
+  "components/site-header.tsx": ["tomato-surface"],
+  "components/site-footer.tsx": ["tomato-surface"],
   "components/cart/cart-nav-link.tsx": ["cart-bump"],
   "app/(shop)/orders/[id]/page.tsx": ["FadeOnChange"],
 })) {
   for (const needle of needles) if (!read(file).includes(needle)) fail(`${file}: ต้องมี ${needle}`);
 }
 
-// 19) รูปพื้นหลังส่วนบนของหน้าแรก (แถบเข้ม): ชั้นไล่เฉดสีน้ำตาลใต้ตัวหนังสือต้องทึบพอ แม้รูปจะเป็นสีขาวล้วน (กรณีแย่สุด)
-const heroSource = read("components/home/hero-section.tsx");
-const overlay = heroSource.match(/\bvia-teak\/(\d+)\b/);
-if (!overlay) {
-  fail("components/home/hero-section.tsx: ต้องมีชั้นไล่เฉด via-teak/NN ทับรูปพื้นหลัง");
-} else if (isHex(dark.foreground) && isHex(dark["muted-foreground"])) {
-  const alpha = Number(overlay[1]) / 100;
-  if (alpha < 0.85) fail(`hero-section: ความทึบใต้ตัวหนังสือ ${overlay[1]}% ต้อง ≥ 85%`);
-  const underText = mix(tokens.teak, "#ffffff", alpha);
-  for (const [color, label, minimum] of [[dark.foreground, "ตัวหนังสือ", 4.5], [dark["muted-foreground"], "ตัวหนังสือรอง", 4.5], [tokens["gold-light"], "คำตัวเขียน", 3]]) {
-    const ratio = contrast(color, underText);
-    if (ratio < minimum) fail(`hero-section: ${label} บนรูปขาวทับไล่เฉด ${overlay[1]}% = ${ratio.toFixed(2)}:1 ต่ำกว่า ${minimum}:1`);
-  }
+// 19) แถบชวนสั่ง: ตัวหนังสือทับรูป ชั้นสีเข้มใต้ตัวหนังสือต้องทึบพอ แม้รูปจะเป็นสีขาวล้วน (กรณีแย่สุด)
+const overlay = Number(read("components/home/order-cta-section.tsx").match(/\bvia-teak\/(\d+)\b/)?.[1] ?? 0);
+if (overlay < 85) fail(`order-cta-section: ชั้นสี via-teak/NN ต้อง ≥ 85 (ตอนนี้ ${overlay})`);
+for (const name of ["foreground", "muted-foreground"]) {
+  if (isHex(dark[name]) && contrast(dark[name], mix(tokens.teak, "#ffffff", overlay / 100)) < 4.5) fail(`order-cta-section: --${name} บนรูปขาวต่ำกว่า 4.5:1`);
 }
+
+// 20) แวะมาที่ร้านไล่สีลงพีช ตัวหนังสือรองต้องยังอ่านได้
+if (contrast(tokens["muted-foreground"], tokens.rose) < 4.5) fail("--muted-foreground บน --rose ต่ำกว่า 4.5:1");
 
 if (failures.length > 0) {
   console.log(failures.join("\n"));

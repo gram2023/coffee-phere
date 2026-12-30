@@ -12,17 +12,12 @@ type SectionHeadingProps = {
 
 export function SectionHeading({ id, title, description, className }: SectionHeadingProps) {
   return (
-    <div className={cn("max-w-2xl", className)}>
-      <h2
-        id={id}
-        className="font-heading text-3xl font-semibold leading-snug md:text-4xl"
-      >
+    <div className={cn("max-w-4xl", className)}>
+      <h2 id={id} className="font-heading text-[clamp(2.5rem,10vw,4.5rem)] font-extrabold leading-[1.2]">
         <PhraseText text={title} />
       </h2>
       {description ? (
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground">
-          {description}
-        </p>
+        <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">{description}</p>
       ) : null}
     </div>
   );

@@ -7,13 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  /* ฟอนต์: เนื้อหาใช้ Anuphan, หัวข้อใช้ Pridi (ตั้งค่าใน app/layout.tsx) */
+  /* ฟอนต์: เนื้อหาใช้ Anuphan, หัวข้อใช้ Noto Sans Thai แบบแคบ (ตั้งค่าใน app/layout.tsx) */
   --font-sans: var(--font-anuphan), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --font-heading: var(--font-pridi), ui-serif, Georgia, serif;
-  /* ตัวเขียนลายมือ: คำแรกของสโลแกนบนส่วนบนของหน้าแรกเท่านั้น */
-  --font-script: var(--font-charm), cursive;
-  /* สีประจำร้าน (ธีมบ้านไม้สักแบบบ้านวงศ์บุรี เมืองแพร่) */
+  --font-heading: var(--font-noto-thai), var(--font-anuphan), ui-sans-serif, sans-serif;
+  --font-heading--font-variation-settings: "wdth" 62.5;
+  /* สีประจำร้าน */
   --color-teak: var(--teak);
   --color-teak-foreground: var(--teak-foreground);
   --color-teak-gold: var(--teak-gold);
@@ -22,7 +21,8 @@
   --color-shutter: var(--shutter);
   --color-shutter-foreground: var(--shutter-foreground);
   --color-star: var(--star);
-  --color-gold-light: var(--gold-light);
+  --color-tomato: var(--tomato);
+  --color-stamp: var(--stamp);
   --color-indigo: var(--indigo);
   --color-indigo-foreground: var(--indigo-foreground);
   --color-placeholder: var(--placeholder);
@@ -66,56 +66,55 @@
 }
 
 /*
- * ธีม "ครีมคาราเมล": ร้านกาแฟโทนครีม ขาว และคาราเมล สลับแถบน้ำตาลเข้ม (ตามรูปตัวอย่างของเจ้าของร้าน)
- * (docs/superpowers/specs/2026-12-13-coffee-cream-redesign-design.md ข้อ 3)
- *   ครีม #FAF5EE พื้นหลัง · ขาว การ์ด/หน้าต่าง · ลาเต้ #F3E6D6 พื้นรอง · น้ำตาลเข้ม #2B1D14 ตัวหนังสือ
- *   คาราเมล #C08A4E "การกระทำ" เท่านั้น: ปุ่มหลัก ขีดใต้แท็บ ลายไม้ฉลุ (ตัวหนังสือบนปุ่มเป็นน้ำตาลเข้ม)
- *   คาราเมลอ่อน #E3B778 (--gold-light) คำตัวเขียนบนพื้นเข้ม · เขียว #2C6649 (--shutter) ตัวเลข/สำเร็จ
- *   น้ำตาลกาแฟ #6B4226 (--indigo ชื่อเดิม) ป้ายระดับคั่ว · --teak = แถบน้ำตาลเข้ม
- *   แถบเข้ม (แถบเมนู ส่วนบน แถบชวนสั่ง footer แถบหลังร้าน) ใช้ @utility dark-surface ด้านล่าง
+ * ธีม "ส้มมะเขือเทศ + พีช" (docs/superpowers/specs/2026-12-30-tomato-peach-redesign-design.md ข้อ 4)
+ *   ครีม พื้นหลัง · ขาว การ์ด/หน้าต่าง · ทราย พื้นรอง · น้ำตาลเกือบดำ ตัวหนังสือและปุ่มหลัก
+ *   ส้ม (--tomato) ไล่พีช (--rose) พื้นแถบเมนู ส่วนบน ท้ายเว็บ: ตัวหนังสือบนส้มต้องเข้มเท่านั้น
+ *   เขียวมะกอก (--shutter, --indigo ชื่อเดิม) ตัวเลข สำเร็จ ป้ายระดับคั่ว · --teak = แถบเข้ม
  * ค่าสีและ contrast ทุกคู่ตรวจด้วย node scripts/check-theme.mjs (ตัวหนังสือ 4.5:1 ขอบปุ่ม/ช่องกรอก 3:1)
  */
 :root {
-  --background: #faf5ee;
-  --foreground: #2b1d14;
+  --background: #f6efdf;
+  --foreground: #241812;
   --card: #ffffff;
-  --card-foreground: #2b1d14;
+  --card-foreground: #241812;
   --popover: #ffffff;
-  --popover-foreground: #2b1d14;
-  --primary: #c08a4e;
-  --primary-foreground: #2b1d14;
-  --secondary: #f3e6d6;
-  --secondary-foreground: #2b1d14;
-  --muted: #f3e6d6;
-  --muted-foreground: #6f5848;
-  --accent: #f3e6d6;
-  --accent-foreground: #2b1d14;
+  --popover-foreground: #241812;
+  --primary: #241812;
+  --primary-foreground: #f6efdf;
+  --secondary: #f0e6d2;
+  --secondary-foreground: #241812;
+  --muted: #f0e6d2;
+  --muted-foreground: #66503f;
+  --accent: #f0e6d2;
+  --accent-foreground: #241812;
   --destructive: #9f1c1c;
-  --border: #ead9c6;
+  --border: #e0d2b8;
   /* ขอบช่องกรอกและปุ่มรอง ต้องเห็นชัดอย่างน้อย 3:1 */
-  --input: #9a7b5f;
-  /* วงโฟกัสน้ำตาลเข้ม: ชิ้นส่วน shadcn ใช้แบบโปร่ง 50% บนพื้นสว่าง สีคาราเมลจะจางจนเห็นไม่ชัด */
-  --ring: #2b1d14;
-  --teak: #2b1d14;
-  --teak-foreground: #f6ece0;
-  --teak-gold: #c08a4e;
-  --rose: #f6d9c4;
-  --rose-foreground: #2b1d14;
-  --shutter: #2c6649;
-  --shutter-foreground: #ffffff;
-  --star: #b7791f;
-  /* คาราเมลอ่อน: คำตัวเขียนลายมือบนส่วนบนสีเข้มของหน้าแรก */
-  --gold-light: #e3b778;
-  /* น้ำตาลกาแฟ: ป้ายข้อมูลจริงบนการ์ด (ระดับการคั่ว) */
-  --indigo: #6b4226;
-  --indigo-foreground: #ffffff;
+  --input: #8f745a;
+  /* วงโฟกัสน้ำตาลเข้ม: ชิ้นส่วน shadcn ใช้แบบโปร่ง 50% บนพื้นสว่าง สีอ่อนกว่านี้จะเห็นไม่ชัด */
+  --ring: #241812;
+  --teak: #241812;
+  --teak-foreground: #f6efdf;
+  --teak-gold: #f05a2a;
+  --rose: #ffc9a3;
+  --rose-foreground: #241812;
+  --shutter: #4a5a2b;
+  --shutter-foreground: #f6efdf;
+  --star: #b7600f;
+  /* พื้นแถบเมนู ส่วนบน และท้ายเว็บ (ใช้คู่กับ tomato-surface) */
+  --tomato: #f05a2a;
+  /* ตรากลมบนส่วนบนของหน้าแรกเท่านั้น */
+  --stamp: #ffd84a;
+  /* เขียวมะกอก: ป้ายข้อมูลจริงบนการ์ด (ระดับการคั่ว) */
+  --indigo: #4a5a2b;
+  --indigo-foreground: #f6efdf;
   /* ข้อความตัวอย่างในช่องกรอก: จางกว่าข้อความที่พิมพ์ แต่ยังผ่าน 4.5:1 */
-  --placeholder: #765c47;
-  /* ความสูงแถบเมนูบน (h-16 = 64px) + ลายไม้ฉลุ (10px) ใช้ให้แถบอื่นติดอยู่ใต้พอดี */
-  --header-height: 74px;
-  /* สีแท่งกราฟในแดชบอร์ด: เขียวสด (ห้ามคาราเมล เพราะคาราเมลคือสีของการกระทำ)
+  --placeholder: #6f5a48;
+  /* ความสูงแถบเมนูบน (h-16 = 64px) ใช้ให้แถบอื่นติดอยู่ใต้พอดี */
+  --header-height: 64px;
+  /* สีแท่งกราฟในแดชบอร์ด: เขียวสด
      ตรวจด้วย dataviz validate_palette --mode light --surface #ffffff แล้ว: ผ่านทุกข้อบนการ์ดขาว */
-  --chart-1: #118560;
+  --chart-1: #5f7d22;
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
@@ -183,62 +182,54 @@
 }
 
 /*
- * แถบเข้ม: แถบเมนู ส่วนบนของหน้าแรก แถบชวนสั่ง footer แถบหลังร้าน
+ * แถบเข้ม: แถบชวนสั่ง และแถบหลังร้าน
  * ตั้งตัวแปรสีเดิมใหม่เฉพาะในแถบ ชิ้นส่วนข้างในจึงใช้คลาสเดิม (text-foreground, bg-card ...) ได้ (ตรวจใน check-theme ข้อ 2d)
- * แผงหรือหน้าต่างที่เปิดจากในแถบ (เช่น เมนู ☰) ถูกวางนอกแถบ จึงยังเป็นสีพื้นสว่าง
+ * แผงหรือหน้าต่างที่เปิดจากในแถบ ถูกวางนอกแถบ จึงยังเป็นสีพื้นสว่าง
  */
 @utility dark-surface {
-  --background: #2b1d14;
-  --card: #3a2a1f;
-  --popover: #3a2a1f;
-  --secondary: #3a2a1f;
-  --muted: #3a2a1f;
-  --accent: #3a2a1f;
-  --foreground: #f6ece0;
-  --card-foreground: #f6ece0;
-  --popover-foreground: #f6ece0;
-  --secondary-foreground: #f6ece0;
-  --accent-foreground: #f6ece0;
-  --muted-foreground: #d6c2ad;
-  --border: #4a372a;
-  --input: #a88a6e;
-  --ring: #f6ece0;
-  --placeholder: #b59c86;
+  /* ปุ่มหลักสลับเป็นครีม ไม่งั้นปุ่มเข้มจมกับพื้นเข้ม */
+  --primary: #f6efdf;
+  --primary-foreground: #241812;
+  --background: #241812;
+  --card: #35261d;
+  --popover: #35261d;
+  --secondary: #35261d;
+  --muted: #35261d;
+  --accent: #35261d;
+  --foreground: #f6efdf;
+  --card-foreground: #f6efdf;
+  --popover-foreground: #f6efdf;
+  --secondary-foreground: #f6efdf;
+  --accent-foreground: #f6efdf;
+  --muted-foreground: #d3c3ad;
+  --border: #46352a;
+  --input: #a48b74;
+  --ring: #f6efdf;
+  --placeholder: #b39f8a;
   background-color: var(--background);
   color: var(--foreground);
 }
 
-/* เมล็ดกาแฟตกแต่ง (รูปทรง CSS ไม่ขยับ) วางมุมของส่วนต่าง ๆ: ใส่ aria-hidden และตำแหน่ง top/left เอง */
-@utility coffee-bean {
-  position: absolute;
-  width: 22px;
-  height: 30px;
-  border-radius: 50%;
-  background: #6b4226;
-  rotate: var(--bean-rotate, 25deg);
-  pointer-events: none;
+/* พื้นส้ม: แถบเมนู ส่วนบนของหน้าแรก ท้ายเว็บ ตั้งตัวแปรเดิมใหม่แบบเดียวกับ dark-surface (ตรวจใน check-theme ข้อ 2e) */
+@utility tomato-surface {
+  --background: #f05a2a;
+  --secondary: #ffc9a3;
+  --muted: #ffc9a3;
+  --accent: #ffc9a3;
+  --foreground: #241812;
+  --muted-foreground: #241812;
+  --accent-foreground: #241812;
+  --border: #b8431b;
+  --input: #241812;
+  --ring: #241812;
+  background-color: var(--background);
+  color: var(--foreground);
 
-  &::after {
-    content: "";
-    position: absolute;
-    inset: 10% auto 10% 50%;
-    width: 2px;
-    margin-left: -1px;
-    border-radius: 2px;
-    background: #3a2214;
-    rotate: 8deg;
+  /* วงโฟกัสโปร่ง 50% ของ shadcn บนส้มเห็นไม่ชัด จึงเพิ่มเส้นทึบ */
+  & :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
-}
-
-/*
- * ลายไม้ฉลุ (ขนมปังขิง) แบบระบายใต้ชายคาบ้านวงศ์บุรี
- * ลายประจำร้าน ใช้ใต้แถบเมนูหน้าร้านและแถบหลังร้าน (และหัวตั๋วตราปั๊มบนจอพนักงาน)
- */
-@utility fretwork {
-  height: 10px;
-  background:
-    radial-gradient(circle at 9px 0, transparent 7px, var(--teak-gold) 8px) 0 0 / 18px 10px
-    repeat-x;
 }
 
 @layer base {
@@ -377,24 +368,6 @@
   .cart-bump {
     animation: none;
   }
-}
-
-/*
- * ชุดสีกลางวันเดิม สำหรับภาพวาดแผนที่ (MapSketch) และตั๋วตราปั๊มบนจอพนักงาน
- * ใส่ที่ <svg> หรือกรอบ สีข้างในจะกลับเป็นค่ากลางวัน เหมือนหน้าต่างที่เปิดไฟ / กระดาษครีม
- */
-@utility daylight-art {
-  --background: #faf6f2;
-  --foreground: #3b2418;
-  --card-foreground: #3b2418;
-  --card: #fffdfb;
-  --muted: #f2e9e2;
-  --muted-foreground: #6a4a36;
-  --primary: #2f5d50;
-  --secondary: #f4e1dc;
-  --shutter: #2f5d50;
-  --teak: #3b2418;
-  --teak-gold: #b0743a;
 }
 
 /* ตัวเลขบนไอคอนตะกร้าเด้งเบา ๆ เมื่อใส่ของสำเร็จ (สเปกข้อ 8.2) */

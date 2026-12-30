@@ -24,7 +24,7 @@ export function AdminPageHeader({ title, description, back, action }: AdminPageH
       ) : null}
       <div className="mt-2 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0">
-          <h1 className="font-heading text-3xl font-semibold leading-snug">{title}</h1>
+          <h1 className="font-heading text-3xl font-extrabold leading-snug">{title}</h1>
           {description ? (
             <p className="mt-1 leading-relaxed text-muted-foreground">{description}</p>
           ) : null}

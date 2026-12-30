@@ -1,36 +1,34 @@
 import { Flame, Mountain, Wifi, type LucideIcon } from "lucide-react";
 
-import { SectionHeading } from "@/components/home/section-heading";
 import type { HighlightIcon, ShopHighlight } from "@/lib/shop-data";
 
-const HIGHLIGHT_ICONS: Record<HighlightIcon, LucideIcon> = {
+export const HIGHLIGHT_ICONS: Record<HighlightIcon, LucideIcon> = {
   flame: Flame,
   mountain: Mountain,
   wifi: Wifi,
 };
 
-/** "ทำไมต้องร้านเรา": จุดเด่นที่แอดมินกรอก (สูงสุด 3 ข้อ) เป็นกล่องไอคอน ไม่มีจุดเด่น = ไม่แสดง */
+/** จุดเด่นที่แอดมินกรอก (สูงสุด 3 ข้อ) เรียงใต้เส้นบาง ต่อจากส่วนเกี่ยวกับร้าน ไม่มีจุดเด่น = ไม่แสดง */
 export function WhyUsSection({ highlights }: { highlights: ShopHighlight[] }) {
   if (highlights.length === 0) return null;
 
   return (
-    <section aria-labelledby="why-us-title" className="bg-card py-16 md:py-24">
+    <section aria-labelledby="why-us-title" className="pb-12 md:pb-16">
       <div className="page-shell">
-        <SectionHeading id="why-us-title" title="ทำไมต้องร้านเรา" className="mx-auto text-center" />
-        <ul className="mt-10 grid gap-4 sm:grid-cols-3">
+        <h2 id="why-us-title" className="sr-only">
+          ทำไมต้องร้านเรา
+        </h2>
+        <ul className="grid gap-8 sm:auto-cols-fr sm:grid-flow-col">
           {highlights.map((item) => {
             const Icon = HIGHLIGHT_ICONS[item.icon];
             return (
-              <li key={item.title} className="rounded-2xl bg-secondary px-6 py-8 text-center">
-                <span
-                  aria-hidden="true"
-                  className="mx-auto grid size-14 place-items-center rounded-full border-2 border-primary"
-                >
-                  <Icon className="size-6" />
-                </span>
-                <h3 className="mt-4 font-heading text-xl font-semibold leading-snug">{item.title}</h3>
+              <li key={item.title}>
+                <Icon className="size-12" strokeWidth={1.5} aria-hidden="true" />
+                <h3 className="mt-3 border-t border-foreground pt-3 font-heading text-2xl font-extrabold leading-snug">
+                  {item.title}
+                </h3>
                 {item.description ? (
-                  <p className="mt-2 leading-relaxed text-muted-foreground">{item.description}</p>
+                  <p className="mt-1 leading-relaxed text-muted-foreground">{item.description}</p>
                 ) : null}
               </li>
             );

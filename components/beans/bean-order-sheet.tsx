@@ -70,7 +70,7 @@ export function BeanOrderSheet({ bean }: { bean: BeanOrderItem }) {
       <SheetContent side="bottom" className="max-h-[90dvh] overflow-y-auto bg-background">
         <div className="mx-auto w-full max-w-lg">
           <SheetHeader className="pr-12">
-            <SheetTitle className="font-heading text-xl font-semibold">{bean.name}</SheetTitle>
+            <SheetTitle className="font-heading text-2xl font-extrabold">{bean.name}</SheetTitle>
             <SheetDescription>
               ถุงละ {bean.packSizeG.toLocaleString("th-TH")} กรัม ราคา {formatBaht(bean.price)}
             </SheetDescription>
@@ -107,7 +107,7 @@ export function BeanOrderSheet({ bean }: { bean: BeanOrderItem }) {
               <SheetFooter className="mt-2 border-t">
                 <p className="flex items-baseline justify-between">
                   <span className="text-muted-foreground">รวม</span>
-                  <span className="font-heading text-2xl font-semibold tabular-nums">
+                  <span className="font-heading text-2xl font-extrabold tabular-nums">
                     {formatBaht(bean.price * quantity)}
                   </span>
                 </p>

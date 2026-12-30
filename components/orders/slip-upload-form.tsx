@@ -70,7 +70,7 @@ export function SlipUploadForm({ orderId, userId }: SlipUploadFormProps) {
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-4" aria-labelledby={`${inputId}-title`}>
-      <h2 id={`${inputId}-title`} className="font-heading text-xl font-semibold">
+      <h2 id={`${inputId}-title`} className="font-heading text-2xl font-extrabold">
         2. แนบสลิปการโอน
       </h2>
 

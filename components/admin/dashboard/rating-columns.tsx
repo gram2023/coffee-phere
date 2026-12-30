@@ -104,7 +104,7 @@ export function RatingColumns({ days }: { days: RatingDay[] }) {
       <figcaption className="sr-only">คะแนนเฉลี่ยรายวัน 7 วันล่าสุด จากคะแนนเต็ม 10</figcaption>
 
       <details className="pt-2 text-sm">
-        <summary className="cursor-pointer rounded-sm text-primary outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
+        <summary className="cursor-pointer rounded-sm text-primary underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50">
           ดูเป็นตาราง
         </summary>
         <table className="mt-2 w-full text-left">
